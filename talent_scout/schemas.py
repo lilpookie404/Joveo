@@ -134,6 +134,7 @@ class Metrics(Schema):
     relevant: int
     disclosed: int
     salary: Salary | None
+    salary_exclusions: dict[str, list[str]] = Field(default_factory=dict)
     facts: list[Metric]
     warnings: list[str]
 

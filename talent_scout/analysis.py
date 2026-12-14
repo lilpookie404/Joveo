@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from datetime import UTC, datetime
+from math import isfinite
 from statistics import median
 
 from .schemas import Extraction, Metric, Metrics, Posting, Salary
@@ -37,6 +38,28 @@ def percentile(values: list[float], fraction: float) -> float:
     return ordered[lo] + (ordered[hi] - ordered[lo]) * (index - lo)
 
 
+def salary_exclusion(posting: Posting, currency: str) -> str | None:
+    """Return one primary exclusion reason, in a stable audit order."""
+    if posting.salary_predicted is True:
+        return "predicted"
+    if posting.salary_predicted is None:
+        return "unknown_disclosure"
+    bounds = (posting.salary_min, posting.salary_max)
+    if any(value is None for value in bounds):
+        return "missing_bounds"
+    if any(not isfinite(value) or value <= 0 for value in bounds):
+        return "invalid_bounds"
+    if posting.salary_min > posting.salary_max:
+        return "invalid_bounds"
+    if not posting.currency:
+        return "unknown_currency"
+    if posting.currency != currency:
+        return "other_currency"
+    if not posting.period:
+        return "unknown_period"
+    return None
+
+
 def aggregate(postings: list[Posting], extractions: list[Extraction], currency: str) -> Metrics:
     by_id = {p.id: p for p in postings}
     analysed = {e.posting_id: e for e in extractions if e.posting_id in by_id}
@@ -54,6 +77,8 @@ def aggregate(postings: list[Posting], extractions: list[Extraction], currency: 
     ]
     employers, skills = defaultdict(list), defaultdict(list)
     disclosed, usable, midpoints = [], [], []
+    exclusions = defaultdict(list)
+    converted_periods = set()
     recent, dated = [], []
     now = datetime.now(UTC)
     for i, p in accepted.items():
@@ -67,18 +92,18 @@ def aggregate(postings: list[Posting], extractions: list[Extraction], currency: 
             age = (now - p.created).total_seconds() / 86400
             if 0 <= age <= 30:
                 recent.append(i)
-        if p.salary_predicted is False and (p.salary_min or p.salary_max):
+        if p.salary_predicted is False and any(
+            value is not None for value in (p.salary_min, p.salary_max)
+        ):
             disclosed.append(i)
-            if (
-                p.currency == currency
-                and p.period
-                and p.salary_min
-                and p.salary_max
-                and p.salary_min <= p.salary_max
-            ):
-                factor = {"hour": 2080, "month": 12, "year": 1}[p.period]
-                midpoints.append((p.salary_min + p.salary_max) / 2 * factor)
-                usable.append(i)
+        exclusion = salary_exclusion(p, currency)
+        if exclusion:
+            exclusions[exclusion].append(i)
+        else:
+            factor = {"hour": 2080, "month": 12, "year": 1}[p.period]
+            midpoints.append((p.salary_min + p.salary_max) / 2 * factor)
+            usable.append(i)
+            converted_periods.add(p.period)
     for prefix, groups in [("employer", employers), ("skill", skills)]:
         ranked = sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))[:10]
         for name, ids in ranked:
@@ -142,7 +167,7 @@ def aggregate(postings: list[Posting], extractions: list[Extraction], currency: 
         "Job advertisements measure employer demand, not candidate supply or time to hire.",
         "Pay statistics use advertised-range midpoints, not actual worker earnings; predictions are excluded.",
     ]
-    if any(p.period in {"hour", "month"} for p in accepted.values()):
+    if converted_periods & {"hour", "month"}:
         warnings.append("Hourly pay is annualized at 40 hours/week x 52 weeks; monthly pay x12.")
     if len(analysed) < len(by_id):
         warnings.append(
@@ -164,6 +189,7 @@ def aggregate(postings: list[Posting], extractions: list[Extraction], currency: 
         relevant=len(accepted),
         disclosed=len(disclosed),
         salary=salary,
+        salary_exclusions=dict(exclusions),
         facts=facts,
         warnings=warnings,
     )

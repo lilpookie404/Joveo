@@ -48,6 +48,13 @@ def markdown(brief: Brief) -> str:
         f"- Collected: {m.collected}; analysed: {m.analysed}; relevant: {m.relevant}.",
         f"- Non-predicted pay bounds: {m.disclosed}/{m.relevant} relevant postings.",
     ]
+    usable = len(m.salary.evidence_ids) if m.salary else 0
+    lines.append(f"- Comparable pay sample: {usable}/{m.relevant} relevant postings.")
+    for reason, ids in m.salary_exclusions.items():
+        lines.append(
+            f"- Salary excluded — {text(reason.replace('_', ' '))}: {len(ids)} "
+            f"(IDs: {text(', '.join(ids))})."
+        )
     if m.salary:
         s = m.salary
         lines.append(

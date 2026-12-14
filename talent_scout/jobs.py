@@ -37,7 +37,7 @@ def normalize(row: dict, args: SearchArgs) -> Posting:
     except (KeyError, ValueError, TypeError, AttributeError):
         pass
     prediction = str(row.get("salary_is_predicted", ""))
-    # shortcut: unlabelled API salary units remain unknown until provider conventions are verified.
+    # Never infer salary units from amount, country, or description snippets.
     period = row.get("salary_period")
     return Posting(
         id="adzuna:" + str(row["id"]),

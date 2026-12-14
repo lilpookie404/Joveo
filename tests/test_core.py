@@ -428,3 +428,75 @@ def test_one_bad_skill_does_not_discard_other_postings():
     assert result["brief"].metrics.analysed == 2
     assert not any(f.key == "skill:rust" for f in result["brief"].metrics.facts)
     assert any("Discarded 1 skill" in warning for warning in result["warnings"])
+
+
+def test_salary_exclusions_partition_relevant_evidence():
+    rows = [
+        posting("predicted", salary_predicted=True),
+        posting("undisclosed", salary_predicted=None),
+        posting("one-sided", salary_max=None),
+        posting("reversed", salary_min=300),
+        posting("negative", salary_min=-10),
+        posting("infinite", salary_max=float("inf")),
+        posting("nan", salary_min=float("nan")),
+        posting("currency", currency=None),
+        posting("foreign", currency="USD"),
+        posting("period", period=None),
+        posting("usable"),
+        posting("irrelevant", period=None),
+    ]
+    entries = [extraction(p, relevant=p.id != "adzuna:irrelevant") for p in rows]
+    m = aggregate(rows, entries, "INR")
+    assert m.salary.evidence_ids == ["adzuna:usable"]
+    assert m.salary_exclusions == {
+        "predicted": ["adzuna:predicted"],
+        "unknown_disclosure": ["adzuna:undisclosed"],
+        "missing_bounds": ["adzuna:one-sided"],
+        "invalid_bounds": ["adzuna:reversed", "adzuna:negative", "adzuna:infinite", "adzuna:nan"],
+        "unknown_currency": ["adzuna:currency"],
+        "other_currency": ["adzuna:foreign"],
+        "unknown_period": ["adzuna:period"],
+    }
+    excluded = [i for ids in m.salary_exclusions.values() for i in ids]
+    assert len(excluded) == len(set(excluded)) == m.relevant - 1
+
+
+def test_monthly_salary_annualization_and_unused_conversion_warning():
+    p = posting(salary_min=1000, salary_max=2000, period="month")
+    m = aggregate([p], [extraction(p)], "INR")
+    assert m.salary.median == 18000
+    assert any("annualized" in w for w in m.warnings)
+    p = posting(period="hour", salary_predicted=True)
+    m = aggregate([p], [extraction(p)], "INR")
+    assert m.salary is None
+    assert not any("annualized" in w for w in m.warnings)
+
+
+def test_missing_api_units_stay_unknown_through_graph_and_exports(tmp_path):
+    p = normalize(
+        dict(
+            id="unlabelled",
+            title="Data Analyst",
+            description="SQL",
+            redirect_url="https://example.com/job",
+            salary_min=600000,
+            salary_max=900000,
+            salary_is_predicted=0,
+        ),
+        ARGS,
+    )
+    t, _ = fixture_tool([p])
+    result = create_graph(FakeModel(), t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"},
+        {"configurable": {"thread_id": "unknown-pay"}},
+    )
+    brief = result["brief"]
+    assert brief.metrics.disclosed == 1 and brief.metrics.salary is None
+    assert brief.narrative.recommendations.salary_band is None
+    export(brief, tmp_path / "unknown-pay")
+    payload = json.loads((tmp_path / "unknown-pay/brief.json").read_text())
+    assert payload["metrics"]["salary_exclusions"] == {"unknown_currency": [p.id]}
+    rendered = (tmp_path / "unknown-pay/brief.md").read_text()
+    assert "Comparable pay sample: 0/1" in rendered
+    assert "unknown currency: 1" in rendered
+    assert "midpoint median:" not in rendered
