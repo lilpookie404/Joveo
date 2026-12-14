@@ -29,7 +29,7 @@ From the project root with the virtual environment active, run:
 python -m talent_scout.web
 ```
 
-Open [Scout](http://127.0.0.1:8765/) on the same computer. Enter a role and location. If Scout asks follow-up questions, answer them in the same tab. Progress streams from the graph, including each search attempt and analysis batch. Expand findings to inspect the contributing ads, then download Markdown and JSON before refreshing or starting over. The browser creates the downloads from one validated brief. Use the CLI for an additional tool trace on disk.
+Open [Scout](http://127.0.0.1:8765/) on the same computer. Choose **View examples** to open saved Bengaluru and Austin, Texas reports without API calls, or enter a role and location. If Scout asks follow-up questions, answer them in the same tab. Progress streams from the graph, including each search attempt and analysis batch. Expand findings to inspect the contributing ads, then download Markdown and JSON before refreshing or starting over. The browser creates the downloads from one validated brief. Use the CLI for an additional tool trace on disk.
 
 This server is for local, single-user use. It binds only to 127.0.0.1 and accepts research submissions from its own origin. The server keeps up to 16 paused runs in memory and resumes each pause once. Restarting clears them. Closing a tab does not guarantee cancellation of provider work already in progress. Stop the server with Ctrl+C.
 

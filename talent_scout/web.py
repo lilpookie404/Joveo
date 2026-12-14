@@ -22,6 +22,13 @@ FILES = {
 }
 
 
+SAMPLES = STATIC.parents[1] / "samples" / "current"
+EXAMPLES = {
+    "/examples/bengaluru": SAMPLES / "clear-bangalore",
+    "/examples/texas": SAMPLES / "clarified-texas",
+}
+
+
 class Start(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     request: str = Field(min_length=1, max_length=4000)
@@ -113,6 +120,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path in EXAMPLES:
+            folder = EXAMPLES[self.path]
+            try:
+                brief = json.loads((folder / "brief.json").read_text(encoding="utf-8"))
+                text = (folder / "brief.md").read_text(encoding="utf-8")
+            except (OSError, ValueError):
+                return self.send_error(500)
+            self.headers_for("application/json")
+            return self.send_event({"brief": brief, "markdown": text})
         if self.path not in FILES:
             return self.send_error(404)
         name, mime = FILES[self.path]

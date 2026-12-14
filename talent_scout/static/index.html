@@ -24,8 +24,17 @@
         <button>Start research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       </div>
     </form>
+    <details id="examples">
+      <summary>View examples</summary>
+      <p>Open a saved report without running a new search.</p>
+      <div class="line">
+        <button class="secondary" data-example="bengaluru">Data Analyst · Bengaluru</button>
+        <button class="secondary" data-example="texas">Software Engineer · Austin, Texas</button>
+      </div>
+      <p role="alert" id="example-error" hidden></p>
+    </details>
   </section>
-  <div id="request" hidden><strong>Your request</strong><div id="original"></div><div id="answers"></div></div>
+  <div id="request" hidden><strong id="request-label">Your request</strong><div id="original"></div><div id="answers"></div></div>
   <section id="follow" hidden>
     <h2>One quick check</h2>
     <p>These answers will stay with your request.</p>

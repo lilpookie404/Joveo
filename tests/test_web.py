@@ -59,3 +59,14 @@ def test_web_boundary(server):
         == 403
     )
     assert not calls
+
+
+def test_saved_examples_without_research(server):
+    client, calls = server
+    for city, location in [("bengaluru", "Bangalore"), ("texas", "Austin, Texas")]:
+        result = client.get(f"/examples/{city}").json()
+        assert result["brief"]["request"]["location"] == location
+        assert result["brief"]["sources"]
+        assert location in result["markdown"]
+    assert client.get("/examples/texas/tool_trace.json").status_code == 404
+    assert not calls

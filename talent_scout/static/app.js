@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let token;
+let viewingExample = false;
 
 function add(parent, tag, text) {
   const node = document.createElement(tag);
@@ -25,6 +26,10 @@ function edit() {
     $(id).removeAttribute('href');
   }
   token = null;
+  viewingExample = false;
+  $('examples').open = false;
+  $('request-label').textContent = 'Your request';
+  $('reset').textContent = 'New search';
   for (const id of ['questions', 'answers', 'steps', 'report']) $(id).replaceChildren();
   show('intro');
   $('query').focus();
@@ -32,9 +37,34 @@ function edit() {
 
 $('edit').onclick = $('retry').onclick = edit;
 $('reset').onclick = () => {
-  $('query').value = '';
+  if (!viewingExample) $('query').value = '';
   edit();
 };
+
+for (const button of document.querySelectorAll('[data-example]')) {
+  button.onclick = async () => {
+    const error = $('example-error');
+    error.hidden = true;
+    const controls = document.querySelectorAll('#intro button');
+    for (const control of controls) control.disabled = true;
+    try {
+      const response = await fetch('/examples/' + button.dataset.example);
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      render(data);
+      viewingExample = true;
+      $('request-label').textContent = 'Saved example';
+      $('original').textContent = button.textContent;
+      $('reset').textContent = 'Back to search';
+    } catch {
+      $('report').replaceChildren();
+      error.textContent = 'Could not load this saved report. Please try again.';
+      error.hidden = false;
+    } finally {
+      for (const control of controls) control.disabled = false;
+    }
+  };
+}
 
 function ask(event) {
   token = event.token;
