@@ -99,7 +99,11 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
             "Engineer needs a discipline; Texas without a city needs statewide/city clarification. "
             "Data Analyst, Bangalore is clear: country in. Use empty questions when clear. "
             "Normalize place names for API search without changing scope: use 'Austin, Texas', "
-            "not 'Austin city, Texas'. Normalize a discipline into a job title: software engineering "
+            "not 'Austin city, Texas'. The location field must contain only the canonical place name "
+            "for API search (for example 'Austin, Texas'); put metro-area scope and nearby-town "
+            "preferences in assumptions, never append prose or 'including nearby towns' to location. "
+            "When determining relevance, read assumptions as scope constraints too. Normalize a "
+            "discipline into a job title: software engineering "
             "becomes Software Engineer. Preserve original wording in assumptions when helpful. "
             "Do not ask optional preferences unnecessarily. Use null for unspecified fields. "
             "For unsupported countries ask for a supported market; never silently substitute.",
@@ -248,8 +252,16 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
                     model,
                     Batch,
                     "Analyse every supplied posting exactly once. Determine relevance to the request "
-                    "including location, seniority/work mode if specified; reject mismatches. "
-                    "Extract only explicitly present technical skills/methods, not job titles. "
+                    "including location, seniority/work mode if specified; reject mismatches. When seniority or"
+                    " work_mode is null, ALL levels or modes are allowed; never reject a senior/principal role "
+                    "because the generic requested title lacks that prefix. Determine relevance separately from"
+                    " skill extraction: a matching role/location with no extractable skills is still relevant "
+                    "and must have an empty skills list. For an explicit city-only scope reject nearby separate"
+                    " towns unless the posting text explicitly offers work in the requested city. Metro/area "
+                    "scope may include nearby towns. "
+                    "Extract only explicitly present technical skills/methods, not job titles. A skill must "
+                    "describe this role or its work, requirements, or technologies; do not extract company "
+                    "branding, product marketing, or generic corporate boilerplate. "
                     "For each, copy an exact quote without extra quotation-mark wrappers, containing "
                     "the exact skill name; canonicalization happens later. Do not infer absent skills. "
                     "Consider pay and date metadata but do not calculate aggregate statistics.",
@@ -336,6 +348,7 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
                 f.evidence_ids,
                 len(f.evidence_ids),
             )
+        n.recommendations.title = s["request"].role
         n.recommendations.skills = [canonical(skill) for skill in n.recommendations.skills]
         n.recommendations.salary_band = (
             f"{m.salary.currency} {m.salary.q1:,.2f}–{m.salary.q3:,.2f}/year; "

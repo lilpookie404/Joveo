@@ -275,6 +275,7 @@ def test_clear_graph_exports_and_deduplicates(tmp_path):
     export(result["brief"], tmp_path / "run")
     assert json.loads((tmp_path / "run/brief.json").read_text())["metrics"]["relevant"] == 1
     assert "Adzuna" in markdown(result["brief"])
+    assert result["brief"].narrative.recommendations.title == "Data Analyst"
 
 
 def test_pause_resume_does_not_fetch_before_answers():

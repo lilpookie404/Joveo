@@ -1,0 +1,682 @@
+{
+  "original_request": "Data Analyst, Bangalore",
+  "clarification_rounds": [],
+  "target": 30,
+  "attempts": 1,
+  "extractions": [
+    {
+      "posting_id": "adzuna:5983734064",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": [
+        {
+          "name": "Power BI",
+          "quote": "Power BI Development"
+        },
+        {
+          "name": "DAX",
+          "quote": "Build effective data models using DAX and Power Query"
+        },
+        {
+          "name": "Power Query",
+          "quote": "Build effective data models using DAX and Power Query"
+        },
+        {
+          "name": "SQL",
+          "quote": "Write and optimize SQL queries for data extraction, transformation, and validation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5969568911",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5989783492",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987239980",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5972370915",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5982300432",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6000805227",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": [
+        {
+          "name": "Risk Analytics",
+          "quote": "expertise in Risk Analytics"
+        },
+        {
+          "name": "Credit Risk",
+          "quote": "Credit Risk"
+        },
+        {
+          "name": "Data Analytics",
+          "quote": "Data Analytics, and Automation"
+        },
+        {
+          "name": "Automation",
+          "quote": "Data Analytics, and Automation"
+        },
+        {
+          "name": "SQL",
+          "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms"
+        },
+        {
+          "name": "PL/SQL",
+          "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms"
+        },
+        {
+          "name": "Python",
+          "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms"
+        },
+        {
+          "name": "SAS",
+          "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms"
+        },
+        {
+          "name": "PySpark",
+          "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms"
+        },
+        {
+          "name": "cloud-based data platforms",
+          "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:6002220974",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6001461608",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6002218969",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5972408749",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": [
+        {
+          "name": "SAP",
+          "quote": "Strong understanding of SAP data structures"
+        },
+        {
+          "name": "Databricks",
+          "quote": "Databricks platforms"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5979238099",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5995666089",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6000804540",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996767200",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; seniority is not constrained, so Senior Data Analyst is allowed; location matches.",
+      "skills": [
+        {
+          "name": "SQL",
+          "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts"
+        },
+        {
+          "name": "Power BI",
+          "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts"
+        },
+        {
+          "name": "data modelling",
+          "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts"
+        },
+        {
+          "name": "analytics",
+          "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts"
+        },
+        {
+          "name": "data engineering concepts",
+          "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5987233012",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; seniority is not constrained, so Sr. Data Analyst is allowed; location matches.",
+      "skills": [
+        {
+          "name": "Expected Credit Loss",
+          "quote": "Own the Expected Credit Loss (ECL) computation and reporting process under Ind AS 109"
+        },
+        {
+          "name": "Ind AS 109",
+          "quote": "Own the Expected Credit Loss (ECL) computation and reporting process under Ind AS 109"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988869393",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; seniority is not constrained, so Senior Data Analyst is allowed; location matches.",
+      "skills": [
+        {
+          "name": "Data Analytics",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Business Intelligence",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "AI",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Application Development",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Intelligent Automation",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5996252513",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5997996462",
+      "relevant": true,
+      "reason": "Richmond Town, Bangalore is within the requested Bangalore city scope; seniority is not constrained, so Senior Data Analyst is allowed.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5991319463",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5986177203",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; seniority is not constrained, so (Senior) Data Analyst is allowed; location matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5970531286",
+      "relevant": true,
+      "reason": "Indiranagar, Bangalore is within the requested Bangalore city scope; seniority is not constrained, so Senior Data Analyst is allowed.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994548741",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; seniority is not constrained, so Senior Data Analyst is allowed; location matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5973111570",
+      "relevant": true,
+      "reason": "Bangalore, India matches the requested location; generic Data Analyst role matches the requested role.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5990723811",
+      "relevant": true,
+      "reason": "Ramakrishna Hegde Nagar, Bangalore is within the requested Bangalore city scope; seniority is not constrained, so Senior Data Analyst is allowed.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987462482",
+      "relevant": true,
+      "reason": "Senior Data Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5983333533",
+      "relevant": true,
+      "reason": "Data Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "reports",
+          "quote": "reports"
+        },
+        {
+          "name": "dashboards",
+          "quote": "dashboards"
+        },
+        {
+          "name": "interactive visualizations",
+          "quote": "interactive visualizations"
+        },
+        {
+          "name": "data warehouses",
+          "quote": "data warehouses"
+        },
+        {
+          "name": "database",
+          "quote": "database"
+        },
+        {
+          "name": "data integration",
+          "quote": "data integration"
+        },
+        {
+          "name": "modelling",
+          "quote": "modelling"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:6000814523",
+      "relevant": true,
+      "reason": "Sr. Data Analyst role in Bangalore is within the requested city and seniority is unrestricted.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6000805333",
+      "relevant": true,
+      "reason": "Clinical Data Analyst II role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "data discrepancies",
+          "quote": "data discrepancies"
+        },
+        {
+          "name": "data management",
+          "quote": "data management"
+        },
+        {
+          "name": "data cleaning",
+          "quote": "data cleaning"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5975254354",
+      "relevant": true,
+      "reason": "Blockchain Reference Data Analyst role is in Bangalore, India and seniority is unrestricted.",
+      "skills": [
+        {
+          "name": "blockchain research",
+          "quote": "blockchain research"
+        },
+        {
+          "name": "data analysis",
+          "quote": "data analysis"
+        },
+        {
+          "name": "Data Science",
+          "quote": "Data Science"
+        },
+        {
+          "name": "automation",
+          "quote": "automation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988869388",
+      "relevant": true,
+      "reason": "BI/Data Analyst - Power Platform role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "Data Analytics",
+          "quote": "Data Analytics"
+        },
+        {
+          "name": "Business Intelligence",
+          "quote": "Business Intelligence"
+        },
+        {
+          "name": "Artificial Intelligence",
+          "quote": "Artificial Intelligence"
+        },
+        {
+          "name": "Application Development",
+          "quote": "Application Development"
+        },
+        {
+          "name": "Intelligent Automation",
+          "quote": "Intelligent Automation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993508417",
+      "relevant": true,
+      "reason": "Data Analyst role in Bengaluru/Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6001429083",
+      "relevant": true,
+      "reason": "Senior Analyst/Associate - Data Analyst role in Bangalore is within the requested city and seniority is unrestricted.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5967974292",
+      "relevant": true,
+      "reason": "Business Analyst Data Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "Azure cloud technologies",
+          "quote": "Azure cloud technologies"
+        },
+        {
+          "name": "Azure cloud services",
+          "quote": "Azure cloud services"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5996926719",
+      "relevant": true,
+      "reason": "Lead, Digital Governance and IT Data Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "Portfolio Governance",
+          "quote": "Portfolio Governance"
+        },
+        {
+          "name": "Process Compliance",
+          "quote": "Process Compliance"
+        },
+        {
+          "name": "Reporting",
+          "quote": "Reporting"
+        },
+        {
+          "name": "Analytics",
+          "quote": "Analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993596793",
+      "relevant": true,
+      "reason": "Data Operation Analyst role in Richmond Town, Bangalore is within the explicit Bangalore city scope.",
+      "skills": [
+        {
+          "name": "Python",
+          "quote": "Python"
+        },
+        {
+          "name": "SQL",
+          "quote": "SQL"
+        },
+        {
+          "name": "ETL/ELT",
+          "quote": "ETL/ELT"
+        },
+        {
+          "name": "data extraction",
+          "quote": "data extraction"
+        },
+        {
+          "name": "transformation",
+          "quote": "transformation"
+        },
+        {
+          "name": "loading",
+          "quote": "loading"
+        },
+        {
+          "name": "databases",
+          "quote": "databases"
+        },
+        {
+          "name": "cloud platforms",
+          "quote": "cloud platforms"
+        },
+        {
+          "name": "data cleansing",
+          "quote": "data cleansing"
+        },
+        {
+          "name": "validation",
+          "quote": "validation"
+        },
+        {
+          "name": "quality checks",
+          "quote": "quality checks"
+        },
+        {
+          "name": "SQL queries",
+          "quote": "SQL queries"
+        },
+        {
+          "name": "data processing",
+          "quote": "data processing"
+        },
+        {
+          "name": "data workflows",
+          "quote": "data workflows"
+        },
+        {
+          "name": "pipeline issues",
+          "quote": "pipeline issues"
+        },
+        {
+          "name": "Python scripts",
+          "quote": "Python scripts"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5972595057",
+      "relevant": true,
+      "reason": "Data Analyst and Auditor Support role is in Bangalore, India and seniority is unrestricted.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5970562569",
+      "relevant": true,
+      "reason": "Data Science Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987835937",
+      "relevant": true,
+      "reason": "Data Management Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5986479610",
+      "relevant": true,
+      "reason": "Data Visualization - Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "visualization",
+          "quote": "visualization"
+        },
+        {
+          "name": "conversational analytics",
+          "quote": "conversational analytics"
+        },
+        {
+          "name": "data modeling",
+          "quote": "data modeling"
+        },
+        {
+          "name": "experience design",
+          "quote": "experience design"
+        },
+        {
+          "name": "deployment",
+          "quote": "deployment"
+        },
+        {
+          "name": "adoption",
+          "quote": "adoption"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989786317",
+      "relevant": true,
+      "reason": "Data Management Analyst role in Bengaluru, Karnataka, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993356835",
+      "relevant": true,
+      "reason": "Senior Data Analyst, Ingredients role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996255177",
+      "relevant": true,
+      "reason": "Salesforce Data & Reporting Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "Salesforce",
+          "quote": "Salesforce"
+        },
+        {
+          "name": "data",
+          "quote": "data"
+        },
+        {
+          "name": "reporting",
+          "quote": "reporting"
+        },
+        {
+          "name": "analytics",
+          "quote": "analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988271203",
+      "relevant": true,
+      "reason": "Senior Data Governance Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5984919007",
+      "relevant": true,
+      "reason": "Product Development Data Analyst and Client Reporting Specialist role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "BI/reporting tools",
+          "quote": "BI/reporting tools"
+        },
+        {
+          "name": "data warehousing",
+          "quote": "data warehousing"
+        },
+        {
+          "name": "reports",
+          "quote": "reports"
+        },
+        {
+          "name": "visualizations",
+          "quote": "visualizations"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5985833675",
+      "relevant": true,
+      "reason": "Data Science Analyst role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "Data Science",
+          "quote": "Data Science"
+        },
+        {
+          "name": "AI Engineering",
+          "quote": "AI Engineering"
+        },
+        {
+          "name": "AI-enabled analytics",
+          "quote": "AI-enabled analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5965395340",
+      "relevant": true,
+      "reason": "Sr. Data Research Analyst II role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": [
+        {
+          "name": "data",
+          "quote": "data"
+        },
+        {
+          "name": "AI",
+          "quote": "AI"
+        },
+        {
+          "name": "data science methods",
+          "quote": "data science methods"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5994272064",
+      "relevant": true,
+      "reason": "ANALYST DATA & INSIGHTS role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987462363",
+      "relevant": true,
+      "reason": "Analyst-Data Science role in Bangalore, India matches the requested location and open seniority filter.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996267978",
+      "relevant": true,
+      "reason": "Analyst, Data Management role in Richmond Town, Bangalore is within the explicit Bangalore city scope.",
+      "skills": []
+    }
+  ]
+}

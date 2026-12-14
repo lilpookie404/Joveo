@@ -1,0 +1,740 @@
+{
+  "original_request": "Engineer, Texas",
+  "clarification_rounds": [
+    {
+      "questions": [
+        "Which engineering discipline do you mean (for example software, civil, or mechanical)?"
+      ],
+      "answers": [
+        "Software Engineer; Austin, Texas, United States, including nearby towns in the Austin metro area. Any seniority or work mode; use USD."
+      ]
+    }
+  ],
+  "target": 30,
+  "attempts": 1,
+  "extractions": [
+    {
+      "posting_id": "adzuna:5996272974",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; senior Staff level is allowed because seniority is unspecified. Location is Austin, Travis County, which fits the requested Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996272946",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; senior Senior level is allowed because seniority is unspecified. Location is Austin, Travis County, which fits the requested Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5975947797",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location is Austin, Travis County, which fits the requested Austin metro area.",
+      "skills": [
+        {
+          "name": "TypeScript",
+          "quote": "TypeScript Developer"
+        },
+        {
+          "name": "Full-Stack Architecture",
+          "quote": "Own Full-Stack Architecture"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5977900144",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; part-time work from home is allowed because work mode is unspecified. Location is Austin, Travis County, which fits the requested Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994772344",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Architect level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996233668",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Staff level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994422570",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Austin, Travis County, which fits the requested Austin metro area.",
+      "skills": [
+        {
+          "name": "Algorithms",
+          "quote": "Algorithms - Data Structure - 200M Daily Transactions"
+        },
+        {
+          "name": "Data Structure",
+          "quote": "Algorithms - Data Structure - 200M Daily Transactions"
+        },
+        {
+          "name": "C++",
+          "quote": "Job Details C++ Rust Linux Complex"
+        },
+        {
+          "name": "Rust",
+          "quote": "Job Details C++ Rust Linux Complex"
+        },
+        {
+          "name": "Linux",
+          "quote": "Job Details C++ Rust Linux Complex"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5996234281",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "As a Java Software Engineer"
+        },
+        {
+          "name": "scalable technology solutions",
+          "quote": "design and evolve scalable technology solutions"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5994772126",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Senior Staff level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5988225894",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Senior level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5989975507",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location explicitly includes Austin, TX among listed locations, so it is relevant.",
+      "skills": [
+        {
+          "name": "wireless communication systems",
+          "quote": "strong hands-on software development experience in wireless communication systems"
+        },
+        {
+          "name": "4G LTE",
+          "quote": "4G LTE"
+        },
+        {
+          "name": "5G NR",
+          "quote": "5G NR"
+        },
+        {
+          "name": "3GPP protocol stack implementation",
+          "quote": "3GPP protocol stack implementation"
+        },
+        {
+          "name": "C/C++",
+          "quote": "Design, develop, and enhance wireless communication software using C/C++ and Python"
+        },
+        {
+          "name": "Python",
+          "quote": "Design, develop, and enhance wireless communication software using C/C++ and Python"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993735106",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location explicitly includes Austin TX among listed locations, so it is relevant.",
+      "skills": [
+        {
+          "name": "C/C++",
+          "quote": "Strong software development experience in C/C++ and Python."
+        },
+        {
+          "name": "Python",
+          "quote": "Strong software development experience in C/C++ and Python."
+        },
+        {
+          "name": "Linux",
+          "quote": "Experience developing software in Linux environments."
+        },
+        {
+          "name": "4G LTE",
+          "quote": "Solid understanding of 4G LTE, 5G NR, or"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989978241",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": [
+        {
+          "name": "wireless communication systems",
+          "quote": "Design, develop, and enhance software features within wireless communication systems and protocol stacks."
+        },
+        {
+          "name": "C/C++",
+          "quote": "Develop production-quality software in C/C++ and Python for Linux-based environments."
+        },
+        {
+          "name": "Python",
+          "quote": "Develop production-quality software in C/C++ and Python for Linux-based environments."
+        },
+        {
+          "name": "Linux",
+          "quote": "Develop production-quality software in C/C++ and Python for Linux-based environments."
+        },
+        {
+          "name": "Layer 1 (PHY)",
+          "quote": "Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols."
+        },
+        {
+          "name": "Layer 2 (MAC/RLC/PDCP)",
+          "quote": "Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols."
+        },
+        {
+          "name": "Layer 3 (RRC/NAS)",
+          "quote": "Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989973342",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502432",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": [
+        {
+          "name": "Elasticsearch",
+          "quote": "join the Elasticsearch - Search Infra team"
+        },
+        {
+          "name": "Lucene",
+          "quote": "including contributing to improving the search experience in Lucene"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5983861164",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Senior Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": [
+        {
+          "name": "Web",
+          "quote": "deep experience in Web, Backend, UI/UX, Micro Front-end"
+        },
+        {
+          "name": "Backend",
+          "quote": "deep experience in Web, Backend, UI/UX, Micro Front-end"
+        },
+        {
+          "name": "UI/UX",
+          "quote": "deep experience in Web, Backend, UI/UX, Micro Front-end"
+        },
+        {
+          "name": "Micro Front-end",
+          "quote": "deep experience in Web, Backend, UI/UX, Micro Front-end"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5983862005",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Senior level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502929",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": [
+        {
+          "name": "vector similarity search",
+          "quote": "enhancing the vector similarity search functionality within Elasticsearch"
+        },
+        {
+          "name": "Elasticsearch",
+          "quote": "within Elasticsearch"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5983861431",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": [
+        {
+          "name": "infrastructure as code",
+          "quote": "set the direction for infrastructure as code across the authorization boundary"
+        },
+        {
+          "name": "FedRAMP",
+          "quote": "technical lead for how our FedRAMP platform is provisioned"
+        },
+        {
+          "name": "provisioning systems",
+          "quote": "build the provisioning systems that stamp out compliant accounts, environments, and clusters"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502952",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Senior level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502930",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502129",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Principal level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502878",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; Senior level is allowed because seniority is unspecified. Location is Bee Cave, Travis County, which is in the Austin metro area.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5988076392",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location includes Austin among listed locations, so it is relevant.",
+      "skills": [
+        {
+          "name": "C++",
+          "quote": "C++ Software Engineer- Global Market Maker"
+        },
+        {
+          "name": "machine learning",
+          "quote": "fully automated trading strategies using machine learning"
+        },
+        {
+          "name": "trading infrastructure",
+          "quote": "help shape the direction of the trading infrastructure"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5998555187",
+      "relevant": true,
+      "reason": "Matches Software Engineer scope in Austin metro area; location explicitly includes Austin, TX, and hybrid work is allowed because work mode is unspecified.",
+      "skills": [
+        {
+          "name": "cloud-native",
+          "quote": "help design, build, and scale our cloud-native Enterprise Integration Hub (EIH) on Google Cloud Platform (Google Cloud Platform)"
+        },
+        {
+          "name": "Google Cloud Platform",
+          "quote": "cloud-native Enterprise Integration Hub (EIH) on Google Cloud Platform (Google Cloud Platform)"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502239",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Cloud Security",
+          "quote": "Cloud Security"
+        },
+        {
+          "name": "real estate technology",
+          "quote": "real estate technology"
+        },
+        {
+          "name": "digital closing platform",
+          "quote": "single shared digital closing platform"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:6000390924",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Oracle Cloud Infrastructure",
+          "quote": "Oracle Cloud Infrastructure's Cross Domain Solutions (CDS) team"
+        },
+        {
+          "name": "Cross Domain Solutions",
+          "quote": "Cross Domain Solutions (CDS)"
+        },
+        {
+          "name": "security boundaries",
+          "quote": "security boundaries"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5991300544",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "Java services"
+        },
+        {
+          "name": "API Security",
+          "quote": "API Security"
+        },
+        {
+          "name": "Identity and API platforms",
+          "quote": "Identity and API platforms"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5990067081",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "NetSuite SuiteBilling",
+          "quote": "NetSuite SuiteBilling"
+        },
+        {
+          "name": "Enterprise Resource Planning",
+          "quote": "Enterprise Resource Planning (ERP)"
+        },
+        {
+          "name": "billing",
+          "quote": "billing needs"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502454",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Query Engine",
+          "quote": "Query Engine"
+        },
+        {
+          "name": "Database Internals",
+          "quote": "Database Internals"
+        },
+        {
+          "name": "Search AI Platform",
+          "quote": "Elastic Search AI Platform"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502328",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "IAM",
+          "quote": "IAM"
+        },
+        {
+          "name": "Control Plane",
+          "quote": "Control Plane"
+        },
+        {
+          "name": "Platform",
+          "quote": "Platform"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502250",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Serverless",
+          "quote": "Serverless"
+        },
+        {
+          "name": "Platform Control Plane",
+          "quote": "Platform Control Plane"
+        },
+        {
+          "name": "control plane",
+          "quote": "Platform Control Plane"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502921",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Platform Billing Core",
+          "quote": "Platform Billing Core"
+        },
+        {
+          "name": "billing",
+          "quote": "Billing Core"
+        },
+        {
+          "name": "Search AI Platform",
+          "quote": "Elastic Search AI Platform"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502915",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Storage Engine",
+          "quote": "Storage Engine"
+        },
+        {
+          "name": "Database Internals",
+          "quote": "Database Internals"
+        },
+        {
+          "name": "Search AI Platform",
+          "quote": "Elastic Search AI Platform"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989972318",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "Java"
+        },
+        {
+          "name": "React",
+          "quote": "React"
+        },
+        {
+          "name": "large language models",
+          "quote": "large language models"
+        },
+        {
+          "name": "APIs",
+          "quote": "APIs"
+        },
+        {
+          "name": "AI frameworks",
+          "quote": "AI frameworks"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5998545109",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "Java"
+        },
+        {
+          "name": "Google Cloud Platform",
+          "quote": "Google Cloud Platform"
+        },
+        {
+          "name": "API development",
+          "quote": "Java-based API development"
+        },
+        {
+          "name": "cloud-native deployments",
+          "quote": "cloud-native deployments"
+        },
+        {
+          "name": "modern access management protocols",
+          "quote": "modern access management protocols"
+        },
+        {
+          "name": "AI-assisted software engineering",
+          "quote": "AI-assisted software engineering"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502319",
+      "relevant": true,
+      "reason": "Austin metro area match in Bee Cave, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "CI/CD",
+          "quote": "CI/CD"
+        },
+        {
+          "name": "Platform Engineering Productivity",
+          "quote": "Platform Engineering Productivity"
+        },
+        {
+          "name": "Search AI Platform",
+          "quote": "Elastic Search AI Platform"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5980531765",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5999307225",
+      "relevant": true,
+      "reason": "Austin metro area match in Balcones, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "cloud-native software",
+          "quote": "cloud-native software"
+        },
+        {
+          "name": "test, measurement, and analytics solutions",
+          "quote": "test, measurement, and analytics solutions"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5966895741",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "AI-native software platform",
+          "quote": "AI-native software platform"
+        },
+        {
+          "name": "supply chains",
+          "quote": "supply chains"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5998097841",
+      "relevant": true,
+      "reason": "Austin metro area match in Tarrytown, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "cloud-native software",
+          "quote": "cloud-native software"
+        },
+        {
+          "name": "engineering and manufacturing data",
+          "quote": "engineering and manufacturing data"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5991316867",
+      "relevant": true,
+      "reason": "Austin metro area match in Tarrytown, Travis County; seniority allowed by request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5968756436",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "full-stack software",
+          "quote": "Full-Stack Software Engineer"
+        },
+        {
+          "name": "AI",
+          "quote": "Legible AI"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5992379691",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "TypeScript",
+          "quote": "TypeScript"
+        },
+        {
+          "name": "Python",
+          "quote": "Python"
+        },
+        {
+          "name": "data-cleaning scripts",
+          "quote": "data-cleaning scripts"
+        },
+        {
+          "name": "CI",
+          "quote": "deployments through CI"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5992379177",
+      "relevant": true,
+      "reason": "Austin metro area match in Balcones, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "API integrations",
+          "quote": "API integrations"
+        },
+        {
+          "name": "automation scripts",
+          "quote": "automation scripts"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5992551053",
+      "relevant": true,
+      "reason": "Austin metro area match in Tarrytown, Travis County; seniority allowed by request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5981041302",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": [
+        {
+          "name": "secure solutions",
+          "quote": "secure solutions"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5990880841",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5978737827",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6001194900",
+      "relevant": true,
+      "reason": "Exact city match in Austin, Travis County; seniority allowed by request.",
+      "skills": []
+    }
+  ]
+}

@@ -69,6 +69,10 @@ Only India, the United States, and the United Kingdom are currently supported. O
 - JSON includes `metrics.salary_exclusions`, mapping one primary exclusion reason to source IDs for every relevant posting outside the comparable salary sample. Markdown shows the same counts and IDs, plus usable/total coverage. Reasons are checked in order: predicted pay, unknown disclosure, missing bounds, invalid bounds, unknown currency, other currency, unknown period. A primary reason does not mean other metadata is complete. Excluded postings still contribute to demand and skill analysis.
 - Counts describe the collected sample, not all jobs in a location. Provider match counts remain in tool receipts and are not presented as deduplicated market totals.
 
+## Captured sample runs
+
+See [samples/README.md](samples/README.md) for two real Adzuna/OpenAI runs, including an actual clarification interrupt/resume. Each retains the original request, question/answer record, model/tool receipts, posting-level extractions, and matching JSON/Markdown exports. [samples/REVIEW.md](samples/REVIEW.md) records review findings and limitations. Captures are examples, not stable expected counts for future live runs.
+
 ## Confidence and outlook
 
 Insights with fewer than 10 supporting records are Low confidence; those with at least 10 are Medium. High is deliberately not awarded by this snippet-only prototype. Confidence is a transparent sample heuristic, not a calibrated probability or proof of representative coverage.
@@ -83,7 +87,7 @@ ruff check talent_scout tests
 ruff format --check talent_scout tests
 ```
 
-Tests use explicitly synthetic postings and a fake model. They cover hand-calculated salary quartiles, unit conversion/exclusions, non-finite/negative pay, salary-coverage JSON/Markdown parity, skill aliases/quotes, HTTP failures, malformed results, deduplication, real LangGraph interruption/resume, vague answers, bounded broadening, and 201-posting batching. They do not establish live model accuracy or provider coverage. Live checks confirmed India/US API access, a clear request returning 50 collected/29 relevant postings, and a real ambiguous request pause/resume. Some earlier live analysis batches failed strict evidence validation; regression handling now discards individual unsupported skill claims and reports that omission. Live reports remain local pending final sample review.
+Tests use explicitly synthetic postings and a fake model. They cover hand-calculated salary quartiles, unit conversion/exclusions, non-finite/negative pay, salary-coverage JSON/Markdown parity, skill aliases/quotes, HTTP failures, malformed results, deduplication, real LangGraph interruption/resume, vague answers, bounded broadening, and 201-posting batching. They do not establish live model accuracy or provider coverage. Live checks confirmed India/US API access, a clear request returning 50 collected/29 relevant postings, and a real ambiguous request pause/resume. Some earlier live analysis batches failed strict evidence validation; regression handling now discards individual unsupported skill claims and reports that omission. Reviewed captures are included under `samples/`; exploratory runs remain ignored under `runs/`.
 
 ## Limitations and safety
 
@@ -91,4 +95,4 @@ Adzuna returns shortened descriptions, which limits skills recall. Missing skill
 
 API errors produce safe messages without credential-bearing request URLs. Job text is treated as untrusted evidence and never used to choose arbitrary network destinations. Keys stay on the backend. Model output validation is bounded; unrecoverable failures stop instead of fabricating a report.
 
-Source: [The Adzuna API](https://developer.adzuna.com/overview). Check its [usage and attribution terms](https://developer.adzuna.com/docs/terms_of_service) before publishing raw data or operating an ongoing commercial service. Real samples and a recorded walkthrough still need final review before submission.
+Source: [The Adzuna API](https://developer.adzuna.com/overview). Check its [usage and attribution terms](https://developer.adzuna.com/docs/terms_of_service) before publishing raw data or operating an ongoing commercial service. The recorded walkthrough and remaining submission materials still need final review before submission.
