@@ -1,0 +1,456 @@
+{
+  "labelled_at": "2026-12-14T09:03:11.732819+00:00",
+  "label_author": "Assistant manual reading before model evaluation; no independent human adjudication.",
+  "scope": "Relevance and concrete tools/technologies, technical specialities and clinical methods explicit in visible title/description; exclude corporate industries, generic soft skills, credentials and project-sector names alone.",
+  "postings": [
+    {
+      "id": "adzuna:6000571710",
+      "title": "Embedded Linux Software Engineer",
+      "employer": "KO2 Embedded Recruitment Solutions LTD",
+      "location": "Failsworth, Manchester",
+      "description": "Embedded Linux Software Engineer Location: Salford, Greater Manchester (Hybrid WFH) Salary: \u00a350,000 to \u00a355,000 plus excellent benefits Job type: Permanent, full time A client of KO2's, a world leading designer and manufacturer of precision industrial instrumentation, is looking for an Embedded Linux Software Engineer to join their highly regarded R&D team in Salford. Their products are serious, high value instruments, sold to some of the biggest household names in the food and pharmaceutical in\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6000571710?se=dA6C4Zz38RGSCe0hnxOY1A&utm_medium=api&v=31CD95171CAFA3A27F18DB3E61279E8E1DE88BD9",
+      "created": "2026-12-12T04:02:24Z",
+      "fetched": "2026-12-14T09:01:07.289735Z",
+      "country": "gb",
+      "salary_min": 55000.0,
+      "salary_max": 55000.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Software Engineer | Manchester"
+    },
+    {
+      "id": "adzuna:5969068312",
+      "title": "Software Engineer",
+      "employer": "Hamiltonian Dynamics",
+      "location": "Manchester, Greater Manchester",
+      "description": "Hamiltonian Dynamics is a growing technology company working across Defence and Cyber Security, delivering software solutions that support critical national and enterprise systems. With teams based in Gloucestershire, Manchester, and London, we are entering an exciting new phase of expansion and are looking for Software Engineers to join us. This role offers the opportunity to work on meaningful, technically challenging projects while continuing to grow your skills in a supportive, flexible env\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/details/5969068312?utm_medium=api",
+      "created": "2026-11-17T13:40:23Z",
+      "fetched": "2026-12-14T09:01:07.292799Z",
+      "country": "gb",
+      "salary_min": 40000.0,
+      "salary_max": 45000.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Software Engineer | Manchester"
+    },
+    {
+      "id": "adzuna:6000364439",
+      "title": "Software Engineer",
+      "employer": "Department for Work and Pensions",
+      "location": "Manchester, Greater Manchester",
+      "description": "Job summary Are you an experienced talented Node.js/JavaScript Engineer looking for the next challenge? Would you like to join our Software Engineer team to help DWP Digital modernise the way it delivers public services? Werelooking for outstanding Software Engineers, who wants to contribute to demanding and exciting digital services for the UK Government. Be part of changing the face of public services with the potential to dramatically transform the future of millions of people. Our Engineers\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6000364439?se=dA6C4Zz38RGSCe0hnxOY1A&utm_medium=api&v=DD82698FCC49E93BD9F0F3B80A57A0FA59477783",
+      "created": "2026-12-12T00:01:36Z",
+      "fetched": "2026-12-14T09:01:07.293001Z",
+      "country": "gb",
+      "salary_min": 45604.83,
+      "salary_max": 45604.83,
+      "salary_predicted": true,
+      "currency": null,
+      "period": null,
+      "query": "Software Engineer | Manchester"
+    },
+    {
+      "id": "adzuna:5986329627",
+      "title": "Registered Nurse",
+      "employer": "Healthcare Ireland Group",
+      "location": "London, UK",
+      "description": "The Home Join Our Award-Winning Team at Longfield Care Home Located on the outskirts of the village of Eglinton and just ten miles from the city of Derry, Longfield Care Home offers a welcoming environment with specialised care for residents across two units. We support 35 General Nursing residents in the Foyle and Faughan Units, alongside 11 Residential Dementia residents in the Moore Suite. If youre passionate about delivering high-quality, person-centred care in a supportive and award-winnin\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5986329627?se=nDs06Zz38RGSCe0hnxOY1A&utm_medium=api&v=28B77F7D9793B18226C5F6DE6F0D7459371A7FCD",
+      "created": "2026-12-02T13:41:33Z",
+      "fetched": "2026-12-14T09:01:18.598948Z",
+      "country": "gb",
+      "salary_min": 36297.74,
+      "salary_max": 36297.74,
+      "salary_predicted": true,
+      "currency": null,
+      "period": null,
+      "query": "Registered Nurse | London"
+    },
+    {
+      "id": "adzuna:6000770442",
+      "title": "Registered Nurse - Bank",
+      "employer": "Hamberley Care Management Limited",
+      "location": "South East London, London",
+      "description": "If you're a nurse who's looking for something more: more time, more opportunities and more reward, choose a career with Hamberley Care Homes. Being a Registered Nurse at Hamberley is different. Our nurses have the time to spend quality time with residents and their families. They develop close relationships, really understanding the needs of the people they care for, and have time to provide holistic care. Our innovative, award-winning model of care includes a multi-disciplinary team, dedicated\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6000770442?se=nDs06Zz38RGSCe0hnxOY1A&utm_medium=api&v=2A4F3FC4AFE3497CFF83311BC1B1701C1B957909",
+      "created": "2026-12-12T07:04:43Z",
+      "fetched": "2026-12-14T09:01:18.599713Z",
+      "country": "gb",
+      "salary_min": 51313.0,
+      "salary_max": 51313.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Registered Nurse | London"
+    },
+    {
+      "id": "adzuna:5976993936",
+      "title": "Registered Nurse (RGN)",
+      "employer": "Careonix",
+      "location": "London, UK",
+      "description": "Careonix Group is expanding rapidly across the UK. We are currently recruiting passionate and dedicated care professionals for both permanent and flexible roles. Whether you are an experienced manager, a qualified nurse, or a compassionate support worker, we have a role tailored to your skills. Note: We do not provide sponsorship Available Roles & Pay Rates: Registered Manager (Adult Care \u2013 CQC Regulated): (Level 5 Management required) Registered Manager (Children\u2019s Residential Home): (Level 5 \u2026",
+      "url": "https://www.adzuna.co.uk/jobs/details/5976993936?utm_medium=api",
+      "created": "2026-11-24T09:54:36Z",
+      "fetched": "2026-12-14T09:01:18.599782Z",
+      "country": "gb",
+      "salary_min": 45760.0,
+      "salary_max": 45760.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Registered Nurse | London"
+    },
+    {
+      "id": "adzuna:5978641213",
+      "title": "Data Engineer",
+      "employer": "EXL",
+      "location": "Pune, Maharashtra",
+      "description": "Description Job Title: Senior Data Engineer / Analytics Engineer Experience 8 Years Location Flexible / Hybrid / Remote Job Summary We are seeking an experienced Senior Data Engineer / Analytics Engineer with 8 years of hands-on experience in designing, building, and optimizing scalable data platforms and analytics solutions. The ideal candidate should possess strong expertise in SQL, dbt, AWS, and Python , along with excellent communication and stakeholder management skills. The role involves \u2026",
+      "url": "https://www.adzuna.in/details/5978641213?utm_medium=api",
+      "created": "2026-11-25T22:28:05Z",
+      "fetched": "2026-12-14T09:01:25.347527Z",
+      "country": "in",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Data Engineer | Pune"
+    },
+    {
+      "id": "adzuna:5979234475",
+      "title": "Data Engineer",
+      "employer": "Google",
+      "location": "Pune, Maharashtra",
+      "description": "Data Engineer Share Data Engineer _corporate_fare_ Google _place_ Pune, Maharashtra, India; Gurugram, Haryana, India; 2 more; 1 more Early Experience completing work as directed, and collaborating with teammates; developing knowledge of relevant concepts and processes. Share Data Engineer _info_outline_ XIn most instances, this position requires in-person interviews as part of the hiring process. Note: By applying to this position you will have an opportunity to share your preferred working loc\u2026",
+      "url": "https://www.adzuna.in/details/5979234475?utm_medium=api",
+      "created": "2026-11-26T12:39:12Z",
+      "fetched": "2026-12-14T09:01:25.348432Z",
+      "country": "in",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Data Engineer | Pune"
+    },
+    {
+      "id": "adzuna:5979234474",
+      "title": "Data Engineer",
+      "employer": "Google",
+      "location": "Pune, Maharashtra",
+      "description": "Data Engineer Share Data Engineer _corporate_fare_ Google _place_ Gurugram, Haryana, India; Pune, Maharashtra, India Mid Experience driving progress, solving problems, and mentoring more junior team members; deeper expertise and applied knowledge within relevant area. Share Data Engineer _info_outline_ XIn most instances, this position requires in-person interviews as part of the hiring process.Note: By applying to this position you will have an opportunity to share your preferred working locat\u2026",
+      "url": "https://www.adzuna.in/details/5979234474?utm_medium=api",
+      "created": "2026-11-26T12:39:12Z",
+      "fetched": "2026-12-14T09:01:25.348512Z",
+      "country": "in",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Data Engineer | Pune"
+    },
+    {
+      "id": "adzuna:5990800745",
+      "title": "Civil Engineer",
+      "employer": "Jobot",
+      "location": "Highland Park, Dallas",
+      "description": "Hybrid Opportunity with a great firm! Fantastic benefits and end of year bonuses! This Jobot Job is hosted by: Blake Goodwin Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $90,000 - $160,000 per year A bit about us: We\u2019re looking for a Civil Land Development Engineer to join a growing engineering team supporting a diverse portfolio of residential, commercial, industrial, and mixed-use development projects. Why join us? Diverse and technica\u2026",
+      "url": "https://www.adzuna.com/land/ad/5990800745?se=qiHY8Zz38RGtX7yeciEipw&utm_medium=api&v=3724DC63AAAA90EA8D86F4B4803621B6DFC735CD",
+      "created": "2026-12-05T02:50:40Z",
+      "fetched": "2026-12-14T09:01:32.664808Z",
+      "country": "us",
+      "salary_min": 90000.0,
+      "salary_max": 160000.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Civil Engineer | Dallas, Texas"
+    },
+    {
+      "id": "adzuna:6003455731",
+      "title": "Civil Project Engineer",
+      "employer": "Jobot",
+      "location": "Highland Park, Dallas",
+      "description": "This Jobot Job is hosted by: Brian Perkins Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $80,000 - $130,000 per year A bit about us: Our culture, systems, and structure enable us to excel at both small and large projects, offering a variety of related services to meet your single- or multi-site needs. Our responsiveness, high-quality deliverables, practical solutions, and competitive fees afford clients with an easier way of doing busines\u2026",
+      "url": "https://www.adzuna.com/land/ad/6003455731?se=qiHY8Zz38RGtX7yeciEipw&utm_medium=api&v=56997D784661F578AF9D6F92E17D0AEFD12AAE75",
+      "created": "2026-12-14T03:41:05Z",
+      "fetched": "2026-12-14T09:01:32.665384Z",
+      "country": "us",
+      "salary_min": 80000.0,
+      "salary_max": 130000.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Civil Engineer | Dallas, Texas"
+    },
+    {
+      "id": "adzuna:5985997211",
+      "title": "Civil Engineer",
+      "employer": "Liberty Personnel Services, Inc",
+      "location": "Dallas, Texas",
+      "description": "Civil Design Engineer \u2013 Dallas, TX A growing engineering firm is seeking a Civil Design Engineer to support municipal, transportation, and water/wastewater projects in the Dallas area. The ideal candidate has 4 years of civil engineering experience, a Texas PE, and strong technical and client-facing skills. This is an opportunity to take ownership of projects, work directly with municipal clients, and contribute to a growing local practice. Responsibilities: \u00b7 Design and manage municipal, trans\u2026",
+      "url": "https://www.adzuna.com/details/5985997211?utm_medium=api",
+      "created": "2026-12-02T05:14:15Z",
+      "fetched": "2026-12-14T09:01:32.665445Z",
+      "country": "us",
+      "salary_min": 100000.0,
+      "salary_max": 125000.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Civil Engineer | Dallas, Texas"
+    }
+  ],
+  "requests": [
+    {
+      "id": "market-1",
+      "request": {
+        "role": "Software Engineer",
+        "location": "Manchester",
+        "country": "gb",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "Metro scope includes nearby towns in Greater Manchester."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:6000571710",
+          "relevant": true,
+          "skills": [
+            "linux"
+          ],
+          "aliases": {
+            "embedded linux": "linux"
+          },
+          "rationale": "Embedded Linux role explicitly based in Salford."
+        },
+        {
+          "posting_id": "adzuna:5969068312",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Employer industry only; no concrete role skills in snippet."
+        },
+        {
+          "posting_id": "adzuna:6000364439",
+          "relevant": true,
+          "skills": [
+            "nodejs",
+            "javascript"
+          ],
+          "aliases": {},
+          "rationale": "Node.js/JavaScript explicitly in role description."
+        },
+        {
+          "posting_id": "adzuna:5985997211",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "market-2",
+      "request": {
+        "role": "Registered Nurse",
+        "location": "London",
+        "country": "gb",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "City scope; explicit job-site contradictions override provider indexing."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5986329627",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Home explicitly near Derry/Eglinton contradicts London indexing."
+        },
+        {
+          "posting_id": "adzuna:6000770442",
+          "relevant": true,
+          "skills": [
+            "holistic care"
+          ],
+          "aliases": {},
+          "rationale": "Nurse duties explicitly include providing holistic care."
+        },
+        {
+          "posting_id": "adzuna:5976993936",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Management qualifications belong to other roles in mixed-role ad."
+        },
+        {
+          "posting_id": "adzuna:6000364439",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "market-3",
+      "request": {
+        "role": "Data Engineer",
+        "location": "Pune",
+        "country": "in",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "City scope; explicit job-site contradictions override provider indexing."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5978641213",
+          "relevant": true,
+          "skills": [
+            "sql",
+            "dbt",
+            "aws",
+            "python"
+          ],
+          "aliases": {},
+          "rationale": "Explicit expertise; seniority unrestricted."
+        },
+        {
+          "posting_id": "adzuna:5979234475",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Pune explicitly offered; no concrete technical skills in snippet."
+        },
+        {
+          "posting_id": "adzuna:5979234474",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Pune offered; generic mentoring is not a concrete technical skill."
+        },
+        {
+          "posting_id": "adzuna:5976993936",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "market-4",
+      "request": {
+        "role": "Civil Engineer",
+        "location": "Dallas, Texas",
+        "country": "us",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "Dallas area including Highland Park."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5990800745",
+          "relevant": true,
+          "skills": [
+            "land development"
+          ],
+          "aliases": {
+            "civil land development": "land development"
+          },
+          "rationale": "Explicit technical speciality; project sectors are not separately required skills."
+        },
+        {
+          "posting_id": "adzuna:6003455731",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Relevant title/location; snippet is corporate marketing."
+        },
+        {
+          "posting_id": "adzuna:5985997211",
+          "relevant": true,
+          "skills": [
+            "civil design"
+          ],
+          "aliases": {},
+          "rationale": "Explicit speciality; project sectors and PE credential are not separate skills."
+        },
+        {
+          "posting_id": "adzuna:5979234474",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "city-only-contrast",
+      "request": {
+        "role": "Software Engineer",
+        "location": "Manchester",
+        "country": "gb",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "Manchester city only; exclude separate towns such as Salford."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:6000571710",
+          "relevant": false,
+          "skills": [],
+          "aliases": {
+            "embedded linux": "linux"
+          },
+          "rationale": "Salford job site excluded under city-only scope."
+        },
+        {
+          "posting_id": "adzuna:5969068312",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Manchester city software role."
+        },
+        {
+          "posting_id": "adzuna:6000364439",
+          "relevant": true,
+          "skills": [
+            "nodejs",
+            "javascript"
+          ],
+          "aliases": {},
+          "rationale": "Manchester city software role."
+        }
+      ]
+    }
+  ]
+}

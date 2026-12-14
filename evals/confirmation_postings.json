@@ -1,0 +1,212 @@
+{
+  "labelled_at": "2026-12-14T09:06:15.959452+00:00",
+  "label_author": "Assistant manual labels frozen before confirmation model evaluation; no independent human adjudication.",
+  "scope": "Same concrete-skill policy as development set; licences, benefits and generic tasks excluded.",
+  "postings": [
+    {
+      "id": "adzuna:5979404070",
+      "title": "Software Engineer",
+      "employer": "Capgemini",
+      "location": "Manchester, Greater Manchester",
+      "description": "Job Title : Software Engineer Location : Manchester About the Job you are considering: we are seeking a highly skilled Senior Software Engineer / Lead Developer with expertise in Java, Python, Spring Boot, Oracle Database, and AI ecosystem technologies to support the design, development, and modernization of enterprise applications. The successful candidate will play a critical role in delivering scalable, secure, and high-performing solutions while leveraging emerging AI technologies such as L\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/details/5979404070?utm_medium=api",
+      "created": "2026-11-26T10:06:31Z",
+      "fetched": "2026-12-14T09:05:17.321230Z",
+      "country": "gb",
+      "salary_min": 49290.45,
+      "salary_max": 49290.45,
+      "salary_predicted": true,
+      "currency": null,
+      "period": null,
+      "query": "Software Engineer | Manchester"
+    },
+    {
+      "id": "adzuna:5990932484",
+      "title": "Registered Nurse",
+      "employer": "Aria Care",
+      "location": "New Malden, South West London",
+      "description": "Job summary About the Home: Brook House Nursing Home, 8a Nelson Road, New Malden, KT3 5EA 32 Bedded, Residential, Nursing & Dementia Home CQC Rating Good Rated 9.6 on Carehome.co.uk About the role Registered Nurse NMC Pin Required Bank Hours Required \u00a321.50ph Pay Rate What will Care UK Offer you? Long Service Awards Employee Discount Scheme Blue Light Discount Card Plenty of opportunities to develop your career And much more! As a caring Registered Nurse at Care UK, you will lead an amazing car\u2026",
+      "url": "https://www.adzuna.co.uk/jobs/details/5990932484?utm_medium=api",
+      "created": "2026-12-05T10:17:13Z",
+      "fetched": "2026-12-14T09:05:20.970372Z",
+      "country": "gb",
+      "salary_min": 44720.0,
+      "salary_max": 44720.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Registered Nurse | London"
+    },
+    {
+      "id": "adzuna:5989224273",
+      "title": "Data Engineer",
+      "employer": "Omterra",
+      "location": "Pune, Maharashtra",
+      "description": "Company: Siemens Energy Industrial Turbomachinery India Private Limited Organization: O CFO Business Unit: Transformation of Industry Full / Part time: Full-time Experience Level: Professional / Experienced A Snapshot of Your Day You will work in an Agile team environment where you contribute to building and maintaining data pipelines, applications, and analytics solutions that directly support finance operations. Your day involves collaborating with teammates during stand-ups, refining code th\u2026",
+      "url": "https://www.adzuna.in/details/5989224273?utm_medium=api",
+      "created": "2026-12-04T12:43:37Z",
+      "fetched": "2026-12-14T09:05:23.744583Z",
+      "country": "in",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Data Engineer | Pune"
+    },
+    {
+      "id": "adzuna:5970341733",
+      "title": "Civil Engineer",
+      "employer": "Gpac",
+      "location": "Highland Park, Dallas",
+      "description": "We are looking for a Civil Engineer, with a passion to deliver excellence ! Our primary focus is working hard to ensure that projects are planned, designed & managed to meet not only high expectations, but to exceed their clients\u2019 goals. As our team continues to grow, we are seeking a highly motivated Engineer to join their management team. What does the firm offer you? Flexible work schedule, work/ life balance - Hybrid option(after 6months) Partnership track, ability to obtain quick advanceme\u2026",
+      "url": "https://www.adzuna.com/details/5970341733?utm_medium=api",
+      "created": "2026-11-18T08:22:51Z",
+      "fetched": "2026-12-14T09:05:27.830408Z",
+      "country": "us",
+      "salary_min": 100000.0,
+      "salary_max": 140000.0,
+      "salary_predicted": false,
+      "currency": null,
+      "period": null,
+      "query": "Civil Engineer | Dallas, Texas"
+    }
+  ],
+  "requests": [
+    {
+      "id": "confirmation-1",
+      "request": {
+        "role": "Software Engineer",
+        "location": "Manchester",
+        "country": "gb",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "Metro scope includes nearby towns in Greater Manchester."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5979404070",
+          "relevant": true,
+          "skills": [
+            "java",
+            "python",
+            "spring boot",
+            "oracle database",
+            "ai ecosystem technologies"
+          ],
+          "aliases": {
+            "ai": "ai ecosystem technologies"
+          },
+          "rationale": "Explicit named expertise, including AI ecosystem technologies."
+        },
+        {
+          "posting_id": "adzuna:5970341733",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "confirmation-2",
+      "request": {
+        "role": "Registered Nurse",
+        "location": "London",
+        "country": "gb",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "City scope; explicit job-site contradictions override provider indexing."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5990932484",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "NMC Pin is a qualification; care-home categories and benefits are not role skills."
+        },
+        {
+          "posting_id": "adzuna:5979404070",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "confirmation-3",
+      "request": {
+        "role": "Data Engineer",
+        "location": "Pune",
+        "country": "in",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "City scope; explicit job-site contradictions override provider indexing."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5989224273",
+          "relevant": true,
+          "skills": [
+            "agile",
+            "data pipelines"
+          ],
+          "aliases": {},
+          "rationale": "Explicit Agile team workflow and building/maintaining data pipelines."
+        },
+        {
+          "posting_id": "adzuna:5990932484",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    },
+    {
+      "id": "confirmation-4",
+      "request": {
+        "role": "Civil Engineer",
+        "location": "Dallas, Texas",
+        "country": "us",
+        "seniority": null,
+        "work_mode": null,
+        "currency": null,
+        "questions": [],
+        "assumptions": [
+          "Dallas area including Highland Park."
+        ]
+      },
+      "cases": [
+        {
+          "posting_id": "adzuna:5970341733",
+          "relevant": true,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Generic engineer duties and benefits; no concrete speciality, tool or method in visible snippet."
+        },
+        {
+          "posting_id": "adzuna:5989224273",
+          "relevant": false,
+          "skills": [],
+          "aliases": {},
+          "rationale": "Deliberately paired unrelated real role and market."
+        }
+      ]
+    }
+  ]
+}

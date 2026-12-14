@@ -328,7 +328,7 @@ def test_more_than_200_postings_are_batched():
     result = create_graph(model, t, target=200).invoke(
         {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "large"}}
     )
-    assert max(model.batch_sizes) <= 25 and sum(model.batch_sizes) == 201
+    assert max(model.batch_sizes) <= 10 and sum(model.batch_sizes) == 201
     assert result["brief"].metrics.relevant == 201
 
 
@@ -704,3 +704,124 @@ def test_labelled_regression_claims_match_captured_sources():
         )
     assert any(label["expected_supported"] for label in labels)
     assert any(not label["expected_supported"] for label in labels)
+
+
+def test_skill_coverage_review_only_revisits_relevant_empty_records():
+    from talent_scout.semantics import recover_empty_skills
+
+    empty = posting("empty", description="This role uses SQL.")
+    irrelevant = posting("irrelevant")
+    populated = posting("populated")
+    entries = [
+        extraction(empty, skills=[]),
+        extraction(irrelevant, relevant=False, skills=[]),
+        extraction(populated),
+    ]
+    seen = []
+
+    def reviewer(model, schema, instruction, data, validator):
+        seen.extend(p["id"] for p in data["postings"])
+        result = Batch(
+            postings=[extraction(empty, skills=[SkillEvidence(name="SQL", quote="SQL")])]
+        )
+        validator(result)
+        return result
+
+    assert recover_empty_skills(None, [empty, irrelevant, populated], entries, reviewer) == []
+    assert seen == [empty.id]
+    assert [s.name for s in entries[0].skills] == ["SQL"]
+    assert not entries[1].relevant and entries[1].skills == []
+    assert len(entries[2].skills) == 3
+
+
+def test_skill_coverage_outage_retains_relevance_and_empty_skills():
+    from talent_scout.semantics import recover_empty_skills
+
+    p = posting()
+    e = extraction(p, skills=[])
+
+    def unavailable(*args):
+        raise ScoutError("Unavailable")
+
+    warnings = recover_empty_skills(None, [p], [e], unavailable)
+    assert e.relevant and e.skills == []
+    assert "coverage review failed" in warnings[0]
+
+
+def test_quote_rejection_triggers_coverage_before_context_verification():
+    class QuoteRecoveryModel(FakeModel):
+        def __init__(self):
+            super().__init__()
+            self.extraction_calls = 0
+
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                if schema is Batch:
+                    self.extraction_calls += 1
+                    data = json.loads(messages[1].content)
+                    name = "Rust" if self.extraction_calls == 1 else "SQL"
+                    return Batch(
+                        postings=[
+                            dict(
+                                posting_id=p["id"],
+                                relevant=True,
+                                reason="Synthetic role match",
+                                skills=[dict(name=name, quote=name)],
+                            )
+                            for p in data["postings"]
+                        ]
+                    )
+                return original.invoke(messages)
+
+            return SimpleNamespace(invoke=invoke)
+
+    model = QuoteRecoveryModel()
+    t, _ = fixture_tool([posting()])
+    result = create_graph(model, t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"},
+        {"configurable": {"thread_id": "quote-recovery"}},
+    )
+    assert model.extraction_calls == 2
+    assert [s.name for s in result["extractions"][0].skills] == ["SQL"]
+    assert any(f.key == "skill:sql" for f in result["brief"].metrics.facts)
+    assert any("Discarded 1" in warning for warning in result["brief"].warnings)
+
+
+def test_one_fabricated_approval_context_does_not_withhold_other_valid_claims():
+    from talent_scout.semantics import verify_skills
+
+    p = posting(description="This role uses SQL and Python.")
+    e = extraction(
+        p,
+        skills=[
+            SkillEvidence(name="SQL", quote="SQL"),
+            SkillEvidence(name="Python", quote="Python"),
+        ],
+    )
+
+    def reviewer(model, schema, instruction, data, validator):
+        audit = SkillAudit(
+            claims=[
+                dict(
+                    claim_id=0,
+                    supported=True,
+                    context="This role uses SQL and Python.",
+                    reason="Explicit role context",
+                ),
+                dict(
+                    claim_id=1,
+                    supported=True,
+                    context="Fabricated Python requirement.",
+                    reason="Invalid context",
+                ),
+            ]
+        )
+        validator(audit)
+        return audit
+
+    reviews, _ = verify_skills(None, [p], [e], reviewer)
+    assert [s.name for s in e.skills] == ["SQL"]
+    assert [r.supported for r in reviews] == [True, False]
+    assert "not verbatim" in reviews[1].reason

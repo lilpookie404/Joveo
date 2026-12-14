@@ -22,3 +22,6 @@ python evals/evaluate_semantics.py --live --output runs/semantic-evaluation-new.
 The command refuses to overwrite an existing result. It uses captured source text, holds relevance fixed and evaluates candidate skills only. Run from the project root after configuring credentials. Default offline tests never make these calls.
 
 Original sample briefs remain historical snapshots and preserve the earlier defects. New graph runs apply the verifier before statistics, export `skill_reviews`, and use a summary generated from computed sample facts. The recorded evaluation does not regenerate or retroactively correct the historical briefs.
+
+
+For the subsequent evaluation on genuinely new postings, including skill recall and relevance, see [FRESH_REVIEW.md](FRESH_REVIEW.md). The original result above remains a historical targeted regression run.

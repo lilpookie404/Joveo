@@ -1,12 +1,24 @@
 """Independent, bounded review of role-specific skills before aggregation."""
 
-from .analysis import validate_skill_audit
+from .analysis import validate_batch, validate_skill_audit, validate_skill_audit_ids
 from .errors import ScoutError
-from .schemas import Extraction, Posting, SkillAudit, SkillReview
+from .schemas import Batch, Extraction, Posting, SkillAudit, SkillReview
 
 AUDIT_BATCH_SIZE = 30
+SKILL_SCOPE = (
+    "Skills mean concrete tools, technologies, technical methods, clinical care methods, "
+    "or technical specialities explicitly attached to the role. A technical speciality "
+    "in a role title is allowed, but the full job title is not itself a skill. "
+    "Clinical methods such as holistic care and specialities such as civil design or "
+    "land development count even without a named software tool. Do not treat project "
+    "sectors (municipal, transportation, residential, water/wastewater) alone as skills; "
+    "require an explicit method, tool or technical speciality rather than just the type "
+    "of project served. A care-home category, patient population or medical condition "
+    "alone is also a setting, not evidence that this role requires that skill. "
+    "Exclude qualifications/licences and generic soft skills. "
+)
 AUDIT_INSTRUCTION = (
-    "Independently verify each proposed skill against its source posting. "
+    SKILL_SCOPE + "Independently verify each proposed skill against its source posting. "
     "Return exactly one verdict per claim_id. Approve only when the source "
     "ties the skill to this role's duties, requirements, team work or technologies. "
     "Reject employer names (AI in Legible AI), branding (Search AI Platform), "
@@ -17,6 +29,49 @@ AUDIT_INSTRUCTION = (
     "that establishes its use for this job. If unclear, reject. For rejections use "
     "empty context. Explain each verdict briefly. Do not change role relevance."
 )
+
+
+def recover_empty_skills(model, postings: list[Posting], entries: list[Extraction], invoke):
+    """Give already-relevant empty records a focused coverage pass before verification."""
+    by_id = {p.id: p for p in postings}
+    empty = [entry for entry in entries if entry.relevant and not entry.skills]
+    if not empty:
+        return []
+    sources = [by_id[entry.posting_id] for entry in empty]
+
+    def validate(result):
+        validate_batch(sources, result.postings, check_quotes=False)
+        if any(not entry.relevant for entry in result.postings):
+            raise ValueError("Coverage review cannot change established relevance")
+
+    try:
+        result = invoke(
+            model,
+            Batch,
+            SKILL_SCOPE + "Review skill coverage only for these already-relevant postings. "
+            "For every posting set relevant=true and keep its ID. Read the entire title "
+            "and snippet. Enumerate every explicit tool, technology, clinical method and "
+            "technical speciality, including specialities in titles. Do not omit explicit "
+            "skills just because surrounding text is marketing. Copy exact skill names "
+            "inside exact supporting quotes. Empty skills is correct when none are stated. "
+            "Do not invent context or infer requirements from industry or setting. "
+            "These are candidates; a separate role-context check follows.",
+            {
+                "postings": [
+                    {"id": p.id, "title": p.title, "description": p.description} for p in sources
+                ]
+            },
+            validate,
+        )
+        recovered = {entry.posting_id: entry.skills for entry in result.postings}
+        for entry in empty:
+            entry.skills = recovered[entry.posting_id]
+        return []
+    except ScoutError:
+        return [
+            f"Skill coverage review failed for {len(empty)} relevant postings; "
+            "their skills remain unavailable, while relevance was retained."
+        ]
 
 
 def verify_skills(model, postings: list[Posting], entries: list[Extraction], invoke):
@@ -53,13 +108,22 @@ def verify_skills(model, postings: list[Posting], entries: list[Extraction], inv
                     ],
                     "claims": chunk,
                 },
-                lambda audit, sources=sources, chunk=chunk: validate_skill_audit(
-                    sources, chunk, audit
-                ),
+                lambda audit, chunk=chunk: validate_skill_audit_ids(chunk, audit),
             )
             decisions = {decision.claim_id: decision for decision in audit.claims}
             for claim in chunk:
                 decision = decisions[claim["claim_id"]]
+                try:
+                    validate_skill_audit(sources, [claim], SkillAudit(claims=[decision]))
+                except ValueError:
+                    # Valid IDs preserve attribution: only this invalid context is withheld.
+                    decision = decision.model_copy(
+                        update={
+                            "supported": False,
+                            "context": "",
+                            "reason": "Approval withheld: context is not verbatim source evidence for this skill.",
+                        }
+                    )
                 reviews.append(
                     SkillReview(
                         **{k: v for k, v in claim.items() if k != "claim_id"},

@@ -2,7 +2,7 @@
 
 ## Architecture
 
-The application is an explicit LangGraph StateGraph with typed state. Interpretation routes either to clarification or to planning. The model calls a LangChain search tool against Adzuna; backend validation limits countries, pages, geography, date windows, and attempts. The analysis node processes only unseen records in batches of 25, then routes back to planning if evidence is thin. There are at most two broadenings after the first search.
+The application is an explicit LangGraph StateGraph with typed state. Interpretation routes either to clarification or to planning. The model calls a LangChain search tool against Adzuna; backend validation limits countries, pages, geography, date windows, and attempts. The analysis node processes only unseen records in batches of 10, then routes back to planning if evidence is thin. There are at most two broadenings after the first search.
 
 Pydantic defines the request, search plan, job evidence, extracted skills, metrics, and brief. Python computes counts and salary statistics rather than asking the model to perform arithmetic. The final structured model result selects useful insights; code publishes their canonical metrics, evidence IDs, and supporting counts. Markdown is rendered from the same brief as JSON.
 
@@ -18,7 +18,7 @@ Salary predictions are excluded from advertised-pay statistics. Unknown periods/
 
 Insight confidence is Low below ten supporting records and Medium otherwise; High is withheld for snippet-only evidence. The required hiring outlook is explicitly provisional: postings measure observed demand, not candidate supply. The simple demand heuristic is explained in the README and is not a prediction of time to hire.
 
-Transient jobs failures use bounded retries, malformed outputs get a bounded correction attempt, and failed batches lower analysis coverage. Completely failed API access stops without a fabricated brief. Summaries now use computed sample facts rather than model-authored trend claims. Semantic verdicts and role relevance remain fallible, so client-facing output needs review. The focused 26-claim regression evaluation rejected five known branding errors and retained 21 labelled skills; this is not a general accuracy benchmark.
+Transient jobs failures use bounded retries, malformed outputs get a bounded correction attempt, and failed batches lower analysis coverage. Completely failed API access stops without a fabricated brief. Summaries now use computed sample facts rather than model-authored trend claims. Semantic verdicts and role relevance remain fallible, so client-facing output needs review. The original 26-claim regression rejected five known branding errors and retained 21 labelled skills. A later 16-source evaluation exposed omitted explicit skills and broad-label errors despite matching all 27 curated relevance judgments. Development fixes and weaker confirmation retests are both preserved in evals/FRESH_REVIEW.md; no general-accuracy claim is made.
 
 ## Next work
 

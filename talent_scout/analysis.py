@@ -211,12 +211,16 @@ def validate_batch(postings: list[Posting], entries: list[Extraction], check_quo
                 raise ValueError("Skill name and supporting quote must occur in the supplied text.")
 
 
+def validate_skill_audit_ids(claims: list[dict], audit: SkillAudit) -> None:
+    ids = [decision.claim_id for decision in audit.claims]
+    if len(ids) != len(set(ids)) or set(ids) != {claim["claim_id"] for claim in claims}:
+        raise ValueError("Audit must return exactly one verdict per supplied claim")
+
+
 def validate_skill_audit(postings: list[Posting], claims: list[dict], audit: SkillAudit) -> None:
     """Require a complete verdict set and verbatim context for every approval."""
+    validate_skill_audit_ids(claims, audit)
     expected = {claim["claim_id"]: claim for claim in claims}
-    ids = [decision.claim_id for decision in audit.claims]
-    if len(ids) != len(set(ids)) or set(ids) != set(expected):
-        raise ValueError("Audit must return exactly one verdict per supplied claim")
     by_id = {posting.id: posting for posting in postings}
     for decision in audit.claims:
         if not decision.supported:
@@ -249,3 +253,16 @@ def grounded_summary(metrics: Metrics) -> str:
             "postings; salary statistics use their range midpoints."
         )
     return summary + "No comparable advertised salary sample is available."
+
+
+def retain_supported_quotes(postings: list[Posting], entries: list[Extraction]) -> int:
+    """Discard textually unsupported candidates before deciding coverage is missing."""
+    by_id = {posting.id: posting for posting in postings}
+    removed = 0
+    for entry in entries:
+        supported = [
+            skill for skill in entry.skills if skill_supported(by_id[entry.posting_id], skill)
+        ]
+        removed += len(entry.skills) - len(supported)
+        entry.skills = supported
+    return removed

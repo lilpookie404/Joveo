@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "relevance_correct": 19,
+    "cases": 19,
+    "skill_tp": 9,
+    "skill_fp": 3,
+    "skill_fn": 3,
+    "skill_precision": 0.75,
+    "skill_recall": 0.75
+  },
+  "policy-development": {
+    "relevance_correct": 19,
+    "cases": 19,
+    "skill_tp": 10,
+    "skill_fp": 0,
+    "skill_fn": 2,
+    "skill_precision": 1.0,
+    "skill_recall": 0.8333333333333334
+  },
+  "unseen-confirmation": {
+    "relevance_correct": 8,
+    "cases": 8,
+    "skill_tp": 4,
+    "skill_fp": 1,
+    "skill_fn": 3,
+    "skill_precision": 0.8,
+    "skill_recall": 0.5714285714285714
+  },
+  "coverage-development": {
+    "relevance_correct": 19,
+    "cases": 19,
+    "skill_tp": 10,
+    "skill_fp": 0,
+    "skill_fn": 2,
+    "skill_precision": 1.0,
+    "skill_recall": 0.8333333333333334
+  },
+  "final-development": {
+    "relevance_correct": 19,
+    "cases": 19,
+    "skill_tp": 12,
+    "skill_fp": 0,
+    "skill_fn": 0,
+    "skill_precision": 1.0,
+    "skill_recall": 1.0
+  },
+  "confirmation-retest": {
+    "relevance_correct": 8,
+    "cases": 8,
+    "skill_tp": 4,
+    "skill_fp": 3,
+    "skill_fn": 3,
+    "skill_precision": 0.5714285714285714,
+    "skill_recall": 0.5714285714285714
+  }
+}
