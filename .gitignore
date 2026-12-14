@@ -1,0 +1,22 @@
+# Private assessment documents and working plans
+/plans/
+/Joveo_Talent_Agent_Assessment.pdf
+/PROJECT_TASKS.md
+/detailed.md
+
+# Local credentials (keep placeholder examples publishable)
+.env
+.env.*
+!.env.example
+
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local system files
+.DS_Store
