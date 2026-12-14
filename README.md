@@ -1,7 +1,93 @@
 # Talent Market Scout Agent
 
-This repository contains my AI Enablement Engineer assignment: a Talent Market Scout Agent that turns a hiring request into an evidence-backed talent market brief.
+This is my AI Enablement Engineer assignment: a Python/LangGraph agent that turns a hiring request into an evidence-backed talent market brief using real Adzuna job advertisements.
 
-The planned application uses Python, LangGraph, and LangChain to gather real job postings, clarify ambiguous requests, and summarize demand, compensation, and skills.
+The local CLI supports clarification with a real checkpointed pause/resume, model-selected tool calls, bounded search broadening, batched analysis, and JSON/Markdown exports. It is an assessment prototype, not an exhaustive labour-market data product.
 
-Implementation is in progress. Setup and usage instructions will be added as the application is built.
+## Setup
+
+Python 3.11+ is required; the current environment was tested with Python 3.14. Use a local environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock
+python -m pip install -e .
+```
+
+`requirements.lock` records the dependency versions tested during development, including test tools. For development without the snapshot, use `python -m pip install -e '.[dev]'`.
+
+Copy `.env.example` to `.env` and configure `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `OPENAI_API_KEY`. The default model is `gpt-5.4-mini`; set `OPENAI_MODEL` to a compatible model available to your account. Real calls use your provider quota and may incur costs.
+
+Credentials can instead remain in external secure files: set `ADZUNA_APP_ID_FILE`, `ADZUNA_APP_KEY_FILE`, and `OPENAI_API_KEY_FILE` to their file paths. The backend reads them directly. Never commit credentials. `.env`, local outputs, and private planning documents are ignored.
+
+## Run
+
+```sh
+talent-scout "Data Analyst, Bangalore"
+talent-scout "Engineer, Texas"
+```
+
+The second request should ask which engineering discipline and geographical scope you mean. Enter one answer per displayed question. The process resumes the same thread using `Command(resume=...)`. A maximum of two clarification rounds prevents endless questioning.
+
+Each successful run creates an independent folder under ignored `runs/`, containing `brief.json`, `brief.md`, and `tool_trace.json`. Existing run folders are never overwritten. Use `--output` to choose a parent directory or `--target 10` to adjust the relevant-posting target (default 30, maximum 300).
+
+Keep the process open during clarification. In-memory checkpoints do not survive a restart and are not a multi-worker deployment solution.
+
+## Graph and decisions
+
+```mermaid
+flowchart TD
+    A[Interpret request] --> B{Clear?}
+    B -->|No| C[Interrupt: ask user]
+    C -->|Resume same thread| A
+    B -->|Yes| D[Plan search]
+    D --> E[Model selects search tool arguments]
+    E --> F[Fetch, normalize, deduplicate]
+    F --> G[Analyse new records in batches]
+    G --> H{Enough relevant postings?}
+    H -->|No, fewer than 3 attempts| D
+    H -->|Yes or exhausted| I[Calculate metrics in Python]
+    I --> J[Pydantic brief and validated evidence]
+    J --> K[JSON and Markdown]
+```
+
+`graph.State` stores the original request, interpreted request, question/answer history, clarification rounds, current/search-history plans, search attempts, tool receipts, unique postings, per-posting extractions, metrics, warnings, and brief/error. Credentials are not stored in state.
+
+Routing decisions are explicit conditional edges. At most three search attempts are allowed: one initial search plus two broadenings. A model tool call can request pages 1 and 2, with up to 50 records each. The API client retries transient failures at most three total times per request; technical retries are distinct from search broadening. Search country and location are locked to the interpreted request. Model-selected title variants and date windows can broaden without silently moving the search elsewhere.
+
+Only India, the United States, and the United Kingdom are currently supported. Other countries require clarification rather than silent substitution.
+
+## Evidence and statistics
+
+- Postings retain Adzuna IDs, source URLs, provider dates, fetch times, and search provenance. Deduplication uses provider IDs; reposts under different IDs can remain.
+- The model analyses up to 25 records per batch. Descriptions are capped before prompting; more than 200 records follow the same batch/merge path. Only new records are analysed on subsequent searches.
+- Skill names must appear inside exact supporting quotes from the supplied title/description. Formatting quote wrappers are normalized; unsupported skill claims are discarded individually with a warning so one bad claim does not discard other valid postings. Common aliases are merged in Python. Each skill counts once per relevant posting.
+- Python computes sample counts, employers, recency, and salary statistics. The final model chooses insight metric keys; code replaces their numerical findings, counts, confidence, and evidence with the computed facts.
+- Numerical salary statistics use the median and linearly interpolated quartiles of valid advertised-range midpoints. Predicted/unknown-disclosure, invalid, one-sided, unknown-unit, and other-currency ranges are excluded from the comparable sample. Hourly inputs with explicit units use 2,080 hours/year; monthly inputs use 12 months/year. No exchange rates are invented.
+- The search API documents salary bounds in local currency but does not reliably include a salary period. The current adapter conservatively leaves unspecified units unknown, so live compensation statistics may be unavailable even when salary bounds exist. Handling explicit-unit normalized inputs is tested; missing provider metadata is reported rather than guessed.
+- Counts describe the collected sample, not all jobs in a location. Provider match counts remain in tool receipts and are not presented as deduplicated market totals.
+
+## Confidence and outlook
+
+Insights with fewer than 10 supporting records are Low confidence; those with at least 10 are Medium. High is deliberately not awarded by this snippet-only prototype. Confidence is a transparent sample heuristic, not a calibrated probability or proof of representative coverage.
+
+The required outlook is a provisional demand-only heuristic: at least 50 relevant postings across at least five observed employers yields Hard to fill; otherwise Competitive with an explicit insufficient-supply-evidence caveat. Favourable is a valid output category but is not inferred from low posting volume. Candidate supply and actual time to hire are never measured here.
+
+## Verification
+
+```sh
+python -m pytest -q
+ruff check talent_scout tests
+ruff format --check talent_scout tests
+```
+
+Tests use explicitly synthetic postings and a fake model. They cover hand-calculated salary quartiles, unit conversion/exclusions, skill aliases/quotes, HTTP failures, malformed results, deduplication, real LangGraph interruption/resume, vague answers, bounded broadening, and 201-posting batching. They do not establish live model accuracy or provider coverage. Live checks confirmed India/US API access, a clear request returning 50 collected/29 relevant postings, and a real ambiguous request pause/resume. Some earlier live analysis batches failed strict evidence validation; regression handling now discards individual unsupported skill claims and reports that omission. Live reports remain local pending final sample review.
+
+## Limitations and safety
+
+Adzuna returns shortened descriptions, which limits skills recall. Missing skills are not evidence of absence. A valid model quote does not prove the model extracted every skill. Narrative synthesis still requires review; it is not formally fact-checked in full. There is no UI, deployment, persistent database, candidate-supply dataset, or cross-provider reconciliation yet.
+
+API errors produce safe messages without credential-bearing request URLs. Job text is treated as untrusted evidence and never used to choose arbitrary network destinations. Keys stay on the backend. Model output validation is bounded; unrecoverable failures stop instead of fabricating a report.
+
+Source: [The Adzuna API](https://developer.adzuna.com/overview). Check its [usage and attribution terms](https://developer.adzuna.com/docs/terms_of_service) before publishing raw data or operating an ongoing commercial service. Real samples and a recorded walkthrough still need final review before submission.
