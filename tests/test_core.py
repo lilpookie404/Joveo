@@ -1,0 +1,430 @@
+"""Synthetic fixtures test failure boundaries without spending API credits."""
+
+import json
+from datetime import UTC, datetime
+from types import SimpleNamespace
+
+import httpx
+import pytest
+from langchain_core.messages import AIMessage
+from langchain_core.tools import tool
+from langgraph.types import Command
+
+from talent_scout.analysis import aggregate, validate_batch
+from talent_scout.graph import ScoutError, create_graph, structured
+from talent_scout.jobs import AdzunaClient, JobsError, normalize
+from talent_scout.reporting import export, markdown
+from talent_scout.schemas import (
+    Batch,
+    Extraction,
+    Narrative,
+    Posting,
+    Recommendations,
+    Request,
+    SearchArgs,
+    SearchPlan,
+    SkillEvidence,
+)
+
+
+def posting(i="1", **changes):
+    values = dict(
+        id=f"adzuna:{i}",
+        title="Data Analyst",
+        employer="Example Employer",
+        location="Bangalore",
+        description="SQL Python PostgreSQL Postgres",
+        url=f"https://example.com/jobs/{i}",
+        created=datetime.now(UTC),
+        fetched=datetime.now(UTC),
+        country="in",
+        salary_min=100,
+        salary_max=200,
+        salary_predicted=False,
+        currency="INR",
+        period="year",
+        query="synthetic fixture",
+    )
+    values.update(changes)
+    return Posting(**values)
+
+
+def extraction(p, **changes):
+    values = dict(
+        posting_id=p.id,
+        relevant=True,
+        reason="Matching role and location",
+        skills=[
+            SkillEvidence(name="SQL", quote="SQL"),
+            SkillEvidence(name="Postgres", quote="Postgres"),
+            SkillEvidence(name="PostgreSQL", quote="PostgreSQL"),
+        ],
+    )
+    values.update(changes)
+    return Extraction(**values)
+
+
+def test_salary_quantiles_and_aliases():
+    rows = [posting(str(i), salary_min=v, salary_max=v) for i, v in enumerate([100, 200, 300, 400])]
+    m = aggregate(rows, [extraction(p) for p in rows], "INR")
+    assert (m.salary.median, m.salary.q1, m.salary.q3) == (250, 175, 325)
+    skills = {f.key: f.value for f in m.facts}
+    assert skills["skill:postgresql"] == 4
+
+
+def test_salary_exclusions_and_hour_conversion():
+    rows = [
+        posting("1", salary_predicted=True),
+        posting("2", period=None),
+        posting("3", salary_min=500, salary_max=100),
+        posting("4", currency="USD"),
+        posting("5", salary_min=10, salary_max=20, period="hour"),
+    ]
+    m = aggregate(rows, [extraction(p) for p in rows], "INR")
+    assert m.disclosed == 4
+    assert m.salary.evidence_ids == ["adzuna:5"]
+    assert m.salary.median == 15 * 2080
+
+
+def test_empty_evidence_is_not_a_salary_guess():
+    m = aggregate([], [], "INR")
+    assert m.salary is None and m.relevant == 0
+
+
+def test_extraction_rejects_fabricated_quotes_and_duplicate_ids():
+    p = posting()
+    with pytest.raises(ValueError):
+        validate_batch([p], [extraction(p, skills=[SkillEvidence(name="Rust", quote="Rust")])])
+    with pytest.raises(ValueError):
+        validate_batch([p], [extraction(p), extraction(p)])
+
+
+def test_evidence_quote_wrappers_do_not_discard_valid_batch():
+    p = posting()
+    e = extraction(p, skills=[SkillEvidence(name="SQL", quote='"SQL"')])
+    validate_batch([p], [e])
+    assert e.skills[0].quote == "SQL"
+
+
+ARGS = SearchArgs(
+    country="in", keywords="data analyst", location="Bangalore", max_days_old=30, page=1
+)
+
+
+@pytest.mark.parametrize("status,attempts", [(401, 1), (410, 1), (429, 3), (500, 3)])
+def test_api_errors_are_bounded_and_do_not_leak_secrets(status, attempts):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(status, json={"message": "secret-key"})
+
+    client = AdzunaClient(
+        "secret-id", "secret-key", httpx.MockTransport(handler), sleep=lambda _: None
+    )
+    with pytest.raises(JobsError) as exc:
+        client.search(ARGS)
+    assert len(calls) == attempts
+    assert "secret-key" not in str(exc.value)
+
+
+@pytest.mark.parametrize("payload", [{}, {"results": "bad"}, []])
+def test_malformed_api_is_not_empty_success(payload):
+    client = AdzunaClient(
+        "x", "y", httpx.MockTransport(lambda _: httpx.Response(200, json=payload))
+    )
+    with pytest.raises(JobsError):
+        client.search(ARGS)
+
+
+def test_api_empty_success_and_malformed_record():
+    client = AdzunaClient(
+        "x", "y", httpx.MockTransport(lambda _: httpx.Response(200, json={"results": [{}]}))
+    )
+    result = client.search(ARGS)
+    assert result["postings"] == [] and result["skipped"] == 1
+
+
+def test_normalizer_preserves_unknown_units_and_prediction():
+    row = dict(
+        id="1",
+        title="<b>Analyst</b>",
+        redirect_url="https://example.com/1",
+        salary_min=100,
+        salary_max=200,
+        salary_is_predicted="0",
+    )
+    p = normalize(row, ARGS)
+    assert p.period is None and p.currency is None and p.salary_predicted is False
+    assert p.title == "Analyst"
+
+
+def test_source_url_strips_account_tracking_and_rejects_userinfo():
+    p = posting(url="https://example.com/job/1?utm_source=private-id&app_key=private-key&v=keep")
+    assert p.url == "https://example.com/job/1?v=keep"
+    with pytest.raises(ValueError):
+        posting(url="https://user:password@example.com/job/1")
+
+
+class FakeModel:
+    model_name = "synthetic-test-model"
+
+    def __init__(self, vague=False, forever=False):
+        self.vague, self.forever = vague, forever
+        self.batch_sizes = []
+
+    def with_structured_output(self, schema):
+        def invoke(messages):
+            data = json.loads(messages[1].content)
+            if schema is Request:
+                unclear = self.vague and (self.forever or not data["questions_and_answers"])
+                return Request(
+                    role="Engineer" if unclear else "Data Analyst",
+                    location="Bangalore",
+                    country="in",
+                    seniority=None,
+                    work_mode=None,
+                    currency=None,
+                    questions=["Which discipline?"] if unclear else [],
+                    assumptions=[],
+                )
+            if schema is SearchPlan:
+                return SearchPlan(
+                    title="data analyst",
+                    location="Bangalore",
+                    country="in",
+                    max_days_old=30 + 30 * len(data["previous"]),
+                    rationale="Synthetic test",
+                )
+            if schema is Batch:
+                self.batch_sizes.append(len(data["postings"]))
+                return Batch(
+                    postings=[extraction(Posting.model_validate(p)) for p in data["postings"]]
+                )
+            if schema is Narrative:
+                return Narrative(
+                    summary="A synthetic sample is available. It does not measure candidate supply.",
+                    insights=[
+                        dict(
+                            metric_key="volume",
+                            finding="placeholder",
+                            confidence="Low",
+                            posting_count=0,
+                            evidence_ids=[],
+                        )
+                    ],
+                    recommendations=Recommendations(
+                        title="Data Analyst", salary_band=None, skills=["SQL"]
+                    ),
+                    outlook="Competitive",
+                    outlook_reason="Synthetic test",
+                )
+            raise AssertionError(schema)
+
+        return SimpleNamespace(invoke=invoke)
+
+    def bind_tools(self, tools, **kwargs):
+        def invoke(messages):
+            plan = json.loads(messages[-1].content)
+            return AIMessage(
+                content="",
+                tool_calls=[
+                    dict(
+                        name=tools[0].name,
+                        id="test-call",
+                        args=dict(
+                            country=plan["country"],
+                            keywords=plan["title"],
+                            location=plan["location"],
+                            max_days_old=plan["max_days_old"],
+                            page=1,
+                        ),
+                    )
+                ],
+            )
+
+        return SimpleNamespace(invoke=invoke)
+
+
+def fixture_tool(rows):
+    calls = []
+
+    @tool(args_schema=SearchArgs)
+    def search_jobs(
+        country: str, keywords: str, location: str, max_days_old: int, page: int
+    ) -> dict:
+        """Return synthetic test records; not live jobs."""
+        calls.append(max_days_old)
+        return {
+            "postings": [p.model_dump(mode="json") for p in rows],
+            "skipped": 0,
+            "provider_count": len(rows),
+        }
+
+    return search_jobs, calls
+
+
+def test_clear_graph_exports_and_deduplicates(tmp_path):
+    p = posting()
+    t, calls = fixture_tool([p, p])
+    graph = create_graph(FakeModel(), t, target=1)
+    result = graph.invoke(
+        {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "clear"}}
+    )
+    assert result["brief"].metrics.relevant == 1 and len(calls) == 1
+    export(result["brief"], tmp_path / "run")
+    assert json.loads((tmp_path / "run/brief.json").read_text())["metrics"]["relevant"] == 1
+    assert "Adzuna" in markdown(result["brief"])
+
+
+def test_pause_resume_does_not_fetch_before_answers():
+    t, calls = fixture_tool([posting()])
+    graph = create_graph(FakeModel(vague=True), t, target=1)
+    config = {"configurable": {"thread_id": "ambiguous"}}
+    paused = graph.invoke({"original": "Engineer"}, config)
+    assert paused["__interrupt__"] and calls == []
+    final = graph.invoke(Command(resume=["Data Analyst, Bangalore"]), config)
+    assert final["brief"].questions_and_answers[0]["answer"] == "Data Analyst, Bangalore"
+    assert len(calls) == 1
+
+
+def test_still_vague_answers_stop_after_two_rounds():
+    t, calls = fixture_tool([])
+    graph = create_graph(FakeModel(vague=True, forever=True), t)
+    config = {"configurable": {"thread_id": "vague"}}
+    graph.invoke({"original": "Engineer"}, config)
+    graph.invoke(Command(resume=["anything"]), config)
+    result = graph.invoke(Command(resume=["anything"]), config)
+    assert "still ambiguous" in result["error"] and not calls
+
+
+def test_sparse_search_stops_after_initial_plus_two_broadenings():
+    t, calls = fixture_tool([posting()])
+    result = create_graph(FakeModel(), t, target=30).invoke(
+        {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "sparse"}}
+    )
+    assert calls == [30, 60, 90] and result["attempts"] == 3
+    assert result["brief"].metrics.relevant == 1
+
+
+def test_more_than_200_postings_are_batched():
+    model = FakeModel()
+    rows = [posting(str(i)) for i in range(201)]
+    t, _ = fixture_tool(rows)
+    result = create_graph(model, t, target=200).invoke(
+        {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "large"}}
+    )
+    assert max(model.batch_sizes) <= 25 and sum(model.batch_sizes) == 201
+    assert result["brief"].metrics.relevant == 201
+
+
+def test_model_schema_failure_is_bounded():
+    calls = []
+
+    class InvalidModel:
+        def with_structured_output(self, schema):
+            def invoke(messages):
+                calls.append(1)
+                return None
+
+            return SimpleNamespace(invoke=invoke)
+
+    with pytest.raises(ScoutError):
+        structured(InvalidModel(), Request, "test", {})
+    assert len(calls) == 2
+
+
+def test_timeout_retries_then_stops():
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        raise httpx.ReadTimeout("request failed", request=request)
+
+    client = AdzunaClient("x", "y", httpx.MockTransport(handler), sleep=lambda _: None)
+    with pytest.raises(JobsError, match="timed out"):
+        client.search(ARGS)
+    assert len(calls) == 3
+
+
+def test_rate_limit_recovers_and_respects_retry_after():
+    waits, calls = [], []
+
+    def handler(request):
+        calls.append(1)
+        return (
+            httpx.Response(429, headers={"Retry-After": "2"})
+            if len(calls) == 1
+            else httpx.Response(200, json={"results": []})
+        )
+
+    client = AdzunaClient("x", "y", httpx.MockTransport(handler), sleep=waits.append)
+    assert client.search(ARGS)["postings"] == []
+    assert waits == [2] and len(calls) == 2
+
+
+def test_paused_threads_are_isolated():
+    t, calls = fixture_tool([posting()])
+    graph = create_graph(FakeModel(vague=True), t, target=1)
+    first, second = ({"configurable": {"thread_id": name}} for name in ["one", "two"])
+    graph.invoke({"original": "Engineer"}, first)
+    graph.invoke({"original": "Engineer"}, second)
+    graph.invoke(Command(resume=["Data Analyst, Bangalore"]), first)
+    assert graph.get_state(second).interrupts
+    assert len(calls) == 1
+
+
+def test_failed_api_does_not_fabricate_brief():
+    @tool(args_schema=SearchArgs)
+    def search_jobs(
+        country: str, keywords: str, location: str, max_days_old: int, page: int
+    ) -> dict:
+        """Simulate unavailable provider."""
+        raise JobsError("Jobs API unavailable")
+
+    result = create_graph(FakeModel(), search_jobs).invoke(
+        {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "failed"}}
+    )
+    assert "All jobs API calls failed" in result["error"] and "brief" not in result
+
+
+def test_unknown_metric_cannot_become_a_report():
+    class BadNarrativeModel(FakeModel):
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                result = original.invoke(messages)
+                if schema is Narrative:
+                    result.insights[0].metric_key = "invented"
+                return result
+
+            return SimpleNamespace(invoke=invoke)
+
+    t, _ = fixture_tool([posting()])
+    with pytest.raises(ScoutError):
+        create_graph(BadNarrativeModel(), t, target=1).invoke(
+            {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "bad-metric"}}
+        )
+
+
+def test_one_bad_skill_does_not_discard_other_postings():
+    class BadSkillModel(FakeModel):
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                result = original.invoke(messages)
+                if schema is Batch:
+                    result.postings[0].skills.append(SkillEvidence(name="Rust", quote="Rust"))
+                return result
+
+            return SimpleNamespace(invoke=invoke)
+
+    t, _ = fixture_tool([posting("1"), posting("2")])
+    result = create_graph(BadSkillModel(), t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"}, {"configurable": {"thread_id": "bad-skill"}}
+    )
+    assert result["brief"].metrics.analysed == 2
+    assert not any(f.key == "skill:rust" for f in result["brief"].metrics.facts)
+    assert any("Discarded 1 skill" in warning for warning in result["warnings"])

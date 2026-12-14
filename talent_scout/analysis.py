@@ -1,0 +1,185 @@
+"""Evidence accounting; the model extracts text, Python calculates the numbers."""
+
+from collections import defaultdict
+from datetime import UTC, datetime
+from statistics import median
+
+from .schemas import Extraction, Metric, Metrics, Posting, Salary
+
+ALIASES = {
+    "postgres": "postgresql",
+    "postgres sql": "postgresql",
+    "js": "javascript",
+    "node.js": "nodejs",
+    "node.js development": "nodejs",
+    "ms excel": "excel",
+    "microsoft excel": "excel",
+    "powerbi": "power bi",
+    "python programming": "python",
+}
+
+
+def canonical(skill: str) -> str:
+    value = " ".join(skill.casefold().split())
+    return ALIASES.get(value, value)
+
+
+def confidence(count: int) -> str:
+    # Snippet-only evidence cannot establish high-confidence full-description coverage.
+    return "Medium" if count >= 10 else "Low"
+
+
+def percentile(values: list[float], fraction: float) -> float:
+    ordered = sorted(values)
+    index = (len(ordered) - 1) * fraction
+    lo = int(index)
+    hi = min(lo + 1, len(ordered) - 1)
+    return ordered[lo] + (ordered[hi] - ordered[lo]) * (index - lo)
+
+
+def aggregate(postings: list[Posting], extractions: list[Extraction], currency: str) -> Metrics:
+    by_id = {p.id: p for p in postings}
+    analysed = {e.posting_id: e for e in extractions if e.posting_id in by_id}
+    accepted = {i: by_id[i] for i, e in analysed.items() if e.relevant}
+    all_ids = list(accepted)
+    facts = [
+        Metric(
+            key="volume",
+            label="Unique relevant postings collected",
+            value=len(all_ids),
+            unit="postings",
+            evidence_ids=all_ids,
+            confidence=confidence(len(all_ids)),
+        )
+    ]
+    employers, skills = defaultdict(list), defaultdict(list)
+    disclosed, usable, midpoints = [], [], []
+    recent, dated = [], []
+    now = datetime.now(UTC)
+    for i, p in accepted.items():
+        if p.employer != "Unknown employer":
+            employers[p.employer].append(i)
+        seen = {canonical(s.name) for s in analysed[i].skills}
+        for skill in seen:
+            skills[skill].append(i)
+        if p.created:
+            dated.append(i)
+            age = (now - p.created).total_seconds() / 86400
+            if 0 <= age <= 30:
+                recent.append(i)
+        if p.salary_predicted is False and (p.salary_min or p.salary_max):
+            disclosed.append(i)
+            if (
+                p.currency == currency
+                and p.period
+                and p.salary_min
+                and p.salary_max
+                and p.salary_min <= p.salary_max
+            ):
+                factor = {"hour": 2080, "month": 12, "year": 1}[p.period]
+                midpoints.append((p.salary_min + p.salary_max) / 2 * factor)
+                usable.append(i)
+    for prefix, groups in [("employer", employers), ("skill", skills)]:
+        ranked = sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))[:10]
+        for name, ids in ranked:
+            facts.append(
+                Metric(
+                    key=f"{prefix}:{name}",
+                    label=f"{prefix.title()}: {name}",
+                    value=len(ids),
+                    unit="postings",
+                    evidence_ids=ids,
+                    confidence=confidence(len(ids)),
+                )
+            )
+    facts.extend(
+        [
+            Metric(
+                key="recent",
+                label="Provider-dated within the last 30 days",
+                value=len(recent),
+                unit="postings",
+                evidence_ids=recent,
+                confidence=confidence(len(recent)),
+            ),
+            Metric(
+                key="disclosed",
+                label="Postings with non-predicted salary bounds",
+                value=len(disclosed),
+                unit="postings",
+                evidence_ids=disclosed,
+                confidence=confidence(len(disclosed)),
+            ),
+        ]
+    )
+    salary = None
+    if usable:
+        salary = Salary(
+            currency=currency,
+            median=round(median(midpoints), 2),
+            q1=round(percentile(midpoints, 0.25), 2),
+            q3=round(percentile(midpoints, 0.75), 2),
+            evidence_ids=usable,
+        )
+        for key, label, value in [
+            ("median", "Median advertised-range midpoint", salary.median),
+            ("q1", "25th percentile midpoint", salary.q1),
+            ("q3", "75th percentile midpoint", salary.q3),
+        ]:
+            facts.append(
+                Metric(
+                    key=f"salary:{key}",
+                    label=label,
+                    value=value,
+                    unit=f"{currency}/year",
+                    evidence_ids=usable,
+                    confidence=confidence(len(usable)),
+                )
+            )
+    warnings = [
+        "Adzuna descriptions may be 500-character snippets: missing skills are not evidence of absence.",
+        "Collected postings are a search sample, not the total market or confirmed currently open vacancies.",
+        "Job advertisements measure employer demand, not candidate supply or time to hire.",
+        "Pay statistics use advertised-range midpoints, not actual worker earnings; predictions are excluded.",
+    ]
+    if any(p.period in {"hour", "month"} for p in accepted.values()):
+        warnings.append("Hourly pay is annualized at 40 hours/week x 52 weeks; monthly pay x12.")
+    if len(analysed) < len(by_id):
+        warnings.append(
+            "Some collected postings could not be analysed; relevance/skill coverage is partial."
+        )
+    if len(dated) < len(accepted):
+        warnings.append("Some relevant postings lack a usable date.")
+    if len(usable) < len(disclosed):
+        warnings.append(
+            "Salary bounds with unknown currency/period, invalid ranges, or other currencies were excluded."
+        )
+    if not usable:
+        warnings.append(
+            "No comparable advertised salary sample: salary statistics and recommendation are unavailable."
+        )
+    return Metrics(
+        collected=len(by_id),
+        analysed=len(analysed),
+        relevant=len(accepted),
+        disclosed=len(disclosed),
+        salary=salary,
+        facts=facts,
+        warnings=warnings,
+    )
+
+
+def skill_supported(posting: Posting, skill) -> bool:
+    text = (posting.title + " " + posting.description).casefold()
+    return skill.quote.casefold() in text and skill.name.casefold() in skill.quote.casefold()
+
+
+def validate_batch(postings: list[Posting], entries: list[Extraction], check_quotes=True) -> None:
+    by_id = {p.id: p for p in postings}
+    ids = [e.posting_id for e in entries]
+    if len(ids) != len(set(ids)) or set(ids) != set(by_id):
+        raise ValueError("Batch must contain exactly one analysis per supplied posting.")
+    for entry in entries:
+        for skill in entry.skills:
+            if check_quotes and not skill_supported(by_id[entry.posting_id], skill):
+                raise ValueError("Skill name and supporting quote must occur in the supplied text.")
