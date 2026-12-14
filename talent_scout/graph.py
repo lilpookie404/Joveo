@@ -12,7 +12,14 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from pydantic import ValidationError
 
-from .analysis import aggregate, canonical, skill_supported, validate_batch
+from .analysis import (
+    aggregate,
+    canonical,
+    grounded_summary,
+    skill_supported,
+    validate_batch,
+)
+from .errors import ScoutError
 from .jobs import JobsError
 from .schemas import (
     Batch,
@@ -25,10 +32,7 @@ from .schemas import (
     SearchArgs,
     SearchPlan,
 )
-
-
-class ScoutError(RuntimeError):
-    pass
+from .semantics import verify_skills
 
 
 class State(TypedDict, total=False):
@@ -42,6 +46,7 @@ class State(TypedDict, total=False):
     tool_trace: list[dict]
     postings: list[Posting]
     extractions: list[Extraction]
+    skill_reviews: list[dict]
     warnings: list[str]
     metrics: Metrics
     brief: Brief
@@ -245,6 +250,7 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
         done = {e.posting_id for e in s.get("extractions", [])}
         pending = [p for p in s.get("postings", []) if p.id not in done]
         entries, warnings = list(s.get("extractions", [])), list(s.get("warnings", []))
+        reviews = list(s.get("skill_reviews", []))
         for offset in range(0, len(pending), 25):
             batch = pending[offset : offset + 25]
             try:
@@ -285,12 +291,15 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
                     warnings.append(
                         f"Discarded {removed} skill claims without exact source support; skill recall may be incomplete."
                     )
+                reviewed, audit_warnings = verify_skills(model, batch, result.postings, structured)
+                reviews.extend(review.model_dump() for review in reviewed)
+                warnings.extend(audit_warnings)
                 entries.extend(result.postings)
             except ScoutError:
                 warnings.append(
                     f"Analysis failed for a batch of {len(batch)} records; coverage is partial."
                 )
-        return {"extractions": entries, "warnings": warnings}
+        return {"extractions": entries, "skill_reviews": reviews, "warnings": warnings}
 
     def metrics(s):
         currency = (
@@ -348,6 +357,7 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
                 f.evidence_ids,
                 len(f.evidence_ids),
             )
+        n.summary = grounded_summary(m)
         n.recommendations.title = s["request"].role
         n.recommendations.skills = [canonical(skill) for skill in n.recommendations.skills]
         n.recommendations.salary_band = (
@@ -358,7 +368,6 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
         )
         n.outlook, n.outlook_reason = outlook, reason
         if not m.relevant:
-            n.summary = "No relevant postings were established in this search sample. The evidence is insufficient for market or salary conclusions."
             n.recommendations.skills = []
         b = Brief(
             request=s["request"],
@@ -368,6 +377,7 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
             search_history=s.get("history", []),
             sources=s.get("postings", []),
             warnings=s.get("warnings", []),
+            skill_reviews=s.get("skill_reviews", []),
             model=getattr(model, "model_name", "test-model"),
             generated_at=datetime.now(UTC),
         )

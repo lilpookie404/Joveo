@@ -45,3 +45,8 @@ The Austin summary says “steady demand,” but a single snapshot cannot establ
 Two unsupported skill claims were removed from the Bangalore run and five from Austin, with warnings preserved. Missing snippets limit recall. The demand-only “Hard to fill” category is an application heuristic with a visible caveat; candidate scarcity and time to hire were not measured. Actual listing availability and employer/source accuracy were not independently checked.
 
 The next quality improvement should evaluate role relevance and skill semantics on a labelled set and tighten semantic validation before presenting the reports as client-ready. The samples intentionally retain these shortcomings and the review, rather than silently editing model output into a better result.
+
+
+## Subsequent semantic-validation change
+
+These files intentionally remain the original live captures. The current application now independently reviews role context before aggregating skills and renders its summary from calculated facts. See [the targeted evaluation](../evals/README.md): all five known branding errors were withheld and all 21 labelled positive skills retained in one live verification run. This does not retroactively validate these historical briefs or establish general accuracy.

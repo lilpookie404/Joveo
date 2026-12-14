@@ -110,6 +110,26 @@ class Batch(Schema):
     postings: list[Extraction]
 
 
+class SkillDecision(Schema):
+    claim_id: int = Field(ge=0)
+    supported: bool
+    context: str = Field(max_length=1200)
+    reason: str = Field(min_length=1, max_length=400)
+
+
+class SkillReview(Schema):
+    posting_id: str
+    name: str
+    quote: str
+    supported: bool
+    context: str
+    reason: str
+
+
+class SkillAudit(Schema):
+    claims: list[SkillDecision]
+
+
 class Metric(Schema):
     key: str
     label: str
@@ -169,5 +189,6 @@ class Brief(Schema):
     search_history: list[SearchPlan]
     sources: list[Posting]
     warnings: list[str]
+    skill_reviews: list[SkillReview] = Field(default_factory=list)
     model: str
     generated_at: datetime

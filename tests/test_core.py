@@ -23,6 +23,7 @@ from talent_scout.schemas import (
     Request,
     SearchArgs,
     SearchPlan,
+    SkillAudit,
     SkillEvidence,
 )
 
@@ -200,6 +201,18 @@ class FakeModel:
                 self.batch_sizes.append(len(data["postings"]))
                 return Batch(
                     postings=[extraction(Posting.model_validate(p)) for p in data["postings"]]
+                )
+            if schema is SkillAudit:
+                return SkillAudit(
+                    claims=[
+                        dict(
+                            claim_id=c["claim_id"],
+                            supported=True,
+                            context=c["quote"],
+                            reason="Synthetic verified role context",
+                        )
+                        for c in data["claims"]
+                    ]
                 )
             if schema is Narrative:
                 return Narrative(
@@ -501,3 +514,193 @@ def test_missing_api_units_stay_unknown_through_graph_and_exports(tmp_path):
     assert "Comparable pay sample: 0/1" in rendered
     assert "unknown currency: 1" in rendered
     assert "midpoint median:" not in rendered
+
+
+def test_semantic_review_rejects_branding_but_keeps_role_skill_and_relevance():
+    from talent_scout.semantics import verify_skills
+
+    p = posting(description="Legible AI builds platforms. In this role, use SQL.")
+    e = extraction(
+        p,
+        skills=[
+            SkillEvidence(name="AI", quote="Legible AI"),
+            SkillEvidence(name="SQL", quote="SQL"),
+        ],
+    )
+
+    def reviewer(model, schema, instruction, data, validator):
+        audit = SkillAudit(
+            claims=[
+                dict(claim_id=0, supported=False, context="", reason="Employer name only"),
+                dict(
+                    claim_id=1,
+                    supported=True,
+                    context="In this role, use SQL.",
+                    reason="Explicit job responsibility",
+                ),
+            ]
+        )
+        validator(audit)
+        return audit
+
+    reviews, warnings = verify_skills(None, [p], [e], reviewer)
+    assert e.relevant and [s.name for s in e.skills] == ["SQL"]
+    assert [r.supported for r in reviews] == [False, True]
+    assert "Withheld 1" in warnings[0]
+    assert reviews[1].context == "In this role, use SQL."
+
+
+@pytest.mark.parametrize(
+    "claims",
+    [
+        [],
+        [dict(claim_id=99, supported=False, context="", reason="Wrong ID")],
+        [
+            dict(
+                claim_id=0,
+                supported=True,
+                context="SQL is required but fabricated",
+                reason="Invalid",
+            )
+        ],
+        [dict(claim_id=0, supported=True, context="", reason="Missing context")],
+        [dict(claim_id=0, supported=True, context="Python", reason="Wrong skill")],
+        [dict(claim_id=0, supported=False, context="", reason="Duplicate")] * 2,
+    ],
+)
+def test_semantic_audit_requires_complete_unique_verdicts_and_source_context(claims):
+    from talent_scout.analysis import validate_skill_audit
+
+    p = posting(description="This role uses SQL. Python powers our company website.")
+    with pytest.raises(ValueError):
+        validate_skill_audit(
+            [p],
+            [dict(claim_id=0, posting_id=p.id, name="SQL", quote="SQL")],
+            SkillAudit(claims=claims),
+        )
+
+
+def test_semantic_failure_withholds_skills_without_losing_postings():
+    from talent_scout.semantics import verify_skills
+
+    p = posting()
+    e = extraction(p)
+
+    def unavailable(*args):
+        raise ScoutError("Unavailable")
+
+    reviews, warnings = verify_skills(None, [p], [e], unavailable)
+    assert e.relevant and e.skills == []
+    assert len(reviews) == 3 and not any(r.supported for r in reviews)
+    assert any("verification failed" in w for w in warnings)
+    metrics = aggregate([p], [e], "INR")
+    assert metrics.relevant == 1 and not any(f.key.startswith("skill:") for f in metrics.facts)
+
+
+def test_semantic_review_is_bounded_and_retains_successful_chunks():
+    from talent_scout.semantics import verify_skills
+
+    names = [f"Technology{i}" for i in range(31)]
+    p = posting(description="This role uses " + ", ".join(names))
+    e = extraction(p, skills=[SkillEvidence(name=n, quote=n) for n in names[:30]])
+    second = posting("second", description="This role uses Technology30")
+    e2 = extraction(second, skills=[SkillEvidence(name=names[-1], quote=names[-1])])
+    sizes = []
+
+    def reviewer(model, schema, instruction, data, validator):
+        sizes.append(len(data["claims"]))
+        if len(sizes) == 2:
+            raise ScoutError("Second chunk failed")
+        audit = SkillAudit(
+            claims=[
+                dict(
+                    claim_id=c["claim_id"],
+                    supported=True,
+                    context=c["quote"],
+                    reason="Synthetic role context",
+                )
+                for c in data["claims"]
+            ]
+        )
+        validator(audit)
+        return audit
+
+    reviews, _ = verify_skills(None, [p, second], [e, e2], reviewer)
+    assert e2.skills == []
+    assert sizes == [30, 1] and len(e.skills) == 30 and len(reviews) == 31
+
+
+def test_graph_never_publishes_model_trend_claim_and_exports_audit(tmp_path):
+    class TrendModel(FakeModel):
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                output = original.invoke(messages)
+                if schema is Narrative:
+                    output.summary = "Demand is rising rapidly and candidates are scarce."
+                return output
+
+            return SimpleNamespace(invoke=invoke)
+
+    t, _ = fixture_tool([posting()])
+    result = create_graph(TrendModel(), t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"},
+        {"configurable": {"thread_id": "grounded-summary"}},
+    )
+    brief = result["brief"]
+    assert "rising rapidly" not in brief.narrative.summary
+    assert "does not establish market-wide demand or trends" in brief.narrative.summary
+    assert len(brief.skill_reviews) == 3
+    export(brief, tmp_path / "audit")
+    saved = json.loads((tmp_path / "audit/brief.json").read_text())
+    assert saved["skill_reviews"][0]["supported"] is True
+
+
+def test_graph_review_outage_preserves_volume_and_discloses_missing_skills():
+    class AuditOutageModel(FakeModel):
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                if schema is SkillAudit:
+                    raise RuntimeError("Simulated verifier outage")
+                output = original.invoke(messages)
+                if schema is Narrative:
+                    output.recommendations.skills = []
+                return output
+
+            return SimpleNamespace(invoke=invoke)
+
+    t, _ = fixture_tool([posting()])
+    result = create_graph(AuditOutageModel(), t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"},
+        {"configurable": {"thread_id": "semantic-outage"}},
+    )
+    brief = result["brief"]
+    assert brief.metrics.relevant == 1 and brief.metrics.analysed == 1
+    assert brief.narrative.recommendations.skills == []
+    assert len(brief.skill_reviews) == 3
+    assert "0 claims retained; 3 withheld" in markdown(brief)
+    assert any("verification failed" in warning for warning in brief.warnings)
+
+
+def test_labelled_regression_claims_match_captured_sources():
+    from pathlib import Path
+
+    from talent_scout.analysis import skill_supported
+
+    root = Path(__file__).resolve().parents[1]
+    labels = json.loads((root / "evals/semantic_labels.json").read_text())
+    seen = set()
+    for label in labels:
+        key = (label["sample"], label["posting_id"], label["name"], label["quote"])
+        assert key not in seen
+        seen.add(key)
+        brief = json.loads((root / "samples" / label["sample"] / "brief.json").read_text())
+        source = next(p for p in brief["sources"] if p["id"] == label["posting_id"])
+        assert skill_supported(
+            Posting.model_validate(source), SkillEvidence(name=label["name"], quote=label["quote"])
+        )
+    assert any(label["expected_supported"] for label in labels)
+    assert any(not label["expected_supported"] for label in labels)

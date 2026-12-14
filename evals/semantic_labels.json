@@ -1,0 +1,210 @@
+[
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:5983734064",
+    "name": "Power BI",
+    "quote": "Power BI Development",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:5983734064",
+    "name": "DAX",
+    "quote": "Build effective data models using DAX and Power Query",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:5983734064",
+    "name": "Power Query",
+    "quote": "Build effective data models using DAX and Power Query",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:5983734064",
+    "name": "SQL",
+    "quote": "Write and optimize SQL queries for data extraction, transformation, and validation",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:6000805227",
+    "name": "SQL",
+    "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:6000805227",
+    "name": "PL/SQL",
+    "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:6000805227",
+    "name": "Python",
+    "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:6000805227",
+    "name": "SAS",
+    "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:6000805227",
+    "name": "PySpark",
+    "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:5996767200",
+    "name": "SQL",
+    "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clear-bangalore",
+    "posting_id": "adzuna:5996767200",
+    "name": "Power BI",
+    "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5994422570",
+    "name": "C++",
+    "quote": "Job Details C++ Rust Linux Complex",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5994422570",
+    "name": "Rust",
+    "quote": "Job Details C++ Rust Linux Complex",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5994422570",
+    "name": "Linux",
+    "quote": "Job Details C++ Rust Linux Complex",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502432",
+    "name": "Elasticsearch",
+    "quote": "join the Elasticsearch - Search Infra team",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502432",
+    "name": "Lucene",
+    "quote": "including contributing to improving the search experience in Lucene",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502454",
+    "name": "Query Engine",
+    "quote": "Query Engine",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502454",
+    "name": "Database Internals",
+    "quote": "Database Internals",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502454",
+    "name": "Search AI Platform",
+    "quote": "Elastic Search AI Platform",
+    "expected_supported": false,
+    "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502921",
+    "name": "Search AI Platform",
+    "quote": "Elastic Search AI Platform",
+    "expected_supported": false,
+    "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502915",
+    "name": "Storage Engine",
+    "quote": "Storage Engine",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502915",
+    "name": "Database Internals",
+    "quote": "Database Internals",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502915",
+    "name": "Search AI Platform",
+    "quote": "Elastic Search AI Platform",
+    "expected_supported": false,
+    "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502319",
+    "name": "CI/CD",
+    "quote": "CI/CD",
+    "expected_supported": true,
+    "rationale": "Explicit role duties, technologies or specialist role title."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5993502319",
+    "name": "Search AI Platform",
+    "quote": "Elastic Search AI Platform",
+    "expected_supported": false,
+    "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet."
+  },
+  {
+    "sample": "clarified-texas",
+    "posting_id": "adzuna:5968756436",
+    "name": "AI",
+    "quote": "Legible AI",
+    "expected_supported": false,
+    "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet."
+  }
+]

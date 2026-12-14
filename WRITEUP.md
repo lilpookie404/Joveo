@@ -12,13 +12,13 @@ Interpretation saves questions in state. A separate node calls `interrupt()` wit
 
 ## Evidence and failure modes
 
-Adzuna was selected because the assessment recommends it and live India/US search checks succeeded. Its 500-character descriptions limit skills recall. Extraction requires exact quotes containing each skill. Quote wrappers are normalized and unsupported skill claims are individually removed with a warning; Python merges aliases and counts once per posting. Provider-ID deduplication cannot resolve every repost.
+Adzuna was selected because the assessment recommends it and live India/US search checks succeeded. Its 500-character descriptions limit skills recall. Extraction requires exact quotes containing each skill. Quote wrappers are normalized and unsupported skill claims are individually removed with a warning; A separate bounded model pass checks whether each retained claim describes the role rather than company branding; approval contexts and complete verdict sets are validated, then Python merges aliases and counts once per posting. Audit failure withholds skills without dropping relevance, and decisions are exported. Provider-ID deduplication cannot resolve every repost.
 
 Salary predictions are excluded from advertised-pay statistics. Unknown periods/currencies remain unknown rather than becoming guessed annual salaries. The analysis handles explicit hourly/monthly/yearly inputs and calculates midpoint quartiles, but the live adapter may return no usable compensation sample because source metadata is incomplete. The brief exposes usable/total pay coverage and a source-ID audit of mutually exclusive primary exclusion reasons. Negative/non-finite bounds are excluded, and conversion assumptions appear only when converted pay contributes to the sample.
 
 Insight confidence is Low below ten supporting records and Medium otherwise; High is withheld for snippet-only evidence. The required hiring outlook is explicitly provisional: postings measure observed demand, not candidate supply. The simple demand heuristic is explained in the README and is not a prediction of time to hire.
 
-Transient jobs failures use bounded retries, malformed outputs get a bounded correction attempt, and failed batches lower analysis coverage. Completely failed API access stops without a fabricated brief. Generated narrative can still contain unsupported qualitative interpretation, so client-facing output needs review.
+Transient jobs failures use bounded retries, malformed outputs get a bounded correction attempt, and failed batches lower analysis coverage. Completely failed API access stops without a fabricated brief. Summaries now use computed sample facts rather than model-authored trend claims. Semantic verdicts and role relevance remain fallible, so client-facing output needs review. The focused 26-claim regression evaluation rejected five known branding errors and retained 21 labelled skills; this is not a general accuracy benchmark.
 
 ## Next work
 

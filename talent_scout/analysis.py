@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from math import isfinite
 from statistics import median
 
-from .schemas import Extraction, Metric, Metrics, Posting, Salary
+from .schemas import Extraction, Metric, Metrics, Posting, Salary, SkillAudit
 
 ALIASES = {
     "postgres": "postgresql",
@@ -209,3 +209,43 @@ def validate_batch(postings: list[Posting], entries: list[Extraction], check_quo
         for skill in entry.skills:
             if check_quotes and not skill_supported(by_id[entry.posting_id], skill):
                 raise ValueError("Skill name and supporting quote must occur in the supplied text.")
+
+
+def validate_skill_audit(postings: list[Posting], claims: list[dict], audit: SkillAudit) -> None:
+    """Require a complete verdict set and verbatim context for every approval."""
+    expected = {claim["claim_id"]: claim for claim in claims}
+    ids = [decision.claim_id for decision in audit.claims]
+    if len(ids) != len(set(ids)) or set(ids) != set(expected):
+        raise ValueError("Audit must return exactly one verdict per supplied claim")
+    by_id = {posting.id: posting for posting in postings}
+    for decision in audit.claims:
+        if not decision.supported:
+            continue
+        claim = expected[decision.claim_id]
+        posting = by_id[claim["posting_id"]]
+        context = decision.context.strip().casefold()
+        if (
+            not context
+            or claim["name"].casefold() not in context
+            or not any(context in text.casefold() for text in (posting.title, posting.description))
+        ):
+            raise ValueError("Approved skills require verbatim source context containing the skill")
+
+
+def grounded_summary(metrics: Metrics) -> str:
+    """A snapshot supports sample observations, never a demand trend."""
+    if not metrics.relevant:
+        return (
+            "No relevant postings were established in this search sample. "
+            "The evidence is insufficient for market or salary conclusions."
+        )
+    summary = (
+        f"This search sample contains {metrics.relevant} relevant postings among "
+        f"{metrics.analysed} analysed records; it does not establish market-wide demand or trends. "
+    )
+    if metrics.salary:
+        return summary + (
+            f"Comparable advertised pay is available for {len(metrics.salary.evidence_ids)} "
+            "postings; salary statistics use their range midpoints."
+        )
+    return summary + "No comparable advertised salary sample is available."

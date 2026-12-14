@@ -48,6 +48,14 @@ def markdown(brief: Brief) -> str:
         f"- Collected: {m.collected}; analysed: {m.analysed}; relevant: {m.relevant}.",
         f"- Non-predicted pay bounds: {m.disclosed}/{m.relevant} relevant postings.",
     ]
+    if brief.skill_reviews:
+        retained = sum(review.supported for review in brief.skill_reviews)
+        withheld = len(brief.skill_reviews) - retained
+        lines.append(
+            f"- Semantic skill review: {retained} claims retained; {withheld} withheld. "
+            "These are model judgments about source context, not guaranteed correctness; "
+            "per-claim verdicts and context are in the JSON skill_reviews field."
+        )
     usable = len(m.salary.evidence_ids) if m.salary else 0
     lines.append(f"- Comparable pay sample: {usable}/{m.relevant} relevant postings.")
     for reason, ids in m.salary_exclusions.items():

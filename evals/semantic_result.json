@@ -1,0 +1,303 @@
+{
+  "model": "gpt-5.4-mini",
+  "counts": {
+    "true_positive": 21,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 5
+  },
+  "warnings": [
+    "Withheld 5 skill claims without verified role context; skill coverage may be incomplete."
+  ],
+  "claims": [
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5994422570",
+      "name": "C++",
+      "quote": "Job Details C++ Rust Linux Complex",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Details C++ Rust Linux Complex",
+      "reason": "The posting explicitly lists C++ as part of the job details for this role."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5994422570",
+      "name": "Rust",
+      "quote": "Job Details C++ Rust Linux Complex",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Details C++ Rust Linux Complex",
+      "reason": "The posting explicitly lists Rust as part of the job details for this role."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5994422570",
+      "name": "Linux",
+      "quote": "Job Details C++ Rust Linux Complex",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Details C++ Rust Linux Complex",
+      "reason": "The posting explicitly lists Linux as part of the job details for this role."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502432",
+      "name": "Elasticsearch",
+      "quote": "join the Elasticsearch - Search Infra team",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team.",
+      "reason": "The role explicitly names Elasticsearch in the team/context for this job."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502432",
+      "name": "Lucene",
+      "quote": "including contributing to improving the search experience in Lucene",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "including contributing to improving the search experience in Lucene.",
+      "reason": "The posting explicitly states the role contributes to improving the search experience in Lucene."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502454",
+      "name": "Query Engine",
+      "quote": "Query Engine",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Query Engine, Database Internals",
+      "reason": "The role title explicitly includes Query Engine as part of the job context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502454",
+      "name": "Database Internals",
+      "quote": "Database Internals",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Query Engine, Database Internals",
+      "reason": "The role title explicitly includes Database Internals as part of the job context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502454",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "reason": "This is product branding/corporate wording from the employer, not a role-specific skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502921",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "reason": "This is product branding/corporate wording from the employer, not a role-specific skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502915",
+      "name": "Storage Engine",
+      "quote": "Storage Engine",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Storage Engine, Database Internals",
+      "reason": "The role title explicitly includes Storage Engine as part of the job context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502915",
+      "name": "Database Internals",
+      "quote": "Database Internals",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Storage Engine, Database Internals",
+      "reason": "The role title explicitly includes Database Internals as part of the job context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502915",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "reason": "This is product branding/corporate wording from the employer, not a role-specific skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502319",
+      "name": "CI/CD",
+      "quote": "CI/CD",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "reason": "The role title explicitly includes CI/CD as part of the job context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502319",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "reason": "This is product branding/corporate wording from the employer, not a role-specific skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5968756436",
+      "name": "AI",
+      "quote": "Legible AI",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "reason": "This is employer branding/name, not a role-specific skill requirement."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "Power BI",
+      "quote": "Power BI Development",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Power BI Development",
+      "reason": "The posting explicitly lists Power BI development as a duty."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "DAX",
+      "quote": "Build effective data models using DAX and Power Query",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Build effective data models using DAX and Power Query",
+      "reason": "DAX is named directly in a role duty for building data models."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "Power Query",
+      "quote": "Build effective data models using DAX and Power Query",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Build effective data models using DAX and Power Query",
+      "reason": "Power Query is named directly in a role duty for building data models."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "SQL",
+      "quote": "Write and optimize SQL queries for data extraction, transformation, and validation",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Write and optimize SQL queries for data extraction, transformation, and validation",
+      "reason": "SQL is explicitly required for query writing and optimization."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "SQL",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "reason": "SQL is explicitly listed among the tools used in the role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "PL/SQL",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "reason": "PL/SQL is explicitly listed among the tools used in the role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "Python",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "reason": "Python is explicitly listed among the tools used in the role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "SAS",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "reason": "SAS is explicitly listed among the tools used in the role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "PySpark",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "reason": "PySpark is explicitly listed among the tools used in the role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5996767200",
+      "name": "SQL",
+      "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+      "reason": "SQL is explicitly called out as an area of expertise for the Senior Data Analyst role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5996767200",
+      "name": "Power BI",
+      "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+      "reason": "Power BI is explicitly called out as an area of expertise for the Senior Data Analyst role."
+    }
+  ],
+  "evaluated_at": "2026-12-14T08:19:36.507651+00:00",
+  "policy_sha256": "4193eb8bd78f569e394c83931f6c690d782fd60e2e6971b131f52eebc1b5df95",
+  "labels_sha256": "4b3af6ef45f081c08b8aad91d5a0618600473d7f23da41bb3e2dfd01c5ad431b"
+}

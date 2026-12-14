@@ -63,7 +63,8 @@ Only India, the United States, and the United Kingdom are currently supported. O
 - Postings retain Adzuna IDs, source URLs, provider dates, fetch times, and search provenance. Deduplication uses provider IDs; reposts under different IDs can remain.
 - The model analyses up to 25 records per batch. Descriptions are capped before prompting; more than 200 records follow the same batch/merge path. Only new records are analysed on subsequent searches.
 - Skill names must appear inside exact supporting quotes from the supplied title/description. Formatting quote wrappers are normalized; unsupported skill claims are discarded individually with a warning so one bad claim does not discard other valid postings. Common aliases are merged in Python. Each skill counts once per relevant posting.
-- Python computes sample counts, employers, recency, and salary statistics. The final model chooses insight metric keys; code replaces their numerical findings, counts, confidence, and evidence with the computed facts.
+- A separate model call verifies role-specific context for candidate skills in groups of at most 30, after exact-quote checks. Employer names and product marketing alone are insufficient. Each approval requires verbatim source context; complete, unique verdict IDs are validated. Failed review chunks withhold their skills with warnings while preserving posting relevance. JSON `skill_reviews` retains approvals, rejections, context and reasons; Markdown shows review coverage. This adds latency and model usage, and remains a fallible model judgment.
+- Python computes sample counts, employers, recency, and salary statistics. The summary is rendered from computed sample counts and pay availability, so it cannot introduce an inferred demand trend. The final model chooses insight metric keys; code replaces their numerical findings, counts, confidence, and evidence with the computed facts.
 - Numerical salary statistics use the median and linearly interpolated quartiles of valid advertised-range midpoints. Predicted/unknown-disclosure, invalid, one-sided, unknown-unit, and other-currency ranges are excluded from the comparable sample. Hourly inputs with explicit units use 2,080 hours/year; monthly inputs use 12 months/year. No exchange rates are invented.
 - The [documented search response](https://developer.adzuna.com/docs/search) includes salary bounds and a prediction flag, but its example has no explicit currency or pay-period fields. The current adapter conservatively leaves unspecified units unknown, so live compensation statistics may be unavailable even when salary bounds exist. Handling explicit-unit normalized inputs is tested; missing provider metadata is reported rather than guessed.
 - JSON includes `metrics.salary_exclusions`, mapping one primary exclusion reason to source IDs for every relevant posting outside the comparable salary sample. Markdown shows the same counts and IDs, plus usable/total coverage. Reasons are checked in order: predicted pay, unknown disclosure, missing bounds, invalid bounds, unknown currency, other currency, unknown period. A primary reason does not mean other metadata is complete. Excluded postings still contribute to demand and skill analysis.
@@ -71,7 +72,7 @@ Only India, the United States, and the United Kingdom are currently supported. O
 
 ## Captured sample runs
 
-See [samples/README.md](samples/README.md) for two real Adzuna/OpenAI runs, including an actual clarification interrupt/resume. Each retains the original request, question/answer record, model/tool receipts, posting-level extractions, and matching JSON/Markdown exports. [samples/REVIEW.md](samples/REVIEW.md) records review findings and limitations. Captures are examples, not stable expected counts for future live runs.
+See [samples/README.md](samples/README.md) for two real Adzuna/OpenAI runs, including an actual clarification interrupt/resume. Each retains the original request, question/answer record, model/tool receipts, posting-level extractions, and matching JSON/Markdown exports. [samples/REVIEW.md](samples/REVIEW.md) records review findings and limitations. Captures are historical examples predating semantic verification, not stable expected counts for future live runs. See [evals/README.md](evals/README.md) for the focused 26-claim verification result.
 
 ## Confidence and outlook
 
@@ -91,7 +92,7 @@ Tests use explicitly synthetic postings and a fake model. They cover hand-calcul
 
 ## Limitations and safety
 
-Adzuna returns shortened descriptions, which limits skills recall. Missing skills are not evidence of absence. A valid model quote does not prove the model extracted every skill. Narrative synthesis still requires review; it is not formally fact-checked in full. There is no UI, deployment, persistent database, candidate-supply dataset, or cross-provider reconciliation yet.
+Adzuna returns shortened descriptions, which limits skills recall. Missing skills are not evidence of absence. A valid model quote does not prove the model extracted every skill. Role relevance and semantic skill verdicts still require review; a second model pass is not proof of accuracy. There is no UI, deployment, persistent database, candidate-supply dataset, or cross-provider reconciliation yet.
 
 API errors produce safe messages without credential-bearing request URLs. Job text is treated as untrusted evidence and never used to choose arbitrary network destinations. Keys stay on the backend. Model output validation is bounded; unrecoverable failures stop instead of fabricating a report.
 
