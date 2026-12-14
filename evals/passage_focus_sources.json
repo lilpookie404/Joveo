@@ -1,0 +1,53 @@
+[
+  {
+    "id": "adzuna:6000805227",
+    "title": "Data Analyst",
+    "employer": "Kyndryl",
+    "location": "Bangalore, Karnataka",
+    "description": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp\u2026",
+    "url": "https://www.adzuna.in/details/6000805227?utm_medium=api",
+    "created": "2026-12-12T12:46:17Z",
+    "fetched": "2026-12-14T09:15:08.872002Z",
+    "country": "in",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_predicted": false,
+    "currency": null,
+    "period": null,
+    "query": "Data Analyst | Bangalore"
+  },
+  {
+    "id": "adzuna:5994422570",
+    "title": "Principal Software Engineer",
+    "employer": "Jobot",
+    "location": "Austin, Travis County",
+    "description": "Algorithms - Data Structure - 200M Daily Transactions This Jobot Job is hosted by: Chuck Wirtz Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $175,000 - $225,000 per year A bit about us: For the last 50 years, we have been responsible for the real-time data behind millions of daily travelers across the globe. Why join us? If you love a challenge, working with real engineers, and solving complex problems. Job Details C++ Rust Linux Complex \u2026",
+    "url": "https://www.adzuna.com/land/ad/5994422570?se=dAQKEZ_38RGL35N9CcJ8Ig&utm_medium=api&v=63B44792F286656440A774E891C2791392ECF23C",
+    "created": "2026-12-08T05:28:05Z",
+    "fetched": "2026-12-14T09:16:39.742714Z",
+    "country": "us",
+    "salary_min": 175000.0,
+    "salary_max": 225000.0,
+    "salary_predicted": false,
+    "currency": null,
+    "period": null,
+    "query": "Software Engineer | Austin, Texas"
+  },
+  {
+    "id": "adzuna:5993502432",
+    "title": "Principal Software Engineer - Search Infra",
+    "employer": "Elastic",
+    "location": "Bee Cave, Travis County",
+    "description": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that entails using your vast knowledge in this space in order to define, direct, and build the next generation of Elasticsearch capabilities. This role provides techni\u2026",
+    "url": "https://www.adzuna.com/land/ad/5993502432?se=dAQKEZ_38RGL35N9CcJ8Ig&utm_medium=api&v=143F062D15A00E37DEAE033D9EA211AF161881F6",
+    "created": "2026-12-07T11:09:24Z",
+    "fetched": "2026-12-14T09:16:39.743217Z",
+    "country": "us",
+    "salary_min": 164913.6,
+    "salary_max": 164913.6,
+    "salary_predicted": true,
+    "currency": null,
+    "period": null,
+    "query": "Software Engineer | Austin, Texas"
+  }
+]

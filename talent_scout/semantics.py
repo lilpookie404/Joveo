@@ -1,8 +1,11 @@
 """Independent, bounded review of role-specific skills before aggregation."""
 
-from .analysis import validate_batch, validate_skill_audit, validate_skill_audit_ids
+import re
+
+from .analysis import validate_posting_ids, validate_skill_audit_ids
 from .errors import ScoutError
-from .schemas import Batch, Extraction, Posting, SkillAudit, SkillReview
+from .passages import resolve_skill_passages, source_passages
+from .schemas import Extraction, PassageAudit, Posting, SkillCandidates, SkillEvidence, SkillReview
 
 AUDIT_BATCH_SIZE = 30
 SKILL_SCOPE = (
@@ -25,48 +28,80 @@ AUDIT_INSTRUCTION = (
     "product advertising, and corporate boilerplate unless a separate explicit "
     "role context establishes use of that skill. A word appearing is insufficient. "
     "Do not infer skill requirements from an employer's industry. For an approval "
-    "copy a verbatim sentence or contiguous role-title context containing the skill "
-    "that establishes its use for this job. If unclear, reject. For rejections use "
-    "empty context. Explain each verdict briefly. Do not change role relevance."
+    "select one to three supplied passage_ids from that posting which establish "
+    "the skill in role context. IDs must be copied exactly; never generate quotes or "
+    "new IDs. At least one selected passage must contain the exact skill name. "
+    "Seeing a word is not enough: reject branding even when a passage contains it. "
+    "If unclear, reject with an empty passage_ids list. Explain each verdict briefly. "
+    "Do not change role relevance."
 )
 
 
+def extract_skill_candidates(model, postings: list[Posting], invoke):
+    """Select source IDs for proposals; derive the legacy quote from captured text."""
+    result = invoke(
+        model,
+        SkillCandidates,
+        SKILL_SCOPE + "Extract every explicit role skill from these already-relevant postings. "
+        "Return every supplied posting_id exactly once. Read the full title and description "
+        "passages. Copy the exact skill name and select one to three supplied passage_ids "
+        "from that posting. At least one must contain the name literally. Do not write quotes "
+        "or invent IDs. Empty skills is allowed; never infer requirements from branding. "
+        "Do not decide relevance; it is already fixed. A separate semantic review follows.",
+        {
+            "postings": [
+                {"id": p.id, "passages": [s.model_dump() for s in source_passages(p)]}
+                for p in postings
+            ]
+        },
+        lambda r: validate_posting_ids(postings, [entry.posting_id for entry in r.postings]),
+    )
+    by_id = {p.id: p for p in postings}
+    skills, removed = {}, 0
+    for entry in result.postings:
+        accepted = []
+        for proposal in entry.skills:
+            try:
+                spans = resolve_skill_passages(
+                    by_id[entry.posting_id], proposal.name, proposal.passage_ids
+                )
+                match = next(
+                    (
+                        match
+                        for span in spans
+                        if (match := re.search(re.escape(proposal.name), span.text, re.I))
+                    ),
+                    None,
+                )
+                if match is None:
+                    raise ValueError("No literal skill occurrence")
+                accepted.append(SkillEvidence(name=proposal.name, quote=match.group(0)))
+            except ValueError:
+                removed += 1
+        skills[entry.posting_id] = accepted
+    warnings = (
+        [
+            f"Discarded {removed} skill proposals without valid source passages; "
+            "skill coverage may be incomplete."
+        ]
+        if removed
+        else []
+    )
+    return skills, warnings
+
+
 def recover_empty_skills(model, postings: list[Posting], entries: list[Extraction], invoke):
-    """Give already-relevant empty records a focused coverage pass before verification."""
+    """Revisit only already-relevant records whose valid candidate list is empty."""
     by_id = {p.id: p for p in postings}
     empty = [entry for entry in entries if entry.relevant and not entry.skills]
     if not empty:
         return []
     sources = [by_id[entry.posting_id] for entry in empty]
-
-    def validate(result):
-        validate_batch(sources, result.postings, check_quotes=False)
-        if any(not entry.relevant for entry in result.postings):
-            raise ValueError("Coverage review cannot change established relevance")
-
     try:
-        result = invoke(
-            model,
-            Batch,
-            SKILL_SCOPE + "Review skill coverage only for these already-relevant postings. "
-            "For every posting set relevant=true and keep its ID. Read the entire title "
-            "and snippet. Enumerate every explicit tool, technology, clinical method and "
-            "technical speciality, including specialities in titles. Do not omit explicit "
-            "skills just because surrounding text is marketing. Copy exact skill names "
-            "inside exact supporting quotes. Empty skills is correct when none are stated. "
-            "Do not invent context or infer requirements from industry or setting. "
-            "These are candidates; a separate role-context check follows.",
-            {
-                "postings": [
-                    {"id": p.id, "title": p.title, "description": p.description} for p in sources
-                ]
-            },
-            validate,
-        )
-        recovered = {entry.posting_id: entry.skills for entry in result.postings}
+        recovered, warnings = extract_skill_candidates(model, sources, invoke)
         for entry in empty:
             entry.skills = recovered[entry.posting_id]
-        return []
+        return warnings
     except ScoutError:
         return [
             f"Skill coverage review failed for {len(empty)} relevant postings; "
@@ -99,11 +134,11 @@ def verify_skills(model, postings: list[Posting], entries: list[Extraction], inv
         try:
             audit = invoke(
                 model,
-                SkillAudit,
+                PassageAudit,
                 AUDIT_INSTRUCTION,
                 {
                     "postings": [
-                        {"id": p.id, "title": p.title, "description": p.description}
+                        {"id": p.id, "passages": [span.model_dump() for span in source_passages(p)]}
                         for p in sources
                     ],
                     "claims": chunk,
@@ -113,23 +148,29 @@ def verify_skills(model, postings: list[Posting], entries: list[Extraction], inv
             decisions = {decision.claim_id: decision for decision in audit.claims}
             for claim in chunk:
                 decision = decisions[claim["claim_id"]]
-                try:
-                    validate_skill_audit(sources, [claim], SkillAudit(claims=[decision]))
-                except ValueError:
-                    # Valid IDs preserve attribution: only this invalid context is withheld.
-                    decision = decision.model_copy(
-                        update={
-                            "supported": False,
-                            "context": "",
-                            "reason": "Approval withheld: context is not verbatim source evidence for this skill.",
-                        }
-                    )
+                context, passage_ids = "", []
+                if decision.supported:
+                    try:
+                        posting = next(p for p in sources if p.id == claim["posting_id"])
+                        selected = resolve_skill_passages(
+                            posting, claim["name"], decision.passage_ids
+                        )
+                        context = "\n".join(span.text for span in selected)
+                        passage_ids = [span.passage_id for span in selected]
+                    except ValueError:
+                        decision = decision.model_copy(
+                            update={
+                                "supported": False,
+                                "reason": "Approval withheld: invalid source-passage selection for this skill.",
+                            }
+                        )
                 reviews.append(
                     SkillReview(
                         **{k: v for k, v in claim.items() if k != "claim_id"},
                         supported=decision.supported,
-                        context=decision.context,
+                        context=context,
                         reason=decision.reason,
+                        passage_ids=passage_ids,
                     )
                 )
         except ScoutError:

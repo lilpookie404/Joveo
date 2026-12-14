@@ -1,0 +1,372 @@
+{
+  "evaluated_at": "2026-12-14T10:19:50.312742+00:00",
+  "policy_sha256": "9eb9014061f05f2aac8943545ba13b478738333dcf4efcf577f59695f0f4ecd7",
+  "labels_sha256": "4b3af6ef45f081c08b8aad91d5a0618600473d7f23da41bb3e2dfd01c5ad431b",
+  "passages_sha256": "da12ce3ddc9481f29cb827b9b92c3abff00f74653941de7f3e32077a112f2fb5",
+  "model": "gpt-5.4-mini",
+  "counts": {
+    "true_positive": 21,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 5
+  },
+  "warnings": [
+    "Withheld 5 skill claims without verified role context; skill coverage may be incomplete."
+  ],
+  "claims": [
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5994422570",
+      "name": "C++",
+      "quote": "Job Details C++ Rust Linux Complex",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Algorithms - Data Structure - 200M Daily Transactions This Jobot Job is hosted by: Chuck Wirtz Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $175,000 - $225,000 per year A bit about us: For the last 50 years, we have been responsible for the real-time data behind millions of daily travelers across the globe. Why join us? If you love a challenge, working with real engineers, and solving complex problems. Job Details C++ Rust Linux Complex \u2026",
+      "passage_ids": [
+        "adzuna:5994422570/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly lists C++ in the job details, tying it to the role's technical requirements."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5994422570",
+      "name": "Rust",
+      "quote": "Job Details C++ Rust Linux Complex",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Algorithms - Data Structure - 200M Daily Transactions This Jobot Job is hosted by: Chuck Wirtz Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $175,000 - $225,000 per year A bit about us: For the last 50 years, we have been responsible for the real-time data behind millions of daily travelers across the globe. Why join us? If you love a challenge, working with real engineers, and solving complex problems. Job Details C++ Rust Linux Complex \u2026",
+      "passage_ids": [
+        "adzuna:5994422570/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly lists Rust in the job details, which supports it as a required skill."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5994422570",
+      "name": "Linux",
+      "quote": "Job Details C++ Rust Linux Complex",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Algorithms - Data Structure - 200M Daily Transactions This Jobot Job is hosted by: Chuck Wirtz Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $175,000 - $225,000 per year A bit about us: For the last 50 years, we have been responsible for the real-time data behind millions of daily travelers across the globe. Why join us? If you love a challenge, working with real engineers, and solving complex problems. Job Details C++ Rust Linux Complex \u2026",
+      "passage_ids": [
+        "adzuna:5994422570/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly lists Linux in the job details, establishing it in role context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502432",
+      "name": "Elasticsearch",
+      "quote": "join the Elasticsearch - Search Infra team",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that entails using your vast knowledge in this space in order to define, direct, and build the next generation of Elasticsearch capabilities. This role provides techni\u2026",
+      "passage_ids": [
+        "adzuna:5993502432/p1/description/0-500"
+      ],
+      "reason": "The description says the role joins the Elasticsearch - Search Infra team and focuses on improving Elasticsearch capabilities, so Elasticsearch is clearly part of the role context."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502432",
+      "name": "Lucene",
+      "quote": "including contributing to improving the search experience in Lucene",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that entails using your vast knowledge in this space in order to define, direct, and build the next generation of Elasticsearch capabilities. This role provides techni\u2026",
+      "passage_ids": [
+        "adzuna:5993502432/p1/description/0-500"
+      ],
+      "reason": "The description explicitly mentions contributing to improving the search experience in Lucene, tying Lucene to the role."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502454",
+      "name": "Query Engine",
+      "quote": "Query Engine",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Query Engine, Database Internals",
+      "passage_ids": [
+        "adzuna:5993502454/p1/title/0-59"
+      ],
+      "reason": "The title explicitly names Query Engine as part of the role, supporting it as a required technical area."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502454",
+      "name": "Database Internals",
+      "quote": "Database Internals",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Query Engine, Database Internals",
+      "passage_ids": [
+        "adzuna:5993502454/p1/title/0-59"
+      ],
+      "reason": "The title explicitly names Database Internals, which establishes it as a role-specific technical area."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502454",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "passage_ids": [],
+      "reason": "Search AI Platform is branding/corporate product language, not an independently supported skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502921",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "passage_ids": [],
+      "reason": "Search AI Platform is branding/corporate product language, not an independently supported skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502915",
+      "name": "Storage Engine",
+      "quote": "Storage Engine",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Storage Engine, Database Internals",
+      "passage_ids": [
+        "adzuna:5993502915/p1/title/0-61"
+      ],
+      "reason": "The title explicitly names Storage Engine, tying that technical area to the role."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502915",
+      "name": "Database Internals",
+      "quote": "Database Internals",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Senior Software Engineer - Storage Engine, Database Internals",
+      "passage_ids": [
+        "adzuna:5993502915/p1/title/0-61"
+      ],
+      "reason": "The title explicitly names Database Internals, establishing it as a role-specific technical area."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502915",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "passage_ids": [],
+      "reason": "Search AI Platform is branding/corporate product language, not an independently supported skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502319",
+      "name": "CI/CD",
+      "quote": "CI/CD",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "passage_ids": [
+        "adzuna:5993502319/p1/title/0-73"
+      ],
+      "reason": "The title explicitly includes CI/CD, so it is directly tied to the role."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5993502319",
+      "name": "Search AI Platform",
+      "quote": "Elastic Search AI Platform",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "passage_ids": [],
+      "reason": "Search AI Platform is branding/corporate product language, not an independently supported skill requirement."
+    },
+    {
+      "sample": "clarified-texas",
+      "posting_id": "adzuna:5968756436",
+      "name": "AI",
+      "quote": "Legible AI",
+      "expected_supported": false,
+      "rationale": "Employer name or corporate product branding; no role-specific requirement in the supplied snippet.",
+      "actual_supported": false,
+      "context": "",
+      "passage_ids": [],
+      "reason": "AI here appears as part of employer branding ('Legible AI'), not a role-specific skill requirement."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "Power BI",
+      "quote": "Power BI Development",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q\u2026",
+      "passage_ids": [
+        "adzuna:5983734064/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly says 'Power BI Development' and describes building dashboards and reports in Power BI."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "DAX",
+      "quote": "Build effective data models using DAX and Power Query",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q\u2026",
+      "passage_ids": [
+        "adzuna:5983734064/p1/description/0-500"
+      ],
+      "reason": "The role says 'Build effective data models using DAX and Power Query,' which directly ties DAX to the job."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "Power Query",
+      "quote": "Build effective data models using DAX and Power Query",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q\u2026",
+      "passage_ids": [
+        "adzuna:5983734064/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly names Power Query in the data modeling work."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5983734064",
+      "name": "SQL",
+      "quote": "Write and optimize SQL queries for data extraction, transformation, and validation",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q\u2026",
+      "passage_ids": [
+        "adzuna:5983734064/p1/description/0-500"
+      ],
+      "reason": "The role states 'Write and optimize SQL queries for data extraction, transformation, and validation,' directly requiring SQL."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "SQL",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp\u2026",
+      "passage_ids": [
+        "adzuna:6000805227/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly lists SQL among the tools used for the role."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "PL/SQL",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp\u2026",
+      "passage_ids": [
+        "adzuna:6000805227/p1/description/0-500"
+      ],
+      "reason": "PL/SQL is explicitly named in the tools list for generating insights and analysis."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "Python",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp\u2026",
+      "passage_ids": [
+        "adzuna:6000805227/p1/description/0-500"
+      ],
+      "reason": "Python is explicitly named in the role's analytics/tooling requirements."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "SAS",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp\u2026",
+      "passage_ids": [
+        "adzuna:6000805227/p1/description/0-500"
+      ],
+      "reason": "SAS is explicitly named in the role's analytics/tooling requirements."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:6000805227",
+      "name": "PySpark",
+      "quote": "using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp\u2026",
+      "passage_ids": [
+        "adzuna:6000805227/p1/description/0-500"
+      ],
+      "reason": "PySpark is explicitly named in the role's analytics/tooling requirements."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5996767200",
+      "name": "SQL",
+      "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Description Job Purpose: The Senior Data Analyst is responsible for transforming complex data into actionable business insights, developing scalable reporting solutions, ensuring data quality, and partnering with stakeholders to drive data-driven decision-making. The role requires expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts. Duties: Power BI & Reporting Design, develop, and maintain enterprise-scale Power BI dashboards and reporting solutions. Develop\u2026",
+      "passage_ids": [
+        "adzuna:5996767200/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly states the role requires expertise in SQL."
+    },
+    {
+      "sample": "clear-bangalore",
+      "posting_id": "adzuna:5996767200",
+      "name": "Power BI",
+      "quote": "expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts",
+      "expected_supported": true,
+      "rationale": "Explicit role duties, technologies or specialist role title.",
+      "actual_supported": true,
+      "context": "Job Description Job Purpose: The Senior Data Analyst is responsible for transforming complex data into actionable business insights, developing scalable reporting solutions, ensuring data quality, and partnering with stakeholders to drive data-driven decision-making. The role requires expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts. Duties: Power BI & Reporting Design, develop, and maintain enterprise-scale Power BI dashboards and reporting solutions. Develop\u2026",
+      "passage_ids": [
+        "adzuna:5996767200/p1/description/0-500"
+      ],
+      "reason": "The posting explicitly states the role requires expertise in Power BI."
+    }
+  ]
+}

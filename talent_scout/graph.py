@@ -18,7 +18,6 @@ from .analysis import (
     compatible_role_title,
     grounded_summary,
     retain_supported_quotes,
-    validate_batch,
     validate_posting_ids,
 )
 from .errors import ScoutError
@@ -35,7 +34,7 @@ from .schemas import (
     SearchArgs,
     SearchPlan,
 )
-from .semantics import SKILL_SCOPE, recover_empty_skills, verify_skills
+from .semantics import extract_skill_candidates, recover_empty_skills, verify_skills
 
 
 class State(TypedDict, total=False):
@@ -309,21 +308,10 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
                 sources = [p for p in batch if p.id in accepted]
                 if sources:
                     try:
-                        extracted = structured(
-                            model,
-                            Batch,
-                            SKILL_SCOPE + "Extract skills from these already-relevant postings. "
-                            "Return every supplied ID exactly once. Read the complete title and "
-                            "snippet; return explicit role skills only, each with an exact source "
-                            "quote containing the exact name. Empty skills is allowed. "
-                            "Do not change relevance or infer requirements from branding. "
-                            "Your relevance fields are ignored; a separate role decision is fixed.",
-                            {"postings": [p.model_dump(mode="json") for p in sources]},
-                            lambda r, sources=sources: validate_batch(
-                                sources, r.postings, check_quotes=False
-                            ),
+                        by_id, extraction_warnings = extract_skill_candidates(
+                            model, sources, structured
                         )
-                        by_id = {r.posting_id: r.skills for r in extracted.postings}
+                        warnings.extend(extraction_warnings)
                         for entry in result.postings:
                             entry.skills = by_id.get(entry.posting_id, [])
                     except ScoutError as exc:

@@ -18,6 +18,7 @@ from talent_scout.schemas import (
     Batch,
     Extraction,
     Narrative,
+    PassageAudit,
     Posting,
     Recommendations,
     RelevanceBatch,
@@ -25,7 +26,9 @@ from talent_scout.schemas import (
     SearchArgs,
     SearchPlan,
     SkillAudit,
+    SkillCandidates,
     SkillEvidence,
+    SkillProposal,
 )
 
 
@@ -64,6 +67,54 @@ def extraction(p, **changes):
     )
     values.update(changes)
     return Extraction(**values)
+
+
+def proposing_skill_batch(data, names=("SQL", "Postgres", "PostgreSQL")):
+    return SkillCandidates(
+        postings=[
+            dict(
+                posting_id=p["id"],
+                skills=[
+                    dict(
+                        name=name,
+                        passage_ids=[
+                            next(
+                                (
+                                    span["passage_id"]
+                                    for span in p["passages"]
+                                    if name.casefold() in span["text"].casefold()
+                                ),
+                                p["passages"][0]["passage_id"],
+                            )
+                        ],
+                    )
+                    for name in names
+                ],
+            )
+            for p in data["postings"]
+        ]
+    )
+
+
+def approving_passage_audit(data):
+    sources = {p["id"]: p["passages"] for p in data["postings"]}
+    return PassageAudit(
+        claims=[
+            dict(
+                claim_id=c["claim_id"],
+                supported=True,
+                passage_ids=[
+                    next(
+                        p["passage_id"]
+                        for p in sources[c["posting_id"]]
+                        if c["name"].casefold() in p["text"].casefold()
+                    )
+                ],
+                reason="Synthetic role context",
+            )
+            for c in data["claims"]
+        ]
+    )
 
 
 def test_salary_quantiles_and_aliases():
@@ -212,23 +263,16 @@ class FakeModel:
                         for p in data["postings"]
                     ]
                 )
+            if schema is SkillCandidates:
+                self.batch_sizes.append(len(data["postings"]))
+                return proposing_skill_batch(data)
             if schema is Batch:
                 self.batch_sizes.append(len(data["postings"]))
                 return Batch(
                     postings=[extraction(Posting.model_validate(p)) for p in data["postings"]]
                 )
-            if schema is SkillAudit:
-                return SkillAudit(
-                    claims=[
-                        dict(
-                            claim_id=c["claim_id"],
-                            supported=True,
-                            context=c["quote"],
-                            reason="Synthetic verified role context",
-                        )
-                        for c in data["claims"]
-                    ]
-                )
+            if schema is PassageAudit:
+                return approving_passage_audit(data)
             if schema is Narrative:
                 return Narrative(
                     summary="A synthetic sample is available. It does not measure candidate supply.",
@@ -444,8 +488,8 @@ def test_one_bad_skill_does_not_discard_other_postings():
 
             def invoke(messages):
                 result = original.invoke(messages)
-                if schema is Batch:
-                    result.postings[0].skills.append(SkillEvidence(name="Rust", quote="Rust"))
+                if schema is SkillCandidates:
+                    result.postings[0].skills.append(SkillProposal(name="Rust", passage_ids=[]))
                 return result
 
             return SimpleNamespace(invoke=invoke)
@@ -544,17 +588,10 @@ def test_semantic_review_rejects_branding_but_keeps_role_skill_and_relevance():
     )
 
     def reviewer(model, schema, instruction, data, validator):
-        audit = SkillAudit(
-            claims=[
-                dict(claim_id=0, supported=False, context="", reason="Employer name only"),
-                dict(
-                    claim_id=1,
-                    supported=True,
-                    context="In this role, use SQL.",
-                    reason="Explicit job responsibility",
-                ),
-            ]
-        )
+        audit = approving_passage_audit(data)
+        audit.claims[0].supported = False
+        audit.claims[0].passage_ids = []
+        audit.claims[0].reason = "Employer name only"
         validator(audit)
         return audit
 
@@ -562,7 +599,8 @@ def test_semantic_review_rejects_branding_but_keeps_role_skill_and_relevance():
     assert e.relevant and [s.name for s in e.skills] == ["SQL"]
     assert [r.supported for r in reviews] == [False, True]
     assert "Withheld 1" in warnings[0]
-    assert reviews[1].context == "In this role, use SQL."
+    assert reviews[1].context == p.description
+    assert reviews[1].passage_ids
 
 
 @pytest.mark.parametrize(
@@ -626,17 +664,7 @@ def test_semantic_review_is_bounded_and_retains_successful_chunks():
         sizes.append(len(data["claims"]))
         if len(sizes) == 2:
             raise ScoutError("Second chunk failed")
-        audit = SkillAudit(
-            claims=[
-                dict(
-                    claim_id=c["claim_id"],
-                    supported=True,
-                    context=c["quote"],
-                    reason="Synthetic role context",
-                )
-                for c in data["claims"]
-            ]
-        )
+        audit = approving_passage_audit(data)
         validator(audit)
         return audit
 
@@ -678,7 +706,7 @@ def test_graph_review_outage_preserves_volume_and_discloses_missing_skills():
             original = super().with_structured_output(schema)
 
             def invoke(messages):
-                if schema is SkillAudit:
+                if schema is PassageAudit:
                     raise RuntimeError("Simulated verifier outage")
                 output = original.invoke(messages)
                 if schema is Narrative:
@@ -736,9 +764,7 @@ def test_skill_coverage_review_only_revisits_relevant_empty_records():
 
     def reviewer(model, schema, instruction, data, validator):
         seen.extend(p["id"] for p in data["postings"])
-        result = Batch(
-            postings=[extraction(empty, skills=[SkillEvidence(name="SQL", quote="SQL")])]
-        )
+        result = proposing_skill_batch(data, ["SQL"])
         validator(result)
         return result
 
@@ -763,7 +789,7 @@ def test_skill_coverage_outage_retains_relevance_and_empty_skills():
     assert "coverage review failed" in warnings[0]
 
 
-def test_quote_rejection_triggers_coverage_before_context_verification():
+def test_invalid_source_proposal_triggers_coverage_before_context_verification():
     class QuoteRecoveryModel(FakeModel):
         def __init__(self):
             super().__init__()
@@ -773,21 +799,11 @@ def test_quote_rejection_triggers_coverage_before_context_verification():
             original = super().with_structured_output(schema)
 
             def invoke(messages):
-                if schema is Batch:
+                if schema is SkillCandidates:
                     self.extraction_calls += 1
                     data = json.loads(messages[1].content)
                     name = "Rust" if self.extraction_calls == 1 else "SQL"
-                    return Batch(
-                        postings=[
-                            dict(
-                                posting_id=p["id"],
-                                relevant=True,
-                                reason="Synthetic role match",
-                                skills=[dict(name=name, quote=name)],
-                            )
-                            for p in data["postings"]
-                        ]
-                    )
+                    return proposing_skill_batch(data, [name])
                 return original.invoke(messages)
 
             return SimpleNamespace(invoke=invoke)
@@ -804,7 +820,7 @@ def test_quote_rejection_triggers_coverage_before_context_verification():
     assert any("Discarded 1" in warning for warning in result["brief"].warnings)
 
 
-def test_one_fabricated_approval_context_does_not_withhold_other_valid_claims():
+def test_one_invalid_passage_does_not_withhold_other_valid_claims():
     from talent_scout.semantics import verify_skills
 
     p = posting(description="This role uses SQL and Python.")
@@ -817,29 +833,15 @@ def test_one_fabricated_approval_context_does_not_withhold_other_valid_claims():
     )
 
     def reviewer(model, schema, instruction, data, validator):
-        audit = SkillAudit(
-            claims=[
-                dict(
-                    claim_id=0,
-                    supported=True,
-                    context="This role uses SQL and Python.",
-                    reason="Explicit role context",
-                ),
-                dict(
-                    claim_id=1,
-                    supported=True,
-                    context="Fabricated Python requirement.",
-                    reason="Invalid context",
-                ),
-            ]
-        )
+        audit = approving_passage_audit(data)
+        audit.claims[1].passage_ids = ["fabricated-passage"]
         validator(audit)
         return audit
 
     reviews, _ = verify_skills(None, [p], [e], reviewer)
     assert [s.name for s in e.skills] == ["SQL"]
     assert [r.supported for r in reviews] == [True, False]
-    assert "not verbatim" in reviews[1].reason
+    assert "invalid source-passage" in reviews[1].reason
 
 
 @pytest.mark.parametrize("extraction_outage", [False, True])
@@ -849,7 +851,7 @@ def test_skill_extraction_cannot_override_independent_relevance(extraction_outag
             original = super().with_structured_output(schema)
 
             def invoke(messages):
-                if schema is Batch:
+                if schema is SkillCandidates:
                     if extraction_outage:
                         raise RuntimeError("Simulated extraction outage")
                     data = json.loads(messages[1].content)

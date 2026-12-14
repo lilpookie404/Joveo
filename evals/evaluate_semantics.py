@@ -52,6 +52,7 @@ def main():
                     **label,
                     "actual_supported": review.supported,
                     "context": review.context,
+                    "passage_ids": review.passage_ids,
                     "reason": review.reason,
                 }
             )
@@ -65,6 +66,9 @@ def main():
         "policy_sha256": hashlib.sha256(AUDIT_INSTRUCTION.encode()).hexdigest(),
         "labels_sha256": hashlib.sha256(
             (root / "evals/semantic_labels.json").read_bytes()
+        ).hexdigest(),
+        "passages_sha256": hashlib.sha256(
+            (root / "talent_scout/passages.py").read_bytes()
         ).hexdigest(),
         "model": model.model_name,
         "counts": counts,

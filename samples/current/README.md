@@ -1,5 +1,7 @@
 # Current reviewed sample outputs
 
+These are now **fixed pre-passage-ID comparison captures**. The current application selects source references in both extraction and review; see [the newer evaluation](../../evals/PASSAGE_REVIEW.md). These files intentionally retain their original outputs and code hashes.
+
 These outputs use real Adzuna evidence captured during this work, then re-run the final relevance/skill/metrics/brief pipeline over those captured records. The original real tool receipts and the Texas run's actual checkpointed interrupt/resume questions and scripted demonstration answers are retained. This is **captured-evidence reanalysis**, not a claim that clarification and fresh retrieval were repeated during every replay. See `generation_mode` and analysis-policy/code hashes in each `run.json`.
 
 | Sample | Collected | Relevance-assessed | Accepted by current rules | Comparable salaries | Retained/withheld reviewed skill claims |

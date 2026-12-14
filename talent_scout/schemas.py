@@ -130,6 +130,48 @@ class SkillDecision(Schema):
     reason: str = Field(min_length=1, max_length=400)
 
 
+class SourcePassage(Schema):
+    passage_id: str
+    posting_id: str
+    field: Literal["title", "description"]
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    text: str
+
+
+class PassageDecision(Schema):
+    claim_id: int = Field(ge=0)
+    supported: bool
+    passage_ids: list[str] = Field(max_length=3)
+    reason: str = Field(min_length=1, max_length=400)
+
+
+class PassageAudit(Schema):
+    claims: list[PassageDecision]
+
+
+class SkillProposal(Schema):
+    name: str = Field(min_length=1, max_length=80)
+    passage_ids: list[str] = Field(max_length=3)
+
+    @field_validator("name")
+    @classmethod
+    def trim_name(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Skill name cannot be blank")
+        return value
+
+
+class PostingSkillCandidates(Schema):
+    posting_id: str
+    skills: list[SkillProposal] = Field(max_length=30)
+
+
+class SkillCandidates(Schema):
+    postings: list[PostingSkillCandidates]
+
+
 class SkillReview(Schema):
     posting_id: str
     name: str
@@ -137,6 +179,7 @@ class SkillReview(Schema):
     supported: bool
     context: str
     reason: str
+    passage_ids: list[str] = Field(default_factory=list)
 
 
 class SkillAudit(Schema):

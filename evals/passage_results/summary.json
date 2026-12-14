@@ -1,0 +1,40 @@
+{
+  "regression": {
+    "true_positive": 21,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 5
+  },
+  "focused-candidates": {
+    "before": 2,
+    "after": 11
+  },
+  "review-only-development": {
+    "cases": 19,
+    "relevance_correct": 19,
+    "skill_tp": 12,
+    "skill_fp": 0,
+    "skill_fn": 0
+  },
+  "review-only-confirmation": {
+    "cases": 8,
+    "relevance_correct": 8,
+    "skill_tp": 2,
+    "skill_fp": 1,
+    "skill_fn": 5
+  },
+  "both-stages-development": {
+    "cases": 19,
+    "relevance_correct": 19,
+    "skill_tp": 11,
+    "skill_fp": 0,
+    "skill_fn": 1
+  },
+  "both-stages-confirmation": {
+    "cases": 8,
+    "relevance_correct": 8,
+    "skill_tp": 5,
+    "skill_fp": 1,
+    "skill_fn": 2
+  }
+}

@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from math import isfinite
 from statistics import median
 
-from .schemas import Extraction, Metric, Metrics, Posting, Salary, SkillAudit
+from .schemas import Extraction, Metric, Metrics, PassageAudit, Posting, Salary, SkillAudit
 
 ALIASES = {
     "postgres": "postgresql",
@@ -217,7 +217,7 @@ def validate_batch(postings: list[Posting], entries: list[Extraction], check_quo
                 raise ValueError("Skill name and supporting quote must occur in the supplied text.")
 
 
-def validate_skill_audit_ids(claims: list[dict], audit: SkillAudit) -> None:
+def validate_skill_audit_ids(claims: list[dict], audit: SkillAudit | PassageAudit) -> None:
     ids = [decision.claim_id for decision in audit.claims]
     if len(ids) != len(set(ids)) or set(ids) != {claim["claim_id"] for claim in claims}:
         raise ValueError("Audit must return exactly one verdict per supplied claim")

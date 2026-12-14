@@ -25,3 +25,6 @@ Original sample briefs remain historical snapshots and preserve the earlier defe
 
 
 For the subsequent evaluation on genuinely new postings, including skill recall and relevance, see [FRESH_REVIEW.md](FRESH_REVIEW.md). The original result above remains a historical targeted regression run.
+
+
+The current implementation selects code-owned passage IDs in both skill extraction and review. See [PASSAGE_REVIEW.md](PASSAGE_REVIEW.md) for the new contract, frozen comparisons and remaining errors; earlier results remain historical snapshots.

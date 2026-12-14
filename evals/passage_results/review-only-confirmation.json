@@ -1,0 +1,882 @@
+{
+  "evaluated_at": "2026-12-14T10:22:30.086483+00:00",
+  "model": "gpt-5.4-mini",
+  "labels_sha256": "e72e4b2d2570b4e97da089b8b37a0e8797cd7f9eea2439c02a149abc97b940be",
+  "graph_sha256": "01019a4c6c632878919b0a928fdc040978c3a97de6a0abcadc728d15d34fc57e",
+  "semantics_sha256": "dcee03d4a72662606150dbfc4d1b3fbe0bec4d0b33243687252ed5d6413c1432",
+  "runs": [
+    {
+      "id": "confirmation-1",
+      "counts": {
+        "relevance_correct": 2,
+        "cases": 2,
+        "skill_tp": 1,
+        "skill_fp": 0,
+        "skill_fn": 4
+      },
+      "comparison": [
+        {
+          "posting_id": "adzuna:5979404070",
+          "expected_relevant": true,
+          "actual_relevant": true,
+          "unexpected_skills": [],
+          "missed_skills": [
+            "ai ecosystem technologies",
+            "oracle database",
+            "python",
+            "spring boot"
+          ],
+          "retained_expected_skills": [
+            "java"
+          ]
+        },
+        {
+          "posting_id": "adzuna:5970341733",
+          "expected_relevant": false,
+          "actual_relevant": false,
+          "unexpected_skills": [],
+          "missed_skills": [],
+          "retained_expected_skills": []
+        }
+      ],
+      "extractions": [
+        {
+          "posting_id": "adzuna:5979404070",
+          "relevant": true,
+          "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Software Engineer. Location is Manchester, which fits the requested Manchester metro scope in GB. Seniority and work mode were not constrained, so both match.",
+          "skills": [
+            {
+              "name": "Java",
+              "quote": "expertise in Java"
+            }
+          ]
+        },
+        {
+          "posting_id": "adzuna:5970341733",
+          "relevant": false,
+          "reason": "Role match: False; location match: False; seniority match: True; work-mode match: True. Model rationale: Title is Civil Engineer, not Software Engineer. Location is Dallas, US, which does not match the requested Manchester, GB scope. Seniority and work mode were not constrained.",
+          "skills": []
+        }
+      ],
+      "brief": {
+        "request": {
+          "role": "Software Engineer",
+          "location": "Manchester",
+          "country": "gb",
+          "seniority": null,
+          "work_mode": null,
+          "currency": null,
+          "questions": [],
+          "assumptions": [
+            "Metro scope includes nearby towns in Greater Manchester."
+          ]
+        },
+        "narrative": {
+          "summary": "This search sample contains 1 relevant postings among 2 analysed records; it does not establish market-wide demand or trends. No comparable advertised salary sample is available.",
+          "insights": [
+            {
+              "metric_key": "volume",
+              "finding": "Unique relevant postings collected: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5979404070"
+              ]
+            },
+            {
+              "metric_key": "skill:java",
+              "finding": "Skill: java: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5979404070"
+              ]
+            }
+          ],
+          "recommendations": {
+            "title": "Software Engineer",
+            "salary_band": null,
+            "skills": [
+              "java"
+            ]
+          },
+          "outlook": "Competitive",
+          "outlook_reason": "Provisional category; the sample cannot establish candidate availability or hiring difficulty. Low confidence: candidate supply and time-to-hire are not measured."
+        },
+        "metrics": {
+          "collected": 2,
+          "analysed": 2,
+          "relevant": 1,
+          "disclosed": 0,
+          "salary": null,
+          "salary_exclusions": {
+            "predicted": [
+              "adzuna:5979404070"
+            ]
+          },
+          "facts": [
+            {
+              "key": "volume",
+              "label": "Unique relevant postings collected",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5979404070"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "employer:Capgemini",
+              "label": "Employer: Capgemini",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5979404070"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "skill:java",
+              "label": "Skill: java",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5979404070"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "recent",
+              "label": "Provider-dated within the last 30 days",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5979404070"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "disclosed",
+              "label": "Postings with non-predicted salary bounds",
+              "value": 0.0,
+              "unit": "postings",
+              "evidence_ids": [],
+              "confidence": "Low"
+            }
+          ],
+          "warnings": [
+            "Adzuna descriptions may be 500-character snippets: missing skills are not evidence of absence.",
+            "Collected postings are a search sample, not the total market or confirmed currently open vacancies.",
+            "Job advertisements measure employer demand, not candidate supply or time to hire.",
+            "Pay statistics use advertised-range midpoints, not actual worker earnings; predictions are excluded.",
+            "No comparable advertised salary sample: salary statistics and recommendation are unavailable."
+          ]
+        },
+        "questions_and_answers": [],
+        "search_history": [],
+        "sources": [
+          {
+            "id": "adzuna:5979404070",
+            "title": "Software Engineer",
+            "employer": "Capgemini",
+            "location": "Manchester, Greater Manchester",
+            "description": "Job Title : Software Engineer Location : Manchester About the Job you are considering: we are seeking a highly skilled Senior Software Engineer / Lead Developer with expertise in Java, Python, Spring Boot, Oracle Database, and AI ecosystem technologies to support the design, development, and modernization of enterprise applications. The successful candidate will play a critical role in delivering scalable, secure, and high-performing solutions while leveraging emerging AI technologies such as L\u2026",
+            "url": "https://www.adzuna.co.uk/jobs/details/5979404070?utm_medium=api",
+            "created": "2026-11-26T10:06:31Z",
+            "fetched": "2026-12-14T09:05:17.321230Z",
+            "country": "gb",
+            "salary_min": 49290.45,
+            "salary_max": 49290.45,
+            "salary_predicted": true,
+            "currency": null,
+            "period": null,
+            "query": "Software Engineer | Manchester"
+          },
+          {
+            "id": "adzuna:5970341733",
+            "title": "Civil Engineer",
+            "employer": "Gpac",
+            "location": "Highland Park, Dallas",
+            "description": "We are looking for a Civil Engineer, with a passion to deliver excellence ! Our primary focus is working hard to ensure that projects are planned, designed & managed to meet not only high expectations, but to exceed their clients\u2019 goals. As our team continues to grow, we are seeking a highly motivated Engineer to join their management team. What does the firm offer you? Flexible work schedule, work/ life balance - Hybrid option(after 6months) Partnership track, ability to obtain quick advanceme\u2026",
+            "url": "https://www.adzuna.com/details/5970341733?utm_medium=api",
+            "created": "2026-11-18T08:22:51Z",
+            "fetched": "2026-12-14T09:05:27.830408Z",
+            "country": "us",
+            "salary_min": 100000.0,
+            "salary_max": 140000.0,
+            "salary_predicted": false,
+            "currency": null,
+            "period": null,
+            "query": "Civil Engineer | Dallas, Texas"
+          }
+        ],
+        "warnings": [
+          "Discarded 4 skill claims without exact source support; skill recall may be incomplete."
+        ],
+        "skill_reviews": [
+          {
+            "posting_id": "adzuna:5979404070",
+            "name": "Java",
+            "quote": "expertise in Java",
+            "supported": true,
+            "context": "Job Title : Software Engineer Location : Manchester About the Job you are considering: we are seeking a highly skilled Senior Software Engineer / Lead Developer with expertise in Java, Python, Spring Boot, Oracle Database, and AI ecosystem technologies to support the design, development, and modernization of enterprise applications. The successful candidate will play a critical role in delivering scalable, secure, and high-performing solutions while leveraging emerging AI technologies such as L\u2026",
+            "reason": "The description explicitly states the role requires \"expertise in Java,\" which directly supports the Java skill claim.",
+            "passage_ids": [
+              "adzuna:5979404070/p1/description/0-500"
+            ]
+          }
+        ],
+        "model": "gpt-5.4-mini",
+        "generated_at": "2026-12-14T10:22:38.213043Z"
+      }
+    },
+    {
+      "id": "confirmation-2",
+      "counts": {
+        "relevance_correct": 2,
+        "cases": 2,
+        "skill_tp": 0,
+        "skill_fp": 0,
+        "skill_fn": 0
+      },
+      "comparison": [
+        {
+          "posting_id": "adzuna:5990932484",
+          "expected_relevant": true,
+          "actual_relevant": true,
+          "unexpected_skills": [],
+          "missed_skills": [],
+          "retained_expected_skills": []
+        },
+        {
+          "posting_id": "adzuna:5979404070",
+          "expected_relevant": false,
+          "actual_relevant": false,
+          "unexpected_skills": [],
+          "missed_skills": [],
+          "retained_expected_skills": []
+        }
+      ],
+      "extractions": [
+        {
+          "posting_id": "adzuna:5990932484",
+          "relevant": true,
+          "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Registered Nurse role matches the requested discipline. The job site is New Malden, South West London, which is within London scope. Seniority and work mode were not constrained.",
+          "skills": []
+        },
+        {
+          "posting_id": "adzuna:5979404070",
+          "relevant": false,
+          "reason": "Role match: False; location match: False; seniority match: True; work-mode match: True. Model rationale: Title is Software Engineer, which does not match the requested Registered Nurse role. Location is Manchester, not London. Seniority and work mode were not constrained.",
+          "skills": []
+        }
+      ],
+      "brief": {
+        "request": {
+          "role": "Registered Nurse",
+          "location": "London",
+          "country": "gb",
+          "seniority": null,
+          "work_mode": null,
+          "currency": null,
+          "questions": [],
+          "assumptions": [
+            "City scope; explicit job-site contradictions override provider indexing."
+          ]
+        },
+        "narrative": {
+          "summary": "This search sample contains 1 relevant postings among 2 analysed records; it does not establish market-wide demand or trends. No comparable advertised salary sample is available.",
+          "insights": [
+            {
+              "metric_key": "volume",
+              "finding": "Unique relevant postings collected: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ]
+            },
+            {
+              "metric_key": "recent",
+              "finding": "Provider-dated within the last 30 days: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ]
+            },
+            {
+              "metric_key": "disclosed",
+              "finding": "Postings with non-predicted salary bounds: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ]
+            }
+          ],
+          "recommendations": {
+            "title": "Registered Nurse",
+            "salary_band": null,
+            "skills": []
+          },
+          "outlook": "Competitive",
+          "outlook_reason": "Provisional category; the sample cannot establish candidate availability or hiring difficulty. Low confidence: candidate supply and time-to-hire are not measured."
+        },
+        "metrics": {
+          "collected": 2,
+          "analysed": 2,
+          "relevant": 1,
+          "disclosed": 1,
+          "salary": null,
+          "salary_exclusions": {
+            "unknown_currency": [
+              "adzuna:5990932484"
+            ]
+          },
+          "facts": [
+            {
+              "key": "volume",
+              "label": "Unique relevant postings collected",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "employer:Aria Care",
+              "label": "Employer: Aria Care",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "recent",
+              "label": "Provider-dated within the last 30 days",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "disclosed",
+              "label": "Postings with non-predicted salary bounds",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5990932484"
+              ],
+              "confidence": "Low"
+            }
+          ],
+          "warnings": [
+            "Adzuna descriptions may be 500-character snippets: missing skills are not evidence of absence.",
+            "Collected postings are a search sample, not the total market or confirmed currently open vacancies.",
+            "Job advertisements measure employer demand, not candidate supply or time to hire.",
+            "Pay statistics use advertised-range midpoints, not actual worker earnings; predictions are excluded.",
+            "Salary bounds with unknown currency/period, invalid ranges, or other currencies were excluded.",
+            "No comparable advertised salary sample: salary statistics and recommendation are unavailable."
+          ]
+        },
+        "questions_and_answers": [],
+        "search_history": [],
+        "sources": [
+          {
+            "id": "adzuna:5990932484",
+            "title": "Registered Nurse",
+            "employer": "Aria Care",
+            "location": "New Malden, South West London",
+            "description": "Job summary About the Home: Brook House Nursing Home, 8a Nelson Road, New Malden, KT3 5EA 32 Bedded, Residential, Nursing & Dementia Home CQC Rating Good Rated 9.6 on Carehome.co.uk About the role Registered Nurse NMC Pin Required Bank Hours Required \u00a321.50ph Pay Rate What will Care UK Offer you? Long Service Awards Employee Discount Scheme Blue Light Discount Card Plenty of opportunities to develop your career And much more! As a caring Registered Nurse at Care UK, you will lead an amazing car\u2026",
+            "url": "https://www.adzuna.co.uk/jobs/details/5990932484?utm_medium=api",
+            "created": "2026-12-05T10:17:13Z",
+            "fetched": "2026-12-14T09:05:20.970372Z",
+            "country": "gb",
+            "salary_min": 44720.0,
+            "salary_max": 44720.0,
+            "salary_predicted": false,
+            "currency": null,
+            "period": null,
+            "query": "Registered Nurse | London"
+          },
+          {
+            "id": "adzuna:5979404070",
+            "title": "Software Engineer",
+            "employer": "Capgemini",
+            "location": "Manchester, Greater Manchester",
+            "description": "Job Title : Software Engineer Location : Manchester About the Job you are considering: we are seeking a highly skilled Senior Software Engineer / Lead Developer with expertise in Java, Python, Spring Boot, Oracle Database, and AI ecosystem technologies to support the design, development, and modernization of enterprise applications. The successful candidate will play a critical role in delivering scalable, secure, and high-performing solutions while leveraging emerging AI technologies such as L\u2026",
+            "url": "https://www.adzuna.co.uk/jobs/details/5979404070?utm_medium=api",
+            "created": "2026-11-26T10:06:31Z",
+            "fetched": "2026-12-14T09:05:17.321230Z",
+            "country": "gb",
+            "salary_min": 49290.45,
+            "salary_max": 49290.45,
+            "salary_predicted": true,
+            "currency": null,
+            "period": null,
+            "query": "Software Engineer | Manchester"
+          }
+        ],
+        "warnings": [
+          "Discarded 2 skill claims without exact source support; skill recall may be incomplete."
+        ],
+        "skill_reviews": [],
+        "model": "gpt-5.4-mini",
+        "generated_at": "2026-12-14T10:22:45.848330Z"
+      }
+    },
+    {
+      "id": "confirmation-3",
+      "counts": {
+        "relevance_correct": 2,
+        "cases": 2,
+        "skill_tp": 1,
+        "skill_fp": 1,
+        "skill_fn": 1
+      },
+      "comparison": [
+        {
+          "posting_id": "adzuna:5989224273",
+          "expected_relevant": true,
+          "actual_relevant": true,
+          "unexpected_skills": [
+            "analytics solutions"
+          ],
+          "missed_skills": [
+            "agile"
+          ],
+          "retained_expected_skills": [
+            "data pipelines"
+          ]
+        },
+        {
+          "posting_id": "adzuna:5990932484",
+          "expected_relevant": false,
+          "actual_relevant": false,
+          "unexpected_skills": [],
+          "missed_skills": [],
+          "retained_expected_skills": []
+        }
+      ],
+      "extractions": [
+        {
+          "posting_id": "adzuna:5989224273",
+          "relevant": true,
+          "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Engineer and the posting location is Pune, matching the requested city scope in India. Seniority and work mode are unconstrained (null), so both match.",
+          "skills": [
+            {
+              "name": "data pipelines",
+              "quote": "building and maintaining data pipelines"
+            },
+            {
+              "name": "analytics solutions",
+              "quote": "building and maintaining data pipelines, applications, and analytics solutions"
+            }
+          ]
+        },
+        {
+          "posting_id": "adzuna:5990932484",
+          "relevant": false,
+          "reason": "Role match: False; location match: False; seniority match: True; work-mode match: True. Model rationale: This is a Registered Nurse role, not Data Engineer. The actual job site is New Malden, South West London, which is outside the requested Pune, India scope. Seniority and work mode are unconstrained (null), so both match.",
+          "skills": []
+        }
+      ],
+      "brief": {
+        "request": {
+          "role": "Data Engineer",
+          "location": "Pune",
+          "country": "in",
+          "seniority": null,
+          "work_mode": null,
+          "currency": null,
+          "questions": [],
+          "assumptions": [
+            "City scope; explicit job-site contradictions override provider indexing."
+          ]
+        },
+        "narrative": {
+          "summary": "This search sample contains 1 relevant postings among 2 analysed records; it does not establish market-wide demand or trends. No comparable advertised salary sample is available.",
+          "insights": [
+            {
+              "metric_key": "volume",
+              "finding": "Unique relevant postings collected: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ]
+            },
+            {
+              "metric_key": "skill:data pipelines",
+              "finding": "Skill: data pipelines: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ]
+            },
+            {
+              "metric_key": "skill:analytics solutions",
+              "finding": "Skill: analytics solutions: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ]
+            }
+          ],
+          "recommendations": {
+            "title": "Data Engineer",
+            "salary_band": null,
+            "skills": [
+              "data pipelines",
+              "analytics solutions"
+            ]
+          },
+          "outlook": "Competitive",
+          "outlook_reason": "Provisional category; the sample cannot establish candidate availability or hiring difficulty. Low confidence: candidate supply and time-to-hire are not measured."
+        },
+        "metrics": {
+          "collected": 2,
+          "analysed": 2,
+          "relevant": 1,
+          "disclosed": 0,
+          "salary": null,
+          "salary_exclusions": {
+            "missing_bounds": [
+              "adzuna:5989224273"
+            ]
+          },
+          "facts": [
+            {
+              "key": "volume",
+              "label": "Unique relevant postings collected",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "employer:Omterra",
+              "label": "Employer: Omterra",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "skill:analytics solutions",
+              "label": "Skill: analytics solutions",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "skill:data pipelines",
+              "label": "Skill: data pipelines",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "recent",
+              "label": "Provider-dated within the last 30 days",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5989224273"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "disclosed",
+              "label": "Postings with non-predicted salary bounds",
+              "value": 0.0,
+              "unit": "postings",
+              "evidence_ids": [],
+              "confidence": "Low"
+            }
+          ],
+          "warnings": [
+            "Adzuna descriptions may be 500-character snippets: missing skills are not evidence of absence.",
+            "Collected postings are a search sample, not the total market or confirmed currently open vacancies.",
+            "Job advertisements measure employer demand, not candidate supply or time to hire.",
+            "Pay statistics use advertised-range midpoints, not actual worker earnings; predictions are excluded.",
+            "No comparable advertised salary sample: salary statistics and recommendation are unavailable."
+          ]
+        },
+        "questions_and_answers": [],
+        "search_history": [],
+        "sources": [
+          {
+            "id": "adzuna:5989224273",
+            "title": "Data Engineer",
+            "employer": "Omterra",
+            "location": "Pune, Maharashtra",
+            "description": "Company: Siemens Energy Industrial Turbomachinery India Private Limited Organization: O CFO Business Unit: Transformation of Industry Full / Part time: Full-time Experience Level: Professional / Experienced A Snapshot of Your Day You will work in an Agile team environment where you contribute to building and maintaining data pipelines, applications, and analytics solutions that directly support finance operations. Your day involves collaborating with teammates during stand-ups, refining code th\u2026",
+            "url": "https://www.adzuna.in/details/5989224273?utm_medium=api",
+            "created": "2026-12-04T12:43:37Z",
+            "fetched": "2026-12-14T09:05:23.744583Z",
+            "country": "in",
+            "salary_min": null,
+            "salary_max": null,
+            "salary_predicted": false,
+            "currency": null,
+            "period": null,
+            "query": "Data Engineer | Pune"
+          },
+          {
+            "id": "adzuna:5990932484",
+            "title": "Registered Nurse",
+            "employer": "Aria Care",
+            "location": "New Malden, South West London",
+            "description": "Job summary About the Home: Brook House Nursing Home, 8a Nelson Road, New Malden, KT3 5EA 32 Bedded, Residential, Nursing & Dementia Home CQC Rating Good Rated 9.6 on Carehome.co.uk About the role Registered Nurse NMC Pin Required Bank Hours Required \u00a321.50ph Pay Rate What will Care UK Offer you? Long Service Awards Employee Discount Scheme Blue Light Discount Card Plenty of opportunities to develop your career And much more! As a caring Registered Nurse at Care UK, you will lead an amazing car\u2026",
+            "url": "https://www.adzuna.co.uk/jobs/details/5990932484?utm_medium=api",
+            "created": "2026-12-05T10:17:13Z",
+            "fetched": "2026-12-14T09:05:20.970372Z",
+            "country": "gb",
+            "salary_min": 44720.0,
+            "salary_max": 44720.0,
+            "salary_predicted": false,
+            "currency": null,
+            "period": null,
+            "query": "Registered Nurse | London"
+          }
+        ],
+        "warnings": [],
+        "skill_reviews": [
+          {
+            "posting_id": "adzuna:5989224273",
+            "name": "data pipelines",
+            "quote": "building and maintaining data pipelines",
+            "supported": true,
+            "context": "Company: Siemens Energy Industrial Turbomachinery India Private Limited Organization: O CFO Business Unit: Transformation of Industry Full / Part time: Full-time Experience Level: Professional / Experienced A Snapshot of Your Day You will work in an Agile team environment where you contribute to building and maintaining data pipelines, applications, and analytics solutions that directly support finance operations. Your day involves collaborating with teammates during stand-ups, refining code th\u2026",
+            "reason": "The description explicitly says the role involves building and maintaining data pipelines, which directly supports this skill claim.",
+            "passage_ids": [
+              "adzuna:5989224273/p1/description/0-500"
+            ]
+          },
+          {
+            "posting_id": "adzuna:5989224273",
+            "name": "analytics solutions",
+            "quote": "building and maintaining data pipelines, applications, and analytics solutions",
+            "supported": true,
+            "context": "Company: Siemens Energy Industrial Turbomachinery India Private Limited Organization: O CFO Business Unit: Transformation of Industry Full / Part time: Full-time Experience Level: Professional / Experienced A Snapshot of Your Day You will work in an Agile team environment where you contribute to building and maintaining data pipelines, applications, and analytics solutions that directly support finance operations. Your day involves collaborating with teammates during stand-ups, refining code th\u2026",
+            "reason": "The description explicitly mentions building and maintaining analytics solutions in the role context.",
+            "passage_ids": [
+              "adzuna:5989224273/p1/description/0-500"
+            ]
+          }
+        ],
+        "model": "gpt-5.4-mini",
+        "generated_at": "2026-12-14T10:22:53.295699Z"
+      }
+    },
+    {
+      "id": "confirmation-4",
+      "counts": {
+        "relevance_correct": 2,
+        "cases": 2,
+        "skill_tp": 0,
+        "skill_fp": 0,
+        "skill_fn": 0
+      },
+      "comparison": [
+        {
+          "posting_id": "adzuna:5970341733",
+          "expected_relevant": true,
+          "actual_relevant": true,
+          "unexpected_skills": [],
+          "missed_skills": [],
+          "retained_expected_skills": []
+        },
+        {
+          "posting_id": "adzuna:5989224273",
+          "expected_relevant": false,
+          "actual_relevant": false,
+          "unexpected_skills": [],
+          "missed_skills": [],
+          "retained_expected_skills": []
+        }
+      ],
+      "extractions": [
+        {
+          "posting_id": "adzuna:5970341733",
+          "relevant": true,
+          "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Civil Engineer matches the requested role. Highland Park, Dallas is within the requested Dallas area including Highland Park. Seniority and work mode were not constrained, so they match.",
+          "skills": []
+        },
+        {
+          "posting_id": "adzuna:5989224273",
+          "relevant": false,
+          "reason": "Role match: False; location match: False; seniority match: True; work-mode match: True. Model rationale: Data Engineer does not match the requested Civil Engineer role. The posting is in Pune, Maharashtra, which is outside the requested US location.",
+          "skills": []
+        }
+      ],
+      "brief": {
+        "request": {
+          "role": "Civil Engineer",
+          "location": "Dallas, Texas",
+          "country": "us",
+          "seniority": null,
+          "work_mode": null,
+          "currency": null,
+          "questions": [],
+          "assumptions": [
+            "Dallas area including Highland Park."
+          ]
+        },
+        "narrative": {
+          "summary": "This search sample contains 1 relevant postings among 2 analysed records; it does not establish market-wide demand or trends. No comparable advertised salary sample is available.",
+          "insights": [
+            {
+              "metric_key": "volume",
+              "finding": "Unique relevant postings collected: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5970341733"
+              ]
+            },
+            {
+              "metric_key": "disclosed",
+              "finding": "Postings with non-predicted salary bounds: 1 postings",
+              "confidence": "Low",
+              "posting_count": 1,
+              "evidence_ids": [
+                "adzuna:5970341733"
+              ]
+            }
+          ],
+          "recommendations": {
+            "title": "Civil Engineer",
+            "salary_band": null,
+            "skills": []
+          },
+          "outlook": "Competitive",
+          "outlook_reason": "Provisional category; the sample cannot establish candidate availability or hiring difficulty. Low confidence: candidate supply and time-to-hire are not measured."
+        },
+        "metrics": {
+          "collected": 2,
+          "analysed": 2,
+          "relevant": 1,
+          "disclosed": 1,
+          "salary": null,
+          "salary_exclusions": {
+            "unknown_currency": [
+              "adzuna:5970341733"
+            ]
+          },
+          "facts": [
+            {
+              "key": "volume",
+              "label": "Unique relevant postings collected",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5970341733"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "employer:Gpac",
+              "label": "Employer: Gpac",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5970341733"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "recent",
+              "label": "Provider-dated within the last 30 days",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5970341733"
+              ],
+              "confidence": "Low"
+            },
+            {
+              "key": "disclosed",
+              "label": "Postings with non-predicted salary bounds",
+              "value": 1.0,
+              "unit": "postings",
+              "evidence_ids": [
+                "adzuna:5970341733"
+              ],
+              "confidence": "Low"
+            }
+          ],
+          "warnings": [
+            "Adzuna descriptions may be 500-character snippets: missing skills are not evidence of absence.",
+            "Collected postings are a search sample, not the total market or confirmed currently open vacancies.",
+            "Job advertisements measure employer demand, not candidate supply or time to hire.",
+            "Pay statistics use advertised-range midpoints, not actual worker earnings; predictions are excluded.",
+            "Salary bounds with unknown currency/period, invalid ranges, or other currencies were excluded.",
+            "No comparable advertised salary sample: salary statistics and recommendation are unavailable."
+          ]
+        },
+        "questions_and_answers": [],
+        "search_history": [],
+        "sources": [
+          {
+            "id": "adzuna:5970341733",
+            "title": "Civil Engineer",
+            "employer": "Gpac",
+            "location": "Highland Park, Dallas",
+            "description": "We are looking for a Civil Engineer, with a passion to deliver excellence ! Our primary focus is working hard to ensure that projects are planned, designed & managed to meet not only high expectations, but to exceed their clients\u2019 goals. As our team continues to grow, we are seeking a highly motivated Engineer to join their management team. What does the firm offer you? Flexible work schedule, work/ life balance - Hybrid option(after 6months) Partnership track, ability to obtain quick advanceme\u2026",
+            "url": "https://www.adzuna.com/details/5970341733?utm_medium=api",
+            "created": "2026-11-18T08:22:51Z",
+            "fetched": "2026-12-14T09:05:27.830408Z",
+            "country": "us",
+            "salary_min": 100000.0,
+            "salary_max": 140000.0,
+            "salary_predicted": false,
+            "currency": null,
+            "period": null,
+            "query": "Civil Engineer | Dallas, Texas"
+          },
+          {
+            "id": "adzuna:5989224273",
+            "title": "Data Engineer",
+            "employer": "Omterra",
+            "location": "Pune, Maharashtra",
+            "description": "Company: Siemens Energy Industrial Turbomachinery India Private Limited Organization: O CFO Business Unit: Transformation of Industry Full / Part time: Full-time Experience Level: Professional / Experienced A Snapshot of Your Day You will work in an Agile team environment where you contribute to building and maintaining data pipelines, applications, and analytics solutions that directly support finance operations. Your day involves collaborating with teammates during stand-ups, refining code th\u2026",
+            "url": "https://www.adzuna.in/details/5989224273?utm_medium=api",
+            "created": "2026-12-04T12:43:37Z",
+            "fetched": "2026-12-14T09:05:23.744583Z",
+            "country": "in",
+            "salary_min": null,
+            "salary_max": null,
+            "salary_predicted": false,
+            "currency": null,
+            "period": null,
+            "query": "Data Engineer | Pune"
+          }
+        ],
+        "warnings": [],
+        "skill_reviews": [],
+        "model": "gpt-5.4-mini",
+        "generated_at": "2026-12-14T10:22:59.897680Z"
+      }
+    }
+  ]
+}

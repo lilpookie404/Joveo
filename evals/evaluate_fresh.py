@@ -77,6 +77,9 @@ def main():
         semantics_sha256=hashlib.sha256(
             (root / "talent_scout/semantics.py").read_bytes()
         ).hexdigest(),
+        passages_sha256=hashlib.sha256(
+            (root / "talent_scout/passages.py").read_bytes()
+        ).hexdigest(),
         runs=[],
     )
     for group in data["requests"]:
