@@ -1,0 +1,18 @@
+[
+  {
+    "name": "search_jobs",
+    "args": {
+      "country": "us",
+      "keywords": "Software Engineer",
+      "location": "Austin, Texas",
+      "max_days_old": 30,
+      "page": 1
+    },
+    "tool_call_id": "call_zhxlfEV12JDTCQrgOotZJ1q5",
+    "result": {
+      "received": 50,
+      "skipped": 0,
+      "provider_match_count": 1084
+    }
+  }
+]

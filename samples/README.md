@@ -1,5 +1,7 @@
 # Reviewed live sample runs
 
+**Latest reviewed outputs:** [current/README.md](current/README.md). The root folders below remain historical captures for regression provenance; they predate the current relevance/skill checks.
+
 These are captured assessment demonstrations using real Adzuna searches and `gpt-5.4-mini`, collected on 14 December 2026. They are not synthetic fixtures or exhaustive market surveys. Live reruns can return different records and model decisions.
 
 - `clear-bangalore/`: `Data Analyst, Bangalore`; no clarification expected.

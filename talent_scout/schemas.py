@@ -106,6 +106,19 @@ class Extraction(Schema):
     skills: list[SkillEvidence] = Field(max_length=30)
 
 
+class Relevance(Schema):
+    posting_id: str
+    role_match: bool
+    location_match: bool
+    seniority_match: bool
+    work_mode_match: bool
+    reason: str
+
+
+class RelevanceBatch(Schema):
+    postings: list[Relevance]
+
+
 class Batch(Schema):
     postings: list[Extraction]
 

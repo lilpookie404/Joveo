@@ -20,6 +20,7 @@ from talent_scout.schemas import (
     Narrative,
     Posting,
     Recommendations,
+    RelevanceBatch,
     Request,
     SearchArgs,
     SearchPlan,
@@ -196,6 +197,20 @@ class FakeModel:
                     country="in",
                     max_days_old=30 + 30 * len(data["previous"]),
                     rationale="Synthetic test",
+                )
+            if schema is RelevanceBatch:
+                return RelevanceBatch(
+                    postings=[
+                        dict(
+                            posting_id=p["id"],
+                            role_match=True,
+                            location_match=True,
+                            seniority_match=True,
+                            work_mode_match=True,
+                            reason="Synthetic role/location match",
+                        )
+                        for p in data["postings"]
+                    ]
                 )
             if schema is Batch:
                 self.batch_sizes.append(len(data["postings"]))
@@ -825,3 +840,99 @@ def test_one_fabricated_approval_context_does_not_withhold_other_valid_claims():
     assert [s.name for s in e.skills] == ["SQL"]
     assert [r.supported for r in reviews] == [True, False]
     assert "not verbatim" in reviews[1].reason
+
+
+@pytest.mark.parametrize("extraction_outage", [False, True])
+def test_skill_extraction_cannot_override_independent_relevance(extraction_outage):
+    class SeparateModel(FakeModel):
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                if schema is Batch:
+                    if extraction_outage:
+                        raise RuntimeError("Simulated extraction outage")
+                    data = json.loads(messages[1].content)
+                    return Batch(
+                        postings=[
+                            dict(
+                                posting_id=p["id"],
+                                relevant=False,
+                                reason="No skills in snippet",
+                                skills=[],
+                            )
+                            for p in data["postings"]
+                        ]
+                    )
+                output = original.invoke(messages)
+                if schema is Narrative:
+                    output.recommendations.skills = []
+                return output
+
+            return SimpleNamespace(invoke=invoke)
+
+    t, _ = fixture_tool([posting(description="Company introduction only.")])
+    result = create_graph(SeparateModel(), t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"},
+        {"configurable": {"thread_id": f"separate-{extraction_outage}"}},
+    )
+    assert result["brief"].metrics.relevant == 1
+    assert result["brief"].metrics.analysed == 1
+    assert "Synthetic role/location match" in result["extractions"][0].reason
+    assert result["extractions"][0].skills == []
+
+
+@pytest.mark.parametrize(
+    "title,location_match,seniority,mode,expected",
+    [
+        ("Senior Data Analyst", True, None, None, 1),
+        ("Principal Data Analyst", True, None, None, 1),
+        ("Data Analyst II", True, None, None, 1),
+        ("Senior Data Analyst", False, None, None, 0),
+        ("Data Analyst Instructor", True, None, None, 0),
+        ("Senior Data Analyst", True, "Junior", None, 0),
+        ("Senior Data Analyst", True, None, "Remote", 0),
+    ],
+)
+def test_unrestricted_levels_are_enforced_without_overriding_location_or_user_scope(
+    title,
+    location_match,
+    seniority,
+    mode,
+    expected,
+):
+    class CriteriaModel(FakeModel):
+        def with_structured_output(self, schema):
+            original = super().with_structured_output(schema)
+
+            def invoke(messages):
+                if schema is RelevanceBatch:
+                    data = json.loads(messages[1].content)
+                    return RelevanceBatch(
+                        postings=[
+                            dict(
+                                posting_id=p["id"],
+                                role_match=False,
+                                location_match=location_match,
+                                seniority_match=False,
+                                work_mode_match=False,
+                                reason="Synthetic erroneous level mismatch",
+                            )
+                            for p in data["postings"]
+                        ]
+                    )
+                output = original.invoke(messages)
+                if schema is Request:
+                    output.seniority, output.work_mode = seniority, mode
+                if schema is Narrative:
+                    output.recommendations.skills = []
+                return output
+
+            return SimpleNamespace(invoke=invoke)
+
+    t, _ = fixture_tool([posting(title=title)])
+    result = create_graph(CriteriaModel(), t, target=1).invoke(
+        {"original": "Data Analyst, Bangalore"},
+        {"configurable": {"thread_id": f"criteria-{title}-{expected}-{mode}-{seniority}"}},
+    )
+    assert result["brief"].metrics.relevant == expected

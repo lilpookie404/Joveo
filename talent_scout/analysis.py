@@ -1,5 +1,6 @@
 """Evidence accounting; the model extracts text, Python calculates the numbers."""
 
+import re
 from collections import defaultdict
 from datetime import UTC, datetime
 from math import isfinite
@@ -200,14 +201,19 @@ def skill_supported(posting: Posting, skill) -> bool:
     return skill.quote.casefold() in text and skill.name.casefold() in skill.quote.casefold()
 
 
+def validate_posting_ids(postings: list[Posting], ids: list[str]) -> None:
+    if len(ids) != len(set(ids)) or set(ids) != {p.id for p in postings}:
+        raise ValueError("Batch must contain exactly one analysis per supplied posting.")
+
+
 def validate_batch(postings: list[Posting], entries: list[Extraction], check_quotes=True) -> None:
     by_id = {p.id: p for p in postings}
-    ids = [e.posting_id for e in entries]
-    if len(ids) != len(set(ids)) or set(ids) != set(by_id):
-        raise ValueError("Batch must contain exactly one analysis per supplied posting.")
+    validate_posting_ids(postings, [e.posting_id for e in entries])
+    if not check_quotes:
+        return
     for entry in entries:
         for skill in entry.skills:
-            if check_quotes and not skill_supported(by_id[entry.posting_id], skill):
+            if not skill_supported(by_id[entry.posting_id], skill):
                 raise ValueError("Skill name and supporting quote must occur in the supplied text.")
 
 
@@ -266,3 +272,15 @@ def retain_supported_quotes(postings: list[Posting], entries: list[Extraction]) 
         removed += len(entry.skills) - len(supported)
         entry.skills = supported
     return removed
+
+
+def compatible_role_title(role: str, title: str) -> bool:
+    """Recognize only exact role titles with optional seniority/level affixes.
+
+    This can establish a role match, never a location match or a specific level.
+    Other title variants still require model assessment.
+    """
+    title = " ".join(title.casefold().split())
+    title = re.sub(r"^(?:(?:senior|sr\.?|principal|lead|staff|junior|jr\.?)\s+)+", "", title)
+    title = re.sub(r"\s+(?:i|ii|iii|iv|[1-5])$", "", title)
+    return title == " ".join(role.casefold().split())

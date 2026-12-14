@@ -1,0 +1,553 @@
+{
+  "original_request": "Engineer, Texas",
+  "clarification_rounds": [
+    {
+      "questions": [
+        "Which engineering discipline do you mean (for example software, civil, or mechanical)?",
+        "Which part of Texas should I use for the search (e.g., statewide Texas or a specific city like Austin, Dallas, Houston, or San Antonio)?"
+      ],
+      "answers": [
+        "Software Engineer; Austin, Texas, United States, including nearby towns in the Austin metro area. Any seniority or work mode; use USD.",
+        "Software Engineer; Austin, Texas, United States, including nearby towns in the Austin metro area. Any seniority or work mode; use USD."
+      ]
+    }
+  ],
+  "target": 30,
+  "attempts": 1,
+  "extractions": [
+    {
+      "posting_id": "adzuna:5996272974",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches; posting is in Austin/Travis County, which fits the requested Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996272946",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches; posting is in Austin/Travis County, which fits the requested Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5975947797",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer title matches; posting is in Austin/Travis County, which fits the requested Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5977900144",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Full Stack Software Engineer is within the requested Software Engineer discipline; posting is in Austin/Travis County, which fits the requested Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994772344",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Architect Software Engineer matches the requested Software Engineer discipline; Bee Cave is within the Austin metro scope, but the posting explicitly says the role is part-time work from home, which conflicts with the unconstrained work mode request only if interpreted as a requirement to match an unspecified mode; since work mode is unconstrained, this should still be true.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996233668",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Staff Software Engineer matches the requested Software Engineer discipline; Bee Cave is within the Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994422570",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Principal Software Engineer matches the requested Software Engineer discipline; posting is in Austin/Travis County, which fits the requested Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996234281",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Java Software Engineer matches the requested Software Engineer discipline; Bee Cave is within the Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994772126",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Staff Software Engineer matches the requested Software Engineer discipline; Bee Cave is within the Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5988225894",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Software Engineer, Orchestration matches the requested Software Engineer discipline; Bee Cave is within the Austin metro scope; seniority is unconstrained; work mode is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5989975507",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software engineering role; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": [
+        {
+          "name": "C/C++",
+          "quote": "Design, develop, and enhance wireless communication software using C/C++ and Python."
+        },
+        {
+          "name": "Python",
+          "quote": "Design, develop, and enhance wireless communication software using C/C++ and Python."
+        },
+        {
+          "name": "wireless communication systems",
+          "quote": "experienced Wireless Software Engineer with strong hands-on software development experience in wireless communication systems"
+        },
+        {
+          "name": "4G LTE",
+          "quote": "strong hands-on software development experience in wireless communication systems, 4G LTE, 5G NR, and 3GPP protocol stack implementation"
+        },
+        {
+          "name": "5G NR",
+          "quote": "strong hands-on software development experience in wireless communication systems, 4G LTE, 5G NR, and 3GPP protocol stack implementation"
+        },
+        {
+          "name": "3GPP protocol stack implementation",
+          "quote": "strong hands-on software development experience in wireless communication systems, 4G LTE, 5G NR, and 3GPP protocol stack implementation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993735106",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software engineering role; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": [
+        {
+          "name": "C/C++",
+          "quote": "Strong software development experience in C/C++ and Python."
+        },
+        {
+          "name": "Python",
+          "quote": "Strong software development experience in C/C++ and Python."
+        },
+        {
+          "name": "Linux",
+          "quote": "Experience developing software in Linux environments."
+        },
+        {
+          "name": "wireless communication systems",
+          "quote": "6 years of experience in software development for wireless communication systems"
+        },
+        {
+          "name": "4G LTE",
+          "quote": "Solid understanding of 4G LTE, 5G NR, or\u2026"
+        },
+        {
+          "name": "5G NR",
+          "quote": "Solid understanding of 4G LTE, 5G NR, or\u2026"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989978241",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software engineering role; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": [
+        {
+          "name": "C/C++",
+          "quote": "Develop production-quality software in C/C++ and Python for Linux-based environments."
+        },
+        {
+          "name": "Python",
+          "quote": "Develop production-quality software in C/C++ and Python for Linux-based environments."
+        },
+        {
+          "name": "Linux",
+          "quote": "Develop production-quality software in C/C++ and Python for Linux-based environments."
+        },
+        {
+          "name": "Layer 1 (PHY)",
+          "quote": "Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols."
+        },
+        {
+          "name": "Layer 2 (MAC/RLC/PDCP)",
+          "quote": "Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols."
+        },
+        {
+          "name": "Layer 3 (RRC/NAS)",
+          "quote": "Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols."
+        },
+        {
+          "name": "protocol stacks",
+          "quote": "Design, develop, and enhance software features within wireless communication systems and protocol stacks."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989973342",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Principal Software Engineer is a software engineering role, but principal level does not match an unconstrained seniority request only if level were constrained; here seniority is null, so seniority matches. Location is Austin metro via Bee Cave/Travis County and the posting explicitly ties it to Austin, TX.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502432",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Principal Software Engineer is still within software engineering discipline; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": [
+        {
+          "name": "Lucene",
+          "quote": "including contributing to improving the search experience in Lucene."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5983861164",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software engineering role; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5983862005",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software engineering role; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502929",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Principal Software Engineer is within software engineering discipline; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": [
+        {
+          "name": "Lucene",
+          "quote": "including contributing to improving the search experience in Lucene."
+        },
+        {
+          "name": "vector similarity search",
+          "quote": "focuses on enhancing the vector similarity search functionality within Elasticsearch"
+        },
+        {
+          "name": "vector search",
+          "quote": "design and implementation of new vector search features"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5983861431",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Principal Software Engineer is within software engineering discipline; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": [
+        {
+          "name": "infrastructure as code",
+          "quote": "set the direction for infrastructure as code across the authorization boundary"
+        },
+        {
+          "name": "provisioning systems",
+          "quote": "build the provisioning systems that stamp out compliant accounts, environments, and clusters"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502952",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Software Engineer is within software engineering discipline; Austin metro location is included in scope via Bee Cave/Travis County and the posting explicitly lists Austin, TX.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502930",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Bee Cave is in the Austin metro scope provided. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "performance tuning",
+          "quote": "Principal Software Engineer - Performance Tuning"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502129",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Bee Cave is in the Austin metro scope provided. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "storage engine",
+          "quote": "Principal Software Engineer - Storage Engine"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502878",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Bee Cave is in the Austin metro scope provided. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "vector search",
+          "quote": "Senior Software Engineer - Vector Search"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988076392",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Austin is within the requested Austin, Texas scope. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "machine learning",
+          "quote": "using machine learning"
+        },
+        {
+          "name": "high frequency trading",
+          "quote": "the high frequency trading space"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5998555187",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. The posting explicitly lists Austin, TX as an option and also fits the Austin metro scope. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "Google Cloud Platform",
+          "quote": "on Google Cloud Platform (Google Cloud Platform)"
+        },
+        {
+          "name": "cloud-native",
+          "quote": "build, and scale our cloud-native Enterprise Integration Hub (EIH)"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502239",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Bee Cave is in the Austin metro scope provided. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "cloud security",
+          "quote": "Senior Software Engineer II, Cloud Security"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:6000390924",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. The posting explicitly states Austin, TX. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "Oracle Cloud Infrastructure",
+          "quote": "Oracle Cloud Infrastructure's Cross Domain Solutions (CDS) team"
+        },
+        {
+          "name": "Cross Domain Solutions",
+          "quote": "Oracle Cloud Infrastructure's Cross Domain Solutions (CDS) team"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5991300544",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Bee Cave is in the Austin metro scope provided. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "build and operate high-throughput, low-latency Java services"
+        },
+        {
+          "name": "API security",
+          "quote": "Senior Software Engineer \u2013 Java & API Security"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5990067081",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. The posting explicitly states Austin, TX. Seniority and work mode were unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502454",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer discipline matches. Bee Cave is in the Austin metro scope provided. Seniority and work mode were unconstrained.",
+      "skills": [
+        {
+          "name": "query engine",
+          "quote": "Senior Software Engineer - Query Engine, Database Internals"
+        },
+        {
+          "name": "database internals",
+          "quote": "Senior Software Engineer - Query Engine, Database Internals"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502328",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502250",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502921",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5993502915",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5989972318",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "Build and enhance full-stack applications using Java and React ."
+        },
+        {
+          "name": "React",
+          "quote": "Build and enhance full-stack applications using Java and React ."
+        },
+        {
+          "name": "LLMs",
+          "quote": "Develop AI-powered features and applications using modern LLMs, APIs, and AI frameworks ."
+        },
+        {
+          "name": "APIs",
+          "quote": "Develop AI-powered features and applications using modern LLMs, APIs, and AI frameworks ."
+        },
+        {
+          "name": "AI frameworks",
+          "quote": "Develop AI-powered features and applications using modern LLMs, APIs, and AI frameworks ."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5998545109",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": [
+        {
+          "name": "Java",
+          "quote": "The role focuses on Java-based API development, cloud-native deployments, modern access management protocols, and AI-assisted software engineering."
+        },
+        {
+          "name": "API development",
+          "quote": "The role focuses on Java-based API development, cloud-native deployments, modern access management protocols, and AI-assisted software engineering."
+        },
+        {
+          "name": "cloud-native deployments",
+          "quote": "The role focuses on Java-based API development, cloud-native deployments, modern access management protocols, and AI-assisted software engineering."
+        },
+        {
+          "name": "access management protocols",
+          "quote": "The role focuses on Java-based API development, cloud-native deployments, modern access management protocols, and AI-assisted software engineering."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993502319",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Bee Cave, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5980531765",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Austin, Travis County; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5999307225",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Balcones, Travis County, within the Austin metro scope; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5966895741",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role; location is Austin, Travis County; seniority and work mode are unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5998097841",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in the Austin metro scope (Tarrytown, Travis County). Seniority and work mode are unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5991316867",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in the Austin metro scope (Tarrytown, Travis County). Seniority and work mode are unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5968756436",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in Austin, Travis County. The posting states Austin, Texas on-site in-office required 3 days per week; seniority and work mode are unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5992379691",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in the Austin metro scope (Austin, Travis County). The posting states remote from anywhere in the United States; seniority and work mode are unconstrained, so it matches.",
+      "skills": [
+        {
+          "name": "TypeScript",
+          "quote": "Features and bug fixes in our TypeScript and Python web apps"
+        },
+        {
+          "name": "Python",
+          "quote": "Features and bug fixes in our TypeScript and Python web apps"
+        },
+        {
+          "name": "data-cleaning",
+          "quote": "data-cleaning scripts"
+        },
+        {
+          "name": "CI",
+          "quote": "deployments through CI"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5992379177",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in the Austin metro scope (Balcones, Travis County). The posting states the company is based in Austin and the job is remote from anywhere in the United States; seniority and work mode are unconstrained, so it matches.",
+      "skills": [
+        {
+          "name": "automation scripts",
+          "quote": "automation scripts"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5992551053",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in the Austin metro scope (Tarrytown, Travis County). Seniority and work mode are unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5981041302",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in Austin, Travis County. Seniority and work mode are unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5990880841",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Software Engineer role in Austin, Travis County. Seniority and work mode are unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5978737827",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Software Engineer role in Austin, Travis County. Role matches the Software Engineer discipline, and seniority is unconstrained, so it matches.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6001194900",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Principal Software Engineer role in Austin, Travis County. Role matches the Software Engineer discipline, and seniority is unconstrained, so it matches.",
+      "skills": []
+    }
+  ],
+  "generation_mode": "Current analysis/metrics/brief over freshly captured Adzuna evidence. Original real interrupt/resume and tool receipts retained; no additional jobs search during reanalysis.",
+  "analysis_policy_sha256": "7813bc387b557385a8aab7f381d6f91e4ab1dcaae040c8b4e5a4bf4a4f9489d0",
+  "analysis_graph_sha256": "01019a4c6c632878919b0a928fdc040978c3a97de6a0abcadc728d15d34fc57e"
+}

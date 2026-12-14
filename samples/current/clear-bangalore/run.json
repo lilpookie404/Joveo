@@ -1,0 +1,568 @@
+{
+  "original_request": "Data Analyst, Bangalore",
+  "clarification_rounds": [],
+  "target": 30,
+  "attempts": 1,
+  "extractions": [
+    {
+      "posting_id": "adzuna:5983734064",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": [
+        {
+          "name": "Power BI",
+          "quote": "Power BI Development"
+        },
+        {
+          "name": "DAX",
+          "quote": "Build effective data models using DAX"
+        },
+        {
+          "name": "Power Query",
+          "quote": "Build effective data models using DAX and Power Query"
+        },
+        {
+          "name": "SQL",
+          "quote": "Write and optimize SQL queries for data extraction, transformation, and validation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5969568911",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5989783492",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting states Onsite - Bengaluru, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987239980",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5972370915",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": [
+        {
+          "name": "relational databases",
+          "quote": "Design relational databases and data systems"
+        },
+        {
+          "name": "data systems",
+          "quote": "Design relational databases and data systems"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5982300432",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6000805227",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": [
+        {
+          "name": "Risk Analytics",
+          "quote": "expertise in Risk Analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:6002220974",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6001461608",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6002218969",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the posting is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5972408749",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the job is in Bangalore, Karnataka, which fits the requested Bangalore location in India.",
+      "skills": [
+        {
+          "name": "SAP",
+          "quote": "migration of Data Quality (DQ) rules from SAP to Databricks"
+        },
+        {
+          "name": "Databricks",
+          "quote": "migration of Data Quality (DQ) rules from SAP to Databricks"
+        },
+        {
+          "name": "Data Quality (DQ)",
+          "quote": "migration of Data Quality (DQ) rules from SAP to Databricks"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5979238099",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the job is in Bangalore, Karnataka, matching the requested location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5995666089",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the job is in Bangalore, Karnataka, which matches the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6000804540",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the job is in Bangalore, Karnataka, matching the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996767200",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: The role is Senior Data Analyst, which is a senior-level posting rather than the requested unconstrained level; it is in Bangalore, Karnataka.",
+      "skills": [
+        {
+          "name": "SQL",
+          "quote": "The role requires expertise in SQL"
+        },
+        {
+          "name": "Power BI",
+          "quote": "The role requires expertise in SQL, Power BI"
+        },
+        {
+          "name": "data modelling",
+          "quote": "The role requires expertise in SQL, Power BI, data modelling"
+        },
+        {
+          "name": "data engineering concepts",
+          "quote": "The role requires expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5987233012",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: The role is Sr. Data Analyst, indicating a senior-level posting rather than the requested unconstrained level; it is in Bangalore, Karnataka.",
+      "skills": [
+        {
+          "name": "Expected Credit Loss (ECL) computation",
+          "quote": "Own the Expected Credit Loss (ECL) computation and reporting process under Ind AS 109"
+        },
+        {
+          "name": "staging",
+          "quote": "including staging, PD, LGD and EAD inputs"
+        },
+        {
+          "name": "PD",
+          "quote": "including staging, PD, LGD and EAD inputs"
+        },
+        {
+          "name": "LGD",
+          "quote": "including staging, PD, LGD and EAD inputs"
+        },
+        {
+          "name": "EAD",
+          "quote": "including staging, PD, LGD and EAD inputs"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988869393",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: The role is Senior Data Analyst, which is senior-level rather than the requested unconstrained level; it is in Bangalore, Karnataka.",
+      "skills": [
+        {
+          "name": "Data Analytics",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Business Intelligence",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "AI",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Application Development",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Intelligent Automation",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5996252513",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the job is in Bengaluru/Bangalore, matching the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5997996462",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: The role is Senior Data Analyst, so the seniority is above the requested unconstrained level; the location is Richmond Town, Bangalore, which fits Bangalore.",
+      "skills": [
+        {
+          "name": "data pipelines",
+          "quote": "you will be instrumental in developing data pipelines"
+        },
+        {
+          "name": "dashboards",
+          "quote": "building insightful dashboards"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5991319463",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Title matches Data Analyst and the job is in Bangalore, Karnataka, matching the requested Bangalore location in India.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5986177203",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Data Analyst role in Bangalore, Karnataka. Title is seniorized, but seniority is unconstrained so it remains acceptable.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5970531286",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Data Analyst role in Indiranagar, Bangalore. Seniority is seniorized, but seniority is unconstrained so it remains acceptable.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994548741",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Data Analyst role in Bangalore, Karnataka. Seniority is unconstrained so the senior title is acceptable.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5973111570",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: AI Data Analyst role in Bangalore, Karnataka. AI modifier does not change the core data analyst discipline.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5990723811",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Data Analyst role in Ramakrishna Hegde Nagar, Bangalore. Seniority is unconstrained so it remains acceptable.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987462482",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Senior Data Analyst role in Bangalore, Karnataka. Seniority is unconstrained so it remains acceptable.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5983333533",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: DATA ANALYST L3 role in Bangalore, Karnataka. Level marker does not conflict because seniority is unconstrained.",
+      "skills": [
+        {
+          "name": "data warehouses",
+          "quote": "Gather information from various sources (data warehouses, database, data integration and modelling) and interpret patterns and trends"
+        },
+        {
+          "name": "database",
+          "quote": "Gather information from various sources (data warehouses, database, data integration and modelling) and interpret patterns and trends"
+        },
+        {
+          "name": "data integration",
+          "quote": "Gather information from various sources (data warehouses, database, data integration and modelling) and interpret patterns and trends"
+        },
+        {
+          "name": "modelling",
+          "quote": "Gather information from various sources (data warehouses, database, data integration and modelling) and interpret patterns and trends"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:6000814523",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Sr. Data Analyst role in Koramangala, Bangalore. Location is within Bangalore and seniority is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6000805333",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Clinical Data Analyst II role in Bangalore, Karnataka. Clinical modifier does not change the core data analyst discipline, and seniority is unconstrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5975254354",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Blockchain Reference Data Analyst role in Bangalore, Karnataka. Reference/blockchain modifier does not change the core data analyst discipline.",
+      "skills": [
+        {
+          "name": "Data Science",
+          "quote": "You will combine blockchain research, data analysis, Data Science and automation to transform info"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988869388",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title is in the data/analytics analyst family, so it is relevant to a Data Analyst search. Seniority and work mode were not constrained.",
+      "skills": [
+        {
+          "name": "Data Analytics",
+          "quote": "Core Expertise: Data Analytics"
+        },
+        {
+          "name": "Business Intelligence",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Application Development",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        },
+        {
+          "name": "Intelligent Automation",
+          "quote": "Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993508417",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title is a Data Analyst role, so it matches the requested discipline. Seniority and work mode were not constrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:6001429083",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title is a Data Analyst role, so it matches the requested discipline. Seniority and work mode were not constrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5967974292",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title includes Data Analyst and is relevant to the requested discipline. Seniority and work mode were not constrained.",
+      "skills": [
+        {
+          "name": "Azure cloud technologies",
+          "quote": "We are looking for a Technical Business Analyst with experience in Azure cloud technologies."
+        },
+        {
+          "name": "Azure cloud services",
+          "quote": "ensuring that our operations leverage the full potential of Azure cloud services."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5996926719",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title includes Data Analyst and is relevant to the requested discipline. Seniority and work mode were not constrained.",
+      "skills": [
+        {
+          "name": "Reporting",
+          "quote": "Focus: Portfolio Governance, Process Compliance, Reporting & Analytics"
+        },
+        {
+          "name": "Analytics",
+          "quote": "Focus: Portfolio Governance, Process Compliance, Reporting & Analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993596793",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Richmond Town, Bangalore falls within the requested Bangalore location. The title is in the data analyst/operations analyst area, so it is relevant to a Data Analyst search. Seniority and work mode were not constrained.",
+      "skills": [
+        {
+          "name": "Python",
+          "quote": "Develop, maintain, and monitor data pipelines using Python and SQL."
+        },
+        {
+          "name": "SQL",
+          "quote": "Develop, maintain, and monitor data pipelines using Python and SQL."
+        },
+        {
+          "name": "ETL/ELT",
+          "quote": "Perform ETL/ELT operations, including data extraction, transformation, and loading."
+        },
+        {
+          "name": "Data extraction",
+          "quote": "Perform ETL/ELT operations, including data extraction, transformation, and loading."
+        },
+        {
+          "name": "Data cleansing",
+          "quote": "Perform data cleansing, validation, and quality checks."
+        },
+        {
+          "name": "Quality checks",
+          "quote": "Perform data cleansing, validation, and quality checks."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5972595057",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title is a Data Analyst role, so it matches the requested discipline. Seniority and work mode were not constrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5970562569",
+      "relevant": false,
+      "reason": "Role match: False; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location, but the title is Data Science Analyst rather than Data Analyst, so it does not match the requested discipline.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987835937",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title is a Data Management Analyst role and is relevant to the requested data-analyst discipline. Seniority and work mode were not constrained.",
+      "skills": [
+        {
+          "name": "Data quality",
+          "quote": "This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technical expertise."
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5986479610",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, India matches the requested location. The title is a Data Visualization Analyst role and is relevant to the requested data-analyst discipline. Seniority and work mode were not constrained.",
+      "skills": [
+        {
+          "name": "Data Visualization",
+          "quote": "You are a strategic thinker passionate about driving solutions in Data Visualization."
+        },
+        {
+          "name": "Data modeling",
+          "quote": "from problem framing and data modeling to experience design, deployment, and adoption."
+        },
+        {
+          "name": "Conversational analytics",
+          "quote": "you will own the full lifecycle of visualization and conversational analytics products"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5989786317",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka, India matches the requested Bangalore location. Title is in the data/analytics analyst family, so it is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": [
+        {
+          "name": "data quality",
+          "quote": "improve enterprise data quality, governance, reporting, and analytics"
+        },
+        {
+          "name": "reporting",
+          "quote": "improve enterprise data quality, governance, reporting, and analytics"
+        },
+        {
+          "name": "analytics",
+          "quote": "improve enterprise data quality, governance, reporting, and analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5993356835",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is a senior-level Data Analyst role, but the request did not specify seniority, so seniority is unconstrained and should be treated as a match; however the posting explicitly states Mid-Senior Level, which does not conflict with an unconstrained request. Work mode was not constrained.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996255177",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is analytics/reporting analyst work and is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": [
+        {
+          "name": "Salesforce",
+          "quote": "Salesforce data, reporting, and analytics across the EMEA region"
+        },
+        {
+          "name": "reporting",
+          "quote": "Salesforce data, reporting, and analytics across the EMEA region"
+        },
+        {
+          "name": "analytics",
+          "quote": "Salesforce data, reporting, and analytics across the EMEA region"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5988271203",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is an analyst role in data governance, which is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": [
+        {
+          "name": "data governance",
+          "quote": "Senior Data Governance Analyst"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5984919007",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is a data analyst/reporting specialist role, so it is role-relevant. The Assistant Vice President level does not conflict because seniority was not specified. Work mode was not constrained.",
+      "skills": [
+        {
+          "name": "BI/reporting tools",
+          "quote": "technically skilled in BI/reporting tools and data warehousing"
+        },
+        {
+          "name": "data warehousing",
+          "quote": "technically skilled in BI/reporting tools and data warehousing"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5985833675",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is a data analyst role and is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": [
+        {
+          "name": "AI-enabled analytics",
+          "quote": "designs and delivers high-impact descriptive, predictive, and emerging AI-enabled analytics"
+        }
+      ]
+    },
+    {
+      "posting_id": "adzuna:5965395340",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is a data research analyst role, which is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5994272064",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Bangalore, Karnataka matches the requested location. Title is analyst work in data/insights and is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5987462363",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: The posting includes Bengaluru, KA, India as an actual job site, which matches the requested Bangalore location. Title is analyst work in data science and is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": []
+    },
+    {
+      "posting_id": "adzuna:5996267978",
+      "relevant": true,
+      "reason": "Role match: True; location match: True; seniority match: True; work-mode match: True. Model rationale: Richmond Town, Bangalore matches the requested Bangalore location. Title is a data management analyst role and is role-relevant. Seniority and work mode were not constrained by the request.",
+      "skills": []
+    }
+  ],
+  "generation_mode": "Current analysis/metrics/brief over freshly captured Adzuna evidence. Original real interrupt/resume and tool receipts retained; no additional jobs search during reanalysis.",
+  "analysis_policy_sha256": "7813bc387b557385a8aab7f381d6f91e4ab1dcaae040c8b4e5a4bf4a4f9489d0",
+  "analysis_graph_sha256": "01019a4c6c632878919b0a928fdc040978c3a97de6a0abcadc728d15d34fc57e"
+}

@@ -15,9 +15,11 @@ from pydantic import ValidationError
 from .analysis import (
     aggregate,
     canonical,
+    compatible_role_title,
     grounded_summary,
     retain_supported_quotes,
     validate_batch,
+    validate_posting_ids,
 )
 from .errors import ScoutError
 from .jobs import JobsError
@@ -28,6 +30,7 @@ from .schemas import (
     Metrics,
     Narrative,
     Posting,
+    RelevanceBatch,
     Request,
     SearchArgs,
     SearchPlan,
@@ -256,30 +259,78 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
         for offset in range(0, len(pending), ANALYSIS_BATCH_SIZE):
             batch = pending[offset : offset + ANALYSIS_BATCH_SIZE]
             try:
-                result = structured(
+                relevance = structured(
                     model,
-                    Batch,
-                    SKILL_SCOPE
-                    + "Analyse every supplied posting exactly once. Determine relevance to the request "
-                    "including location, seniority/work mode if specified; reject mismatches. When seniority or"
-                    " work_mode is null, ALL levels or modes are allowed; never reject a senior/principal role "
-                    "because the generic requested title lacks that prefix. Determine relevance separately from"
-                    " skill extraction: a matching role/location with no extractable skills is still relevant "
-                    "and must have an empty skills list. For an explicit city-only scope reject nearby separate"
-                    " towns unless the posting text explicitly offers work in the requested city. Metro/area "
-                    "scope may include nearby towns. "
-                    "Extract only explicitly present skills under the skill policy, not full job titles. A skill must "
-                    "describe this role or its work, requirements, or technologies; do not extract company "
-                    "branding, product marketing, or generic corporate boilerplate. "
-                    "For each, copy an exact quote without extra quotation-mark wrappers, containing "
-                    "the exact skill name; canonicalization happens later. Do not infer absent skills. "
-                    "Consider pay and date metadata but do not calculate aggregate statistics.",
+                    RelevanceBatch,
+                    "Assess role, location, seniority and work mode independently, once per posting. "
+                    "role_match concerns discipline/title, never level or mode. location_match concerns "
+                    "the actual job site, independent of role match. Use true for unconstrained level/mode. "
+                    "A matching title and location remain relevant when the description is only "
+                    "company boilerplate or contains no skills. Never use skill availability as a "
+                    "reason to reject a role. Null seniority/work_mode permit every level/mode. "
+                    "Read assumptions as scope constraints: city-only excludes separate towns; "
+                    "metro scope permits nearby towns. Explicit actual job-site statements override "
+                    "contradictory provider location indexing. Do not silently broaden geography or "
+                    "role discipline. Do not extract skills or calculate statistics.",
                     {
                         "request": s["request"].model_dump(),
                         "postings": [p.model_dump(mode="json") for p in batch],
                     },
-                    lambda r, batch=batch: validate_batch(batch, r.postings, check_quotes=False),
+                    lambda r, batch=batch: validate_posting_ids(
+                        batch, [entry.posting_id for entry in r.postings]
+                    ),
                 )
+                by_posting = {p.id: p for p in batch}
+                decisions = []
+                for verdict in relevance.postings:
+                    posting = by_posting[verdict.posting_id]
+                    request = s["request"]
+                    role_match = verdict.role_match or compatible_role_title(
+                        request.role, posting.title
+                    )
+                    seniority_match = request.seniority is None or verdict.seniority_match
+                    work_mode_match = request.work_mode is None or verdict.work_mode_match
+                    location_match = verdict.location_match and posting.country == request.country
+                    relevant = role_match and location_match and seniority_match and work_mode_match
+                    decisions.append(
+                        Extraction(
+                            posting_id=verdict.posting_id,
+                            relevant=relevant,
+                            skills=[],
+                            reason=(
+                                f"Role match: {role_match}; location match: {location_match}; "
+                                f"seniority match: {seniority_match}; work-mode match: {work_mode_match}. "
+                                f"Model rationale: {verdict.reason}"
+                            ),
+                        )
+                    )
+                result = Batch(postings=decisions)
+                accepted = {entry.posting_id for entry in decisions if entry.relevant}
+                sources = [p for p in batch if p.id in accepted]
+                if sources:
+                    try:
+                        extracted = structured(
+                            model,
+                            Batch,
+                            SKILL_SCOPE + "Extract skills from these already-relevant postings. "
+                            "Return every supplied ID exactly once. Read the complete title and "
+                            "snippet; return explicit role skills only, each with an exact source "
+                            "quote containing the exact name. Empty skills is allowed. "
+                            "Do not change relevance or infer requirements from branding. "
+                            "Your relevance fields are ignored; a separate role decision is fixed.",
+                            {"postings": [p.model_dump(mode="json") for p in sources]},
+                            lambda r, sources=sources: validate_batch(
+                                sources, r.postings, check_quotes=False
+                            ),
+                        )
+                        by_id = {r.posting_id: r.skills for r in extracted.postings}
+                        for entry in result.postings:
+                            entry.skills = by_id.get(entry.posting_id, [])
+                    except ScoutError as exc:
+                        warnings.append(
+                            f"Skill extraction failed for {len(sources)} relevant postings; "
+                            f"relevance retained. {exc}"
+                        )
                 removed = retain_supported_quotes(batch, result.postings)
                 warnings.extend(recover_empty_skills(model, batch, result.postings, structured))
                 removed += retain_supported_quotes(batch, result.postings)

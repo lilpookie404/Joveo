@@ -2,7 +2,7 @@
 
 ## Architecture
 
-The application is an explicit LangGraph StateGraph with typed state. Interpretation routes either to clarification or to planning. The model calls a LangChain search tool against Adzuna; backend validation limits countries, pages, geography, date windows, and attempts. The analysis node processes only unseen records in batches of 10, then routes back to planning if evidence is thin. There are at most two broadenings after the first search.
+The application is an explicit LangGraph StateGraph with typed state. Interpretation routes either to clarification or to planning. The model calls a LangChain search tool against Adzuna; backend validation limits countries, pages, geography, date windows, and attempts. The analysis node processes only unseen records in batches of 10, deciding relevance in a separate typed call before extracting skills only from accepted records. Separate role/location/level/mode criteria are combined in code, which enforces unrestricted preferences and compatible exact titles without bypassing geography. Skill responses cannot override that verdict, and extraction failure preserves role counts with a warning. It then routes back to planning if evidence is thin. There are at most two broadenings after the first search.
 
 Pydantic defines the request, search plan, job evidence, extracted skills, metrics, and brief. Python computes counts and salary statistics rather than asking the model to perform arithmetic. The final structured model result selects useful insights; code publishes their canonical metrics, evidence IDs, and supporting counts. Markdown is rendered from the same brief as JSON.
 
