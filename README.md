@@ -2,7 +2,7 @@
 
 This is my AI Enablement Engineer assignment: a Python/LangGraph agent that turns a hiring request into an evidence-backed talent market brief using real Adzuna job advertisements.
 
-The local CLI supports clarification with a real checkpointed pause/resume, model-selected tool calls, bounded search broadening, batched analysis, and JSON/Markdown exports. It is an assessment prototype, not an exhaustive labour-market data product.
+The local web app and CLI support clarification with a real checkpointed pause/resume, model-selected tool calls, bounded search broadening, batched analysis, and JSON/Markdown exports. It is an assessment prototype, not an exhaustive labour-market data product.
 
 ## Setup
 
@@ -21,7 +21,19 @@ Copy `.env.example` to `.env` and configure `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, a
 
 Credentials can instead remain in external secure files: set `ADZUNA_APP_ID_FILE`, `ADZUNA_APP_KEY_FILE`, and `OPENAI_API_KEY_FILE` to their file paths. The backend reads them directly. Never commit credentials. `.env`, local outputs, and private planning documents are ignored.
 
-## Run
+## Run Scout in a browser
+
+From the project root with the virtual environment active, run:
+
+```sh
+python -m talent_scout.web
+```
+
+Open [Scout](http://127.0.0.1:8765/) on the same computer. Enter a role and location. If Scout asks follow-up questions, answer them in the same tab. Progress streams from the graph, including each search attempt and analysis batch. Expand findings to inspect the contributing ads, then download Markdown and JSON before refreshing or starting over. The browser creates the downloads from one validated brief. Use the CLI for an additional tool trace on disk.
+
+This server is for local, single-user use. It binds only to 127.0.0.1 and accepts research submissions from its own origin. The server keeps up to 16 paused runs in memory and resumes each pause once. Restarting clears them. Closing a tab does not guarantee cancellation of provider work already in progress. Stop the server with Ctrl+C.
+
+## Run from the command line
 
 ```sh
 talent-scout "Data Analyst, Bangalore"
@@ -98,7 +110,7 @@ Tests use explicitly synthetic postings and a fake model. They cover hand-calcul
 
 ## Limitations and safety
 
-Adzuna returns shortened descriptions, which limits skills recall. Missing skills are not evidence of absence. A valid model quote does not prove the model extracted every skill. Role relevance and semantic skill verdicts still require review; a second model pass is not proof of accuracy. There is no UI, deployment, persistent database, candidate-supply dataset, or cross-provider reconciliation yet.
+Adzuna returns shortened descriptions, which limits skills recall. Missing skills are not evidence of absence. A valid model quote does not prove the model extracted every skill. Role relevance and semantic skill verdicts still require review; a second model pass is not proof of accuracy. There is no hosted deployment, persistent database, candidate-supply dataset, or cross-provider reconciliation yet.
 
 API errors produce safe messages without credential-bearing request URLs. Job text is treated as untrusted evidence and never used to choose arbitrary network destinations. Keys stay on the backend. Model output validation is bounded; unrecoverable failures stop instead of fabricating a report.
 

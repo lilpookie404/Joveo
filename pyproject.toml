@@ -22,6 +22,9 @@ dev = ["pytest>=8,<10", "ruff>=0.12"]
 [project.scripts]
 talent-scout = "talent_scout.cli:main"
 
+[tool.setuptools.package-data]
+talent_scout = ["static/*.html", "static/*.css", "static/*.js"]
+
 [tool.setuptools.packages.find]
 include = ["talent_scout*"]
 

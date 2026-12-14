@@ -20,7 +20,7 @@ The prototype makes the research process inspectable: checkpointed clarification
 
 ## Operating Context
 
-The current implementation runs locally through a Python command-line interface. The planned web interface should expose the same backend workflow: request, clarification, progress, report, evidence inspection, and downloads. Reviewers should be able to understand the actual behavior and distinguish observed sample evidence from broader market claims.
+Scout runs locally in a browser or from the CLI. Both use the same graph for clarification, search, analysis and reporting. The browser streams progress and provides evidence inspection and downloads.
 
 ## Capabilities and Constraints
 
@@ -35,12 +35,12 @@ The current implementation runs locally through a Python command-line interface.
 - Salary statistics require comparable, non-predicted pay evidence with verified units. Missing salary evidence must remain visibly unavailable rather than being guessed.
 - Hiring outlook is a provisional demand-only heuristic. Candidate supply and time to hire are not measured.
 - API credentials remain on the backend and outside version control. Confidential assessment material and private planning files must not enter public artifacts.
-- No web UI has been implemented or deployed. Frontend framework, hosting, and final visual direction remain open decisions.
-- The user requested image previews and explicit selection before UI implementation. No concept has been approved, and setup does not authorize UI coding.
+- The web app uses a loopback Python server and plain HTML, CSS and JavaScript. It has no public deployment.
+- Start with one blank request. Show clarification only when required and reveal reports after research finishes.
 
 ## Brand Commitments
 
-The existing working product name is Talent Market Scout Agent. The user requested cute, creative, innovative visual concepts. Three unapproved previews exist in the setup conversation; none establishes a chosen identity or design system.
+The approved Scout interface uses deep plum, pink emphasis, lime actions and a four-part Scout mark. Keep the initial request prominent and the evidence readable on desktop and phones.
 
 ## Evidence on Hand
 
@@ -57,4 +57,4 @@ The existing working product name is Talent Market Scout Agent. The user request
 2. Keep arithmetic, scope constraints, and source binding under code control.
 3. Show missing evidence, withheld claims, and failures honestly.
 4. Describe collected postings as a sample rather than the whole market.
-5. Preserve the user's visual-approval gate before implementing the interface.
+5. Keep the request-first workflow and use real graph progress.

@@ -8,7 +8,7 @@ Pydantic defines the request, search plan, job evidence, extracted skills, metri
 
 ## Human input
 
-Interpretation saves questions in state. A separate node calls `interrupt()` without performing API work before the pause. The CLI displays questions and invokes `Command(resume=answers)` using the same thread ID and in-memory checkpointer. Answers are validated and appended to the clarification history before reinterpretation. Still-vague input stops after two rounds. Restart persistence is intentionally outside this first local version.
+Interpretation saves questions in state. A separate node calls `interrupt()` without performing API work before the pause. Both the CLI and the local web app display questions and invoke `Command(resume=answers)` using the same thread ID and in-memory checkpointer. Answers are validated and appended to the clarification history before reinterpretation. Still-vague input stops after two rounds. Restart persistence is intentionally outside this first local version.
 
 ## Evidence and failure modes
 
@@ -22,4 +22,4 @@ Transient jobs failures use bounded retries, malformed outputs get a bounded cor
 
 ## Next work
 
-Verify salary-period conventions with the provider or choose a source that supplies explicit units; improve semantic deduplication; evaluate extraction on a hand-labelled dataset; add a minimal pause-aware UI and persistent checkpoints if deployment warrants them. Complete and review both real sample runs and the recorded walkthrough before submission.
+Verify salary-period conventions with the provider or choose a source that supplies explicit units; improve semantic deduplication; evaluate extraction on a hand-labelled dataset; add persistent checkpoints if deployment warrants them. Complete and review both real sample runs and the recorded walkthrough before submission.

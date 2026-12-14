@@ -8,6 +8,7 @@ from typing import TypedDict
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from pydantic import ValidationError
@@ -256,6 +257,12 @@ def create_graph(model, jobs_tool, target=30, checkpointer=None):
         entries, warnings = list(s.get("extractions", [])), list(s.get("warnings", []))
         reviews = list(s.get("skill_reviews", []))
         for offset in range(0, len(pending), ANALYSIS_BATCH_SIZE):
+            get_stream_writer()(
+                {
+                    "batch": offset // ANALYSIS_BATCH_SIZE + 1,
+                    "total": (len(pending) + ANALYSIS_BATCH_SIZE - 1) // ANALYSIS_BATCH_SIZE,
+                }
+            )
             batch = pending[offset : offset + ANALYSIS_BATCH_SIZE]
             try:
                 relevance = structured(

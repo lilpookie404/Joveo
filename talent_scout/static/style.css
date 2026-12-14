@@ -1,0 +1,70 @@
+* { box-sizing:border-box }
+:root { --ink:#32152d; --rose:#ffb8d4; --lime:#dfff85; --paper:#fffaf7; --line:#ded2d8; --edge:max(22px, (100% - 800px)/2) }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,sans-serif; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+[hidden] { display:none!important }
+::selection { background:#ffc2dd; color:var(--ink) }
+header,.line,.brand,button,.line a { display:flex; align-items:center; gap:12px }
+header,.line { justify-content:space-between; flex-wrap:wrap }
+header,#intro { background:var(--ink); color:var(--paper) }
+header { padding:24px max(22px, (100% - 1120px)/2) }
+.brand { font-size:26px; letter-spacing:-.04em; font-weight:750; gap:9px }
+.brand svg { width:36px }
+#tag { color:#efd0e2; font-size:14px }
+section,#about,footer,#request { padding:34px var(--edge) }
+#intro { padding-block:clamp(36px,7vh,88px) clamp(48px,10vh,104px) }
+h1,h2,h3,p,ol { margin:0 }
+h1 { font-size:clamp(44px,7vw,76px); line-height:1.02; font-weight:670; letter-spacing:-.04em }
+em { color:var(--rose); font-style:normal }
+h2 { font-size:30px; line-height:1.2; letter-spacing:-.03em }
+h3 { font-size:20px; margin:32px 0 9px }
+p { margin:10px 0; max-width:70ch }
+#intro p { color:#f1d5e6; max-width:53ch; margin:20px 0 28px; font-size:18px }
+#compose { background:var(--paper); color:var(--ink); border-radius:18px; padding:20px }
+button,input,textarea { font:inherit; color:inherit }
+input,textarea { width:100%; padding:12px; border:1px solid #af9ca8; border-radius:9px; caret-color:#a11d5a }
+textarea { display:block; background:transparent; border:0; padding:4px; font-size:20px; resize:vertical; min-height:94px }
+textarea::placeholder { color:#75606e }
+#compose:focus-within { outline:3px solid var(--rose); outline-offset:5px }
+textarea:focus { outline:none }
+:focus-visible { outline:3px solid #c73780; outline-offset:3px }
+.line { margin-top:20px; justify-content:flex-start }
+#compose .line { justify-content:space-between }
+button,.line a { cursor:pointer; justify-content:center; min-height:46px; border:0; border-radius:10px; padding:11px 18px; font-weight:650; font-size:15px; text-decoration:none; background:var(--ink); color:white }
+#compose button,#reset { background:var(--lime); color:var(--ink) }
+button svg { width:20px }
+.secondary,#json { background:#f1e4ec; color:var(--ink) }
+button:hover,.line a:hover { filter:brightness(.92) }
+#about { background:#f6ecea; padding-block:24px }
+summary { font-weight:620; cursor:pointer; padding:8px 0 }
+summary:hover,a:hover { color:#992255 }
+a { color:inherit; text-underline-offset:3px }
+footer,small,#working p { color:#715869; font-size:14px }
+footer { padding-block:22px }
+#request { background:#f5e6ee; white-space:pre-wrap; padding-block:20px }
+#request strong { font-size:13px; color:#755069 }
+#questions label { display:block; font-weight:600; margin:18px 0 7px }
+progress { width:100%; height:12px; accent-color:#a51d5a; margin-top:20px }
+#steps { padding:0; list-style:none }
+#steps li { padding:12px 0; border-bottom:1px solid var(--line) }
+#steps li:before { content:''; display:inline-block; width:10px; height:10px; border-radius:50%; background:#ac2563; margin-right:12px }
+#report details { border-bottom:1px solid var(--line); padding:5px 0 }
+#report article { padding:13px 0; border-top:1px solid var(--line) }
+#report article p { font-size:15px; color:#5e4759 }
+#report article a { font-size:14px; color:#922153 }
+meter { width:38%; float:right; height:21px; margin:2px 0 0 12px; accent-color:#ac2563 }
+meter::-webkit-meter-optimum-value { background:#ac2563 }
+@media(max-width:540px) {
+  header { padding-block:18px }
+  #tag { font-size:12px }
+  .brand { font-size:22px }
+  .brand svg { width:30px }
+  #intro p,textarea { font-size:17px }
+  #compose { padding:15px }
+  .line { flex-direction:column; align-items:stretch }
+  h2 { font-size:25px }
+  meter { width:28% }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #steps li:first-child { animation:enter .2s ease-out }
+  @keyframes enter { from { transform:translateY(-5px); opacity:.4 } }
+}

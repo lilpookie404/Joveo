@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scout · Talent market research</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#dfff85"><circle cx="10" cy="11" r="8"/><rect x="21" y="3" width="16" height="16" rx="5"/><rect x="2" y="22" width="16" height="16" rx="5"/><circle cx="29" cy="30" r="8"/></g><g fill="#32152d"><circle cx="12" cy="11" r="3"/><circle cx="31" cy="11" r="3"/></g></svg>Scout</div>
+  <span id="tag">Talent market research</span>
+  <button id="reset" hidden>New search</button>
+</header>
+<main>
+  <section id="intro">
+    <h1><label for="query">Who are you<br><em>hiring for?</em></label></h1>
+    <p>Describe the role and where you’re hiring. Add seniority or work preferences if they matter.</p>
+    <form id="compose">
+      <textarea id="query" required maxlength="4000" rows="3" placeholder="Tell me about the hire…" aria-describedby="markets"></textarea>
+      <div class="line">
+        <small id="markets">India, US or UK</small>
+        <button>Start research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </form>
+  </section>
+  <div id="request" hidden><strong>Your request</strong><div id="original"></div><div id="answers"></div></div>
+  <section id="follow" hidden>
+    <h2>One quick check</h2>
+    <p>These answers will stay with your request.</p>
+    <form id="resume"><div id="questions"></div>
+      <div class="line"><button>Continue research</button><button type="button" class="secondary" id="edit">Edit request</button></div>
+    </form>
+  </section>
+  <section id="working" hidden>
+    <h2 id="status" role="status"></h2>
+    <progress aria-label="Research in progress"></progress>
+    <p>Keep this tab open. Reviewing job descriptions can take several minutes.</p>
+    <ol id="steps"></ol>
+  </section>
+  <section id="failed" hidden><h2>Research stopped</h2><p id="error" role="alert"></p><button id="retry">Review request</button></section>
+  <section id="result" hidden>
+    <h2 id="title" tabindex="-1"></h2><p id="summary"></p>
+    <div class="line"><a id="md" download="brief.md">Download Markdown</a><a id="json" download="brief.json">Download JSON</a></div>
+    <div id="report"></div>
+  </section>
+  <details id="about"><summary>How research works</summary>
+    <p>Scout asks for missing details, searches Adzuna and reviews new postings in batches. If fewer than 30 relevant ads remain, it can broaden the search twice. You’ll get a brief with sources, limitations and two download formats.</p>
+    <p>Each search uses your configured OpenAI and Adzuna accounts. Save your downloads before refreshing or starting over.</p>
+  </details>
+</main>
+<footer>Job listings from <a href="https://www.adzuna.com/" target="_blank" rel="noopener noreferrer">Adzuna</a></footer>
+</body>
+</html>
